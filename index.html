@@ -1,0 +1,3466 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rishiraj S. Singh — Interactive Visual Systems Portfolio</title>
+  <meta name="description" content="Interactive developer portfolio of Rishiraj S. Singh (B.Tech CSE, UPES 2025–2029) showcasing Computer Vision, Computational Physics simulations, Unity game dev, and Blender bpy procedural 3D." />
+
+  <!-- Fonts: Inter for crisp UI typography, JetBrains Mono for telemetry & code -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS — DARK & LIGHT MODE PALETTES
+       ========================================================================= */
+    :root,
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg-page: #070b14;
+      --bg-surface: #0e1525;
+      --bg-surface-translucent: rgba(14, 21, 37, 0.66);
+      --bg-surface-2: #141e33;
+      --bg-glass: rgba(10, 16, 30, 0.78);
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.30);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --accent-2: #818cf8;
+      --accent-3: #34d399;
+      --danger: #fb7185;
+      --shadow-card: 0 18px 45px -20px rgba(0, 0, 0, 0.65);
+      --code-bg: #090e1a;
+    }
+
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-surface-translucent: rgba(255, 255, 255, 0.70);
+      --bg-surface-2: #f1f5f9;
+      --bg-glass: rgba(248, 250, 252, 0.84);
+      --border-subtle: rgba(15, 23, 42, 0.10);
+      --border-strong: rgba(15, 23, 42, 0.22);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --accent-2: #4f46e5;
+      --accent-3: #059669;
+      --danger: #e11d48;
+      --shadow-card: 0 16px 40px -22px rgba(15, 23, 42, 0.18);
+      --code-bg: #f1f5f9;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================================
+       VIEW TRANSITIONS API — RADIAL CIRCULAR REVEAL FROM THEME BUTTON
+       ========================================================================= */
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+    ::view-transition-old(root) {
+      z-index: 1;
+    }
+    ::view-transition-new(root) {
+      z-index: 9999;
+    }
+
+    /* Fallback smooth DOM transition when View Transitions API is unavailable */
+    html.theme-transitioning,
+    html.theme-transitioning *,
+    html.theme-transitioning *::before,
+    html.theme-transitioning *::after {
+      transition:
+        background-color 460ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 460ms cubic-bezier(0.22, 1, 0.36, 1),
+        color 460ms cubic-bezier(0.22, 1, 0.36, 1),
+        fill 460ms cubic-bezier(0.22, 1, 0.36, 1),
+        stroke 460ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 460ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+
+    /* =========================================================================
+       SEMANTIC SURFACE UTILITIES
+       ========================================================================= */
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+    }
+
+    .surface-opaque {
+      background-color: var(--bg-surface);
+    }
+
+    .surface-inset {
+      background-color: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .nav-glass {
+      background-color: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .text-main { color: var(--text-primary); }
+    .text-sub { color: var(--text-secondary); }
+    .text-mute { color: var(--text-muted); }
+    .accent-text { color: var(--accent); }
+    .accent-badge {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+    }
+
+    /* =========================================================================
+       THEME TOGGLE ICON SPRING ANIMATION & BUTTON RIPPLE PULSE
+       ========================================================================= */
+    .theme-btn {
+      position: relative;
+      overflow: visible;
+    }
+
+    .theme-btn .icon-sun,
+    .theme-btn .icon-moon {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      transition:
+        transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1),
+        opacity 300ms ease;
+    }
+
+    html[data-theme="dark"] .theme-btn .icon-sun {
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+    }
+    html[data-theme="dark"] .theme-btn .icon-moon {
+      opacity: 0;
+      transform: rotate(-90deg) scale(0.45);
+    }
+    html[data-theme="light"] .theme-btn .icon-sun {
+      opacity: 0;
+      transform: rotate(90deg) scale(0.45);
+    }
+    html[data-theme="light"] .theme-btn .icon-moon {
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+    }
+
+    @keyframes theme-ring-pulse {
+      0% {
+        transform: scale(0.85);
+        opacity: 0.75;
+      }
+      100% {
+        transform: scale(2.15);
+        opacity: 0;
+      }
+    }
+
+    .theme-btn::after {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: 9999px;
+      border: 2px solid var(--accent);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .theme-btn.pulsing::after {
+      animation: theme-ring-pulse 560ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* =========================================================================
+       MORPHING HAMBURGER MENU & STAGGERED MOBILE DRAWER
+       ========================================================================= */
+    .ham-bar {
+      display: block;
+      width: 20px;
+      height: 2px;
+      border-radius: 9999px;
+      background-color: var(--text-primary);
+      transform-origin: center;
+      transition:
+        transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 220ms ease,
+        width 280ms ease;
+    }
+
+    #menu-toggle[aria-expanded="true"] .ham-bar-1 {
+      transform: translateY(6px) rotate(45deg);
+    }
+    #menu-toggle[aria-expanded="true"] .ham-bar-2 {
+      opacity: 0;
+      transform: scaleX(0.2);
+    }
+    #menu-toggle[aria-expanded="true"] .ham-bar-3 {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+
+    .mobile-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        grid-template-rows 400ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 300ms ease;
+    }
+    .mobile-drawer.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .mobile-drawer-inner {
+      overflow: hidden;
+    }
+
+    .drawer-item {
+      opacity: 0;
+      transform: translateY(-10px);
+      transition:
+        opacity 320ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 200ms ease;
+    }
+    .mobile-drawer.open .drawer-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .mobile-drawer.open .drawer-item:nth-child(1) { transition-delay: 50ms; }
+    .mobile-drawer.open .drawer-item:nth-child(2) { transition-delay: 95ms; }
+    .mobile-drawer.open .drawer-item:nth-child(3) { transition-delay: 140ms; }
+    .mobile-drawer.open .drawer-item:nth-child(4) { transition-delay: 185ms; }
+    .mobile-drawer.open .drawer-item:nth-child(5) { transition-delay: 230ms; }
+
+    .mobile-scrim {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 340ms ease;
+    }
+    .mobile-scrim.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* =========================================================================
+       COLLAPSIBLE BPY SCRIPT DRAWER
+       ========================================================================= */
+    .collapsible-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .collapsible-body.open {
+      grid-template-rows: 1fr;
+    }
+    .collapsible-inner {
+      overflow: hidden;
+    }
+    #bpy-chevron {
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #bpy-toggle[aria-expanded="true"] #bpy-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* =========================================================================
+       INTERACTIVE CONTROLS, TABS & RANGE SLIDERS
+       ========================================================================= */
+    .tab-pill {
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      background-color: transparent;
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+    }
+    .tab-pill:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+    .tab-pill.active {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    }
+
+    input[type="range"] {
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Toast notification */
+    #toast {
+      transform: translate(-50%, 24px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease;
+    }
+    #toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+
+    /* =========================================================================
+       SITE-WIDE SUBTLE CURSOR TRAIL & UNDERLAY HONEYCOMB LAYERS
+       ========================================================================= */
+    #honeycomb-bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #cursor-trail-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 9998;
+    }
+
+    @media (pointer: coarse), (prefers-reduced-motion: reduce) {
+      #honeycomb-bg-canvas,
+      #cursor-trail-canvas {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .theme-btn .icon-sun,
+      .theme-btn .icon-moon,
+      .ham-bar,
+      .mobile-drawer,
+      .drawer-item,
+      .collapsible-body {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-sky-500/30">
+
+  <!-- Background Honeycomb Spotlight Layer (Renders Underneath Text & Interactive Sandboxes) -->
+  <canvas id="honeycomb-bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- =========================================================================
+       STICKY NAVIGATION BAR
+       ========================================================================= -->
+  <header class="sticky top-0 z-50 nav-glass">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Monogram -->
+      <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
+        <span class="w-9 h-9 rounded-xl flex items-center justify-center font-mono font-bold text-sm accent-badge transition-transform duration-200 group-hover:scale-105">
+          RS
+        </span>
+        <div class="leading-tight">
+          <div class="font-semibold text-sm sm:text-base text-main tracking-tight">Rishiraj S. Singh</div>
+          <div class="font-mono text-[11px] text-mute hidden sm:block">B.Tech CSE · UPES 2025–2029</div>
+        </div>
+      </a>
+
+      <!-- Desktop Links -->
+      <nav class="hidden md:flex items-center gap-1" aria-label="Primary navigation">
+        <a href="#projects" class="px-3 py-2 rounded-lg text-sm font-medium text-sub hover:text-main transition-colors">Projects</a>
+        <a href="#studio-3d" class="px-3 py-2 rounded-lg text-sm font-medium text-sub hover:text-main transition-colors">3D &amp; bpy Lab</a>
+        <a href="#education" class="px-3 py-2 rounded-lg text-sm font-medium text-sub hover:text-main transition-colors">Education</a>
+        <a href="#contact" class="px-3 py-2 rounded-lg text-sm font-medium text-sub hover:text-main transition-colors">Contact</a>
+      </nav>
+
+      <!-- Right Controls: GitHub, Theme Switcher, Mobile Hamburger -->
+      <div class="flex items-center gap-2">
+        <a
+          href="https://github.com/rishii-i"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub Profile"
+          class="hidden sm:inline-flex items-center justify-center w-10 h-10 rounded-xl surface-inset text-sub hover:text-main transition-colors"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+        </a>
+
+        <!-- Radial Theme Switcher Button -->
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle dark and light theme"
+          title="Switch Dark / Light Mode"
+          class="theme-btn w-10 h-10 rounded-xl surface-inset text-main hover:border-sky-400/50 flex items-center justify-center cursor-pointer focus:outline-none focus:ring-2 focus:ring-sky-400/50"
+        >
+          <!-- Sun icon (visible in dark mode to switch to light) -->
+          <svg class="icon-sun w-5 h-5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <!-- Moon icon (visible in light mode to switch to dark) -->
+          <svg class="icon-moon w-5 h-5 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- Mobile Morphing Hamburger Button -->
+        <button
+          id="menu-toggle"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          class="md:hidden w-10 h-10 rounded-xl surface-inset flex flex-col items-center justify-center gap-1 cursor-pointer focus:outline-none focus:ring-2 focus:ring-sky-400/50"
+        >
+          <span class="ham-bar ham-bar-1"></span>
+          <span class="ham-bar ham-bar-2"></span>
+          <span class="ham-bar ham-bar-3"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Frosted Collapsible Drawer -->
+    <div id="mobile-drawer" class="mobile-drawer md:hidden border-t border-slate-500/10">
+      <div class="mobile-drawer-inner">
+        <nav class="px-4 py-4 flex flex-col gap-1.5" aria-label="Mobile navigation">
+          <a href="#projects" class="drawer-item mobile-nav-link px-3.5 py-3 rounded-xl text-sm font-medium text-main hover:bg-sky-500/10 flex items-center justify-between">
+            <span>Projects &amp; Sandboxes</span>
+            <span class="font-mono text-xs text-mute">01</span>
+          </a>
+          <a href="#studio-3d" class="drawer-item mobile-nav-link px-3.5 py-3 rounded-xl text-sm font-medium text-main hover:bg-sky-500/10 flex items-center justify-between">
+            <span>3D &amp; bpy Procedural Studio</span>
+            <span class="font-mono text-xs text-mute">02</span>
+          </a>
+          <a href="#education" class="drawer-item mobile-nav-link px-3.5 py-3 rounded-xl text-sm font-medium text-main hover:bg-sky-500/10 flex items-center justify-between">
+            <span>Education &amp; Toolkit</span>
+            <span class="font-mono text-xs text-mute">03</span>
+          </a>
+          <a href="#contact" class="drawer-item mobile-nav-link px-3.5 py-3 rounded-xl text-sm font-medium text-main hover:bg-sky-500/10 flex items-center justify-between">
+            <span>Contact</span>
+            <span class="font-mono text-xs text-mute">04</span>
+          </a>
+          <div class="drawer-item pt-2 mt-1 border-t border-slate-500/15 flex items-center gap-2">
+            <a href="https://github.com/rishii-i" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 px-3 rounded-xl surface-inset text-xs font-semibold text-main">
+              GitHub ↗
+            </a>
+            <button type="button" class="copy-email-btn flex-1 text-center py-2.5 px-3 rounded-xl accent-badge text-xs font-semibold cursor-pointer">
+              Copy Email
+            </button>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Backdrop Scrim -->
+  <div id="mobile-scrim" class="mobile-scrim fixed inset-0 z-40 bg-black/50 backdrop-blur-[2px] md:hidden" aria-hidden="true"></div>
+
+  <!-- =========================================================================
+       HERO SECTION — LIVE INTERACTIVE ELECTRIC FIELD CANVAS
+       ========================================================================= -->
+  <section id="top" class="relative z-10 overflow-hidden border-b border-slate-500/15">
+    <!-- Interactive Canvas Layer -->
+    <div class="absolute inset-0 z-0">
+      <canvas id="hero-canvas" class="cursor-crosshair"></canvas>
+    </div>
+
+    <!-- Subtle radial vignette so typography stays razor-sharp in both themes -->
+    <div
+      class="absolute inset-0 z-10 pointer-events-none"
+      style="background: radial-gradient(circle at 22% 45%, color-mix(in srgb, var(--bg-page) 86%, transparent) 0%, color-mix(in srgb, var(--bg-page) 45%, transparent) 55%, transparent 100%);"
+    ></div>
+
+    <div class="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 lg:py-28 pointer-events-none">
+      <div class="max-w-2xl space-y-6 pointer-events-auto">
+        <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full accent-badge text-xs font-mono font-medium">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>B.Tech CSE · UPES (2025–2029)</span>
+          <span class="opacity-40">|</span>
+          <span>Interactive Visual Systems</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-main leading-[1.08]">
+          Rishiraj S. Singh
+        </h1>
+
+        <p class="text-base sm:text-lg text-sub leading-relaxed max-w-xl">
+          Building software that turns <span class="text-main font-semibold">computer vision</span>,
+          <span class="text-main font-semibold">computational physics</span>, and
+          <span class="text-main font-semibold">3D graphics</span> into interactive systems you can inspect and manipulate in real time.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="#projects" class="px-5 py-3 rounded-xl font-semibold text-sm bg-sky-500 hover:bg-sky-400 text-slate-950 transition-colors shadow-lg shadow-sky-500/20">
+            Explore Interactive Projects
+          </a>
+          <a href="https://github.com/rishii-i" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl font-semibold text-sm surface-card text-main hover:border-sky-400/50 transition-colors">
+            GitHub ↗
+          </a>
+          <button type="button" class="copy-email-btn px-4 py-3 rounded-xl font-mono text-xs sm:text-sm surface-inset text-sub hover:text-main transition-colors cursor-pointer">
+            rishii1430@gmail.com
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Electric Field Probe Telemetry HUD -->
+      <div class="mt-10 lg:mt-0 lg:absolute lg:right-6 lg:bottom-8 pointer-events-auto inline-flex flex-col gap-2 p-3.5 rounded-2xl surface-card surface-opaque backdrop-blur-md text-xs font-mono max-w-full">
+        <div class="flex items-center justify-between gap-4">
+          <span class="text-mute uppercase tracking-wider text-[10px]">Live E-Field Probe</span>
+          <button id="hero-clear-charges" type="button" class="text-[11px] accent-text hover:underline cursor-pointer">
+            Reset Charges (<span id="hero-charge-count">2</span>/3)
+          </button>
+        </div>
+        <div class="grid grid-cols-3 gap-3 text-main">
+          <div><span class="text-mute">Ex:</span> <span id="hero-ex">0.00</span></div>
+          <div><span class="text-mute">Ey:</span> <span id="hero-ey">0.00</span></div>
+          <div><span class="text-mute">|E|:</span> <span id="hero-emag">0.00</span></div>
+        </div>
+        <div class="text-[11px] text-mute">Move cursor to probe · Click canvas to drop +q / −q</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       MAIN CONTENT CONTAINER
+       ========================================================================= -->
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 space-y-20">
+
+    <!-- =======================================================================
+         SECTION 1: INTERACTIVE PROJECTS
+         ======================================================================= -->
+    <section id="projects" class="space-y-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest accent-text font-semibold">01 // Interactive Case Studies</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-main mt-1">Flagship Projects &amp; Live Sandboxes</h2>
+        </div>
+        <p class="text-sm text-sub max-w-md">
+          Each showcase embeds a lightweight interactive micro-demo built directly into the browser so you can test the core mechanics immediately.
+        </p>
+      </div>
+
+      <!-- =====================================================================
+           PROJECT 1: VISUALIZING PHYSICS (3 LIVE SWITCHABLE SANDBOXES)
+           ===================================================================== -->
+      <article class="surface-card rounded-3xl p-5 sm:p-8 space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+          <div class="space-y-2 max-w-2xl">
+            <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+              <span class="px-2.5 py-1 rounded-full accent-badge font-medium">EdTech &amp; Simulation</span>
+              <span class="text-mute">Jan 2026 – May 2026</span>
+              <span class="text-mute">· Standalone Windows .exe</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold text-main">Visualizing Physics — Interactive Python Simulation Suite</h3>
+            <p class="text-sm text-sub leading-relaxed">
+              Engineered a standalone desktop physics learning suite featuring vectorized NumPy solvers, sub-stepped RK4 ODE integration, blitted Matplotlib animations (~33–50 FPS), interactive coordinate field probes (Ex, Ey, Bx, By), regex-parsed theory guides, and 25 auto-graded quizzes—packaged via PyInstaller for zero-setup student distribution.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 lg:max-w-xs lg:justify-end">
+            <span class="px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">Python</span>
+            <span class="px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">Tkinter (ttk)</span>
+            <span class="px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">NumPy</span>
+            <span class="px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">Matplotlib</span>
+            <span class="px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">PyInstaller</span>
+          </div>
+        </div>
+
+        <!-- Sandbox Switcher Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-500/15">
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Physics simulation modules">
+            <button type="button" data-sim="collisions" class="phys-tab tab-pill active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium cursor-pointer">
+              2D Multi-Particle Collisions
+            </button>
+            <button type="button" data-sim="pendulum" class="phys-tab tab-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium cursor-pointer">
+              Chaotic Double Pendulum
+            </button>
+            <button type="button" data-sim="spacetime" class="phys-tab tab-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium cursor-pointer">
+              3D Spacetime Curvature
+            </button>
+          </div>
+
+          <button id="phys-reset" type="button" class="px-3.5 py-2 rounded-xl surface-inset text-xs font-mono font-medium text-main hover:border-sky-400/50 cursor-pointer">
+            ↻ Reset Module
+          </button>
+        </div>
+
+        <!-- Explicit-Height Interactive Canvas Viewport (Guaranteed Visible) -->
+        <div class="relative w-full h-[360px] sm:h-[380px] rounded-2xl overflow-hidden surface-inset">
+          <canvas id="physics-canvas" class="cursor-pointer"></canvas>
+          <!-- Live Telemetry Overlay -->
+          <div id="phys-telemetry" class="absolute top-3 left-3 px-3 py-1.5 rounded-xl nav-glass font-mono text-[11px] text-main pointer-events-none">
+            Initializing solver...
+          </div>
+          <div id="phys-hint" class="absolute bottom-3 right-3 px-3 py-1.5 rounded-xl nav-glass font-mono text-[11px] text-sub pointer-events-none">
+            Click / tap inside viewport to emit radial impulse
+          </div>
+        </div>
+
+        <!-- Dynamic Per-Module Parameter Controls -->
+        <div id="phys-controls" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 p-4 rounded-2xl surface-inset text-xs font-mono">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </article>
+
+      <!-- =====================================================================
+           PROJECT 2 & PROJECT 3 GRID
+           ===================================================================== -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+        <!-- PROJECT 2: PLANT DISEASE DETECTION & CROP INSIGHTS -->
+        <article class="surface-card rounded-3xl p-5 sm:p-7 flex flex-col justify-between gap-6">
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+              <span class="px-2.5 py-1 rounded-full accent-badge font-medium">Computer Vision &amp; AgriTech</span>
+              <span class="text-mute">Jan 2026 – May 2026</span>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-bold text-main">Plant Disease Detection &amp; Crop Insights</h3>
+              <p class="text-sm text-sub mt-2 leading-relaxed">
+                End-to-end Python application powered by a frozen <span class="text-main font-medium">MobileNetV2</span> transfer learning pipeline (128×128 RGB normalized to <code class="font-mono text-xs">[-1, 1]</code>, GlobalAveragePooling2D, 128-unit ReLU, 0.2 Dropout) classifying <span class="text-main font-medium">38 leaf health classes across 14 crops</span> trained on 162,916 images, paired with live OpenWeatherMap analytics.
+              </p>
+            </div>
+
+            <!-- Interactive Leaf Inspector Controls -->
+            <div class="space-y-3">
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-leaf="0" class="leaf-sample-btn tab-pill active px-2.5 py-1.5 rounded-lg text-[11px] font-mono cursor-pointer">Tomato Blight</button>
+                <button type="button" data-leaf="1" class="leaf-sample-btn tab-pill px-2.5 py-1.5 rounded-lg text-[11px] font-mono cursor-pointer">Apple Scab</button>
+                <button type="button" data-leaf="2" class="leaf-sample-btn tab-pill px-2.5 py-1.5 rounded-lg text-[11px] font-mono cursor-pointer">Corn Rust</button>
+                <button type="button" data-leaf="3" class="leaf-sample-btn tab-pill px-2.5 py-1.5 rounded-lg text-[11px] font-mono cursor-pointer">Potato Healthy</button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
+                <!-- Leaf Canvas Inspector -->
+                <div class="space-y-2">
+                  <div class="relative w-full h-[210px] rounded-2xl overflow-hidden surface-inset">
+                    <canvas id="leaf-canvas"></canvas>
+                    <div id="leaf-view-badge" class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md nav-glass font-mono text-[10px] text-main">
+                      RGB Input · 128×128
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-3 gap-1.5">
+                    <button type="button" data-view="rgb" class="leaf-view-btn tab-pill active py-1.5 rounded-lg text-[11px] font-mono cursor-pointer">RGB</button>
+                    <button type="button" data-view="tensor" class="leaf-view-btn tab-pill py-1.5 rounded-lg text-[11px] font-mono cursor-pointer">[-1, 1]</button>
+                    <button type="button" data-view="mask" class="leaf-view-btn tab-pill py-1.5 rounded-lg text-[11px] font-mono cursor-pointer">CV Mask</button>
+                  </div>
+                </div>
+
+                <!-- Softmax Confidence & Weather Telemetry -->
+                <div class="flex flex-col justify-between gap-3 p-3.5 rounded-2xl surface-inset">
+                  <div class="space-y-2.5">
+                    <div class="flex items-center justify-between text-[11px] font-mono">
+                      <span class="text-mute uppercase">Top-3 Softmax</span>
+                      <span id="leaf-latency" class="text-emerald-400">14 ms</span>
+                    </div>
+                    <div id="softmax-bars" class="space-y-2.5"></div>
+                  </div>
+
+                  <div id="weather-readout" class="pt-2.5 border-t border-slate-500/15 font-mono text-[11px] text-sub space-y-1">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-500/15">
+            <span class="px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">TensorFlow / Keras</span>
+            <span class="px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">MobileNetV2</span>
+            <span class="px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">OpenCV</span>
+            <span class="px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">Pandas</span>
+            <span class="px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">OpenWeatherMap API</span>
+            <span class="px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">Streamlit</span>
+          </div>
+        </article>
+
+        <!-- PROJECT 3: UNITY COLOR-THEORY GAME (SPECTRUM PROTOCOL) -->
+        <article class="surface-card rounded-3xl p-5 sm:p-7 flex flex-col justify-between gap-6">
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+              <span class="px-2.5 py-1 rounded-full accent-badge font-medium">Game Dev · Color Theory</span>
+              <span class="text-mute">Unity Engine</span>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-bold text-main">Spectrum Protocol — Color-Theory Puzzle Game</h3>
+              <p class="text-sm text-sub mt-2 leading-relaxed">
+                Designed and built an original Unity game where players solve environmental lock chambers by combining additive light emitters and subtractive pigment filters. Try the interactive 3-level Color-Lock Chamber mini-puzzle below.
+              </p>
+            </div>
+
+            <!-- Interactive Color-Lock Chamber Mini-Puzzle -->
+            <div class="p-4 rounded-2xl surface-inset space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-lvl="0" class="unity-lvl-btn tab-pill active px-2.5 py-1 rounded-lg text-xs font-mono cursor-pointer">L1</button>
+                  <button type="button" data-lvl="1" class="unity-lvl-btn tab-pill px-2.5 py-1 rounded-lg text-xs font-mono cursor-pointer">L2</button>
+                  <button type="button" data-lvl="2" class="unity-lvl-btn tab-pill px-2.5 py-1 rounded-lg text-xs font-mono cursor-pointer">L3</button>
+                </div>
+                <span id="unity-mode-badge" class="font-mono text-[11px] px-2.5 py-1 rounded-lg surface-card text-sub">
+                  Mode: Additive RGB
+                </span>
+              </div>
+
+              <!-- Target vs Current Chamber Swatches -->
+              <div class="grid grid-cols-2 gap-3">
+                <div class="p-3 rounded-xl surface-card space-y-2">
+                  <div class="flex items-center justify-between text-[11px] font-mono">
+                    <span class="text-mute">TARGET LOCK</span>
+                    <span id="unity-target-hex" class="text-main">#FFFF00</span>
+                  </div>
+                  <div id="unity-target-swatch" class="h-20 rounded-xl border border-slate-500/25 shadow-inner transition-colors duration-300"></div>
+                </div>
+                <div class="p-3 rounded-xl surface-card space-y-2">
+                  <div class="flex items-center justify-between text-[11px] font-mono">
+                    <span class="text-mute">CHAMBER BEAM</span>
+                    <span id="unity-current-hex" class="text-main">#000000</span>
+                  </div>
+                  <div id="unity-current-swatch" class="h-20 rounded-xl border border-slate-500/25 shadow-inner transition-colors duration-300"></div>
+                </div>
+              </div>
+
+              <!-- Tactile Channel Emitter / Filter Toggles -->
+              <div id="unity-channels" class="grid grid-cols-3 gap-2">
+                <!-- Populated by JS -->
+              </div>
+
+              <!-- Puzzle Status Bar -->
+              <div class="flex items-center justify-between gap-3 pt-1">
+                <span id="unity-status" class="font-mono text-xs text-sub">Combine emitters to match target wavelength.</span>
+                <button id="unity-next-btn" type="button" class="hidden px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-mono text-xs font-semibold cursor-pointer">
+                  Next Level →
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-500/15">
+            <span class="px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">Unity Engine</span>
+            <span class="px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">C#</span>
+            <span class="px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">Color Theory</span>
+            <span class="px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">Lighting &amp; Shaders</span>
+            <span class="px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">Figma UI</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 2: 3D & BPY PROCEDURAL STUDIO (COMPLEX GEOMETRY + COLLAPSIBLE SCRIPT)
+         ======================================================================= -->
+    <section id="studio-3d" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest accent-text font-semibold">02 // Blender &amp; Python Scripting</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-main mt-1">3D &amp; <code class="font-mono text-xl sm:text-2xl">bpy</code> Procedural Studio</h2>
+        </div>
+        <p class="text-sm text-sub max-w-md">
+          Drag to orbit, adjust procedural parameters in real time, inspect shading modes, and expand the synchronized Blender <code class="font-mono text-xs">bpy / bmesh</code> generator script.
+        </p>
+      </div>
+
+      <div class="surface-card rounded-3xl overflow-hidden">
+        <!-- Studio Toolbar -->
+        <div class="p-4 sm:p-5 border-b border-slate-500/15 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Procedural 3D models">
+            <button type="button" data-model="torus" class="model-tab tab-pill active px-3.5 py-2 rounded-xl text-xs font-medium cursor-pointer">
+              Sculpted (p, q) Torus Knot
+            </button>
+            <button type="button" data-model="artifact" class="model-tab tab-pill px-3.5 py-2 rounded-xl text-xs font-medium cursor-pointer">
+              Geodesic Sci-Fi Artifact
+            </button>
+            <button type="button" data-model="terrain" class="model-tab tab-pill px-3.5 py-2 rounded-xl text-xs font-medium cursor-pointer">
+              Ridged Alpine Terrain
+            </button>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Shading modes">
+            <button type="button" data-render="solid" class="render-tab tab-pill active px-3 py-1.5 rounded-lg text-xs font-mono cursor-pointer">Shaded</button>
+            <button type="button" data-render="clay" class="render-tab tab-pill px-3 py-1.5 rounded-lg text-xs font-mono cursor-pointer">Clay MatCap</button>
+            <button type="button" data-render="wire" class="render-tab tab-pill px-3 py-1.5 rounded-lg text-xs font-mono cursor-pointer">Wire + Verts</button>
+          </div>
+        </div>
+
+        <!-- 3D Viewport -->
+        <div class="relative w-full h-[380px] sm:h-[430px] surface-inset border-0">
+          <canvas id="studio-canvas" class="cursor-grab active:cursor-grabbing"></canvas>
+          <div id="studio-stats" class="absolute top-3.5 left-3.5 px-3 py-1.5 rounded-xl nav-glass font-mono text-[11px] text-main pointer-events-none">
+            Tris: 0 · Verts: 0
+          </div>
+          <div class="absolute bottom-3.5 right-3.5 px-3 py-1.5 rounded-xl nav-glass font-mono text-[11px] text-sub pointer-events-none">
+            Drag to orbit · Scroll or slider to zoom
+          </div>
+        </div>
+
+        <!-- Real-Time Procedural Geometry Sliders -->
+        <div class="p-4 sm:p-5 border-t border-slate-500/15 grid grid-cols-1 sm:grid-cols-3 gap-4 font-mono text-xs">
+          <label class="flex flex-col gap-1.5">
+            <span class="flex justify-between text-sub">
+              <span id="studio-p1-label">Knot Winding (p)</span>
+              <span id="studio-p1-val" class="text-main">3</span>
+            </span>
+            <input id="studio-p1" type="range" min="2" max="5" step="1" value="3" />
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="flex justify-between text-sub">
+              <span id="studio-p2-label">Tube Radius</span>
+              <span id="studio-p2-val" class="text-main">0.34</span>
+            </span>
+            <input id="studio-p2" type="range" min="18" max="52" step="1" value="34" />
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="flex justify-between text-sub">
+              <span>Camera Zoom</span>
+              <span id="studio-zoom-val" class="text-main">1.00×</span>
+            </span>
+            <input id="studio-zoom" type="range" min="65" max="155" step="1" value="100" />
+          </label>
+        </div>
+
+        <!-- Collapsible Live Blender bpy Script Drawer (Collapsed by Default) -->
+        <div class="border-t border-slate-500/15">
+          <div
+            id="bpy-toggle"
+            role="button"
+            tabindex="0"
+            aria-expanded="false"
+            aria-controls="bpy-drawer"
+            class="w-full px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 cursor-pointer hover:bg-sky-500/5 transition-colors select-none"
+          >
+            <div class="flex items-center gap-3">
+              <svg id="bpy-chevron" class="w-4 h-4 text-sub" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+              <span class="font-mono text-xs sm:text-sm font-semibold text-main">Live Blender <code class="accent-text">bpy</code> Script</span>
+              <span id="bpy-filename" class="px-2 py-0.5 rounded-md surface-inset font-mono text-[11px] text-sub">gen_torus_knot.py</span>
+              <span id="bpy-lines" class="hidden sm:inline font-mono text-[11px] text-mute">0 lines</span>
+            </div>
+
+            <button
+              id="bpy-copy"
+              type="button"
+              class="px-3 py-1.5 rounded-lg accent-badge font-mono text-xs font-medium hover:opacity-90 cursor-pointer"
+            >
+              Copy Script
+            </button>
+          </div>
+
+          <div id="bpy-drawer" class="collapsible-body">
+            <div class="collapsible-inner">
+              <pre class="p-4 sm:p-5 overflow-x-auto text-xs font-mono leading-relaxed text-sub border-t border-slate-500/15" style="background-color: var(--code-bg);"><code id="bpy-code"></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 3: EDUCATION & TOOLKIT
+         ======================================================================= -->
+    <section id="education" class="space-y-6">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-widest accent-text font-semibold">03 // Background &amp; Stack</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-main mt-1">Education &amp; Technical Toolkit</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Academic Card -->
+        <div class="lg:col-span-5 surface-card rounded-3xl p-6 flex flex-col justify-between gap-5">
+          <div class="space-y-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full accent-badge font-mono text-xs">
+              2025 – 2029
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-main">Rishiraj S. Singh</h3>
+              <p class="text-sm font-semibold accent-text mt-1">B.Tech in Computer Science &amp; Engineering (CSE)</p>
+              <p class="text-sm text-sub mt-0.5">University of Petroleum and Energy Studies (UPES)</p>
+            </div>
+            <p class="text-sm text-sub leading-relaxed">
+              Focusing on the intersection of applied machine learning, numerical physics simulations, procedural 3D tooling, and interactive game design.
+            </p>
+          </div>
+
+          <div class="pt-4 border-t border-slate-500/15 grid grid-cols-2 gap-3 font-mono text-xs">
+            <div class="p-3 rounded-xl surface-inset">
+              <div class="text-mute text-[10px] uppercase">Focus Areas</div>
+              <div class="text-main font-semibold mt-0.5">CV · Physics · 3D</div>
+            </div>
+            <div class="p-3 rounded-xl surface-inset">
+              <div class="text-mute text-[10px] uppercase">Degree Track</div>
+              <div class="text-main font-semibold mt-0.5">B.Tech CSE</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Categorized Toolkit Card -->
+        <div class="lg:col-span-7 surface-card rounded-3xl p-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div class="space-y-2.5">
+            <h4 class="font-mono text-xs uppercase tracking-wider text-mute">Machine Learning &amp; Vision</h4>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-xl surface-inset text-xs font-medium text-main">Python</span>
+              <span class="px-3 py-1.5 rounded-xl surface-inset text-xs font-medium text-main">TensorFlow</span>
+              <span class="px-3 py-1.5 rounded-xl surface-inset text-xs font-medium text-main">Keras (MobileNetV2)</span>
+              <span class="px-3 py-1.5 rounded-xl surface-inset text-xs font-medium text-main">OpenCV</span>
+              <span class="px-3 py-1.5 rounded-xl surface-inset text-xs font-medium text-main">NumPy &amp; Pandas</span>
+              <span class="px-3 py-1.5 rounded-xl surface-inset text-xs font-medium text-main">Streamlit</span>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <h4 class="font-mono text-xs uppercase tracking-wider text-mute">Simulation &amp; Desktop Systems</h4>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-xl surface-inset text-xs font-medium text-main">Numerical ODEs (RK4)</span>
+              <span class="px-3 py-1.5 rounded-xl surface-inset text-xs font-medium text-main">Matplotlib Animation</span>
+              <span class="px-3 py-1.5 rounded-xl surface-inset text-xs font-medium text-main">Tkinter (ttk)</span>
+              <span class="px-3 py-1.5 rounded-xl surface-inset text-xs font-medium text-main">PyInstaller (.exe)</span>
+              <span class="px-3 py-1.5 rounded-xl surface-inset text-xs font-medium text-main">REST APIs</span>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 sm:col-span-2 pt-3 border-t border-slate-500/15">
+            <h4 class="font-mono text-xs uppercase tracking-wider text-mute">3D, Game Engines &amp; Design Craft</h4>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-xl accent-badge text-xs font-medium">Blender 3D</span>
+              <span class="px-3 py-1.5 rounded-xl accent-badge text-xs font-medium">Blender Python (bpy / bmesh)</span>
+              <span class="px-3 py-1.5 rounded-xl accent-badge text-xs font-medium">Unity Engine</span>
+              <span class="px-3 py-1.5 rounded-xl accent-badge text-xs font-medium">C# Gameplay Scripting</span>
+              <span class="px-3 py-1.5 rounded-xl accent-badge text-xs font-medium">Figma Prototyping</span>
+              <span class="px-3 py-1.5 rounded-xl accent-badge text-xs font-medium">Color Theory &amp; Shaders</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 4: CONTACT BAR
+         ======================================================================= -->
+    <section id="contact" class="surface-card rounded-3xl p-6 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div class="space-y-2 max-w-xl">
+        <p class="font-mono text-xs uppercase tracking-widest accent-text font-semibold">04 // Get In Touch</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-main">Let's build something interactive.</h2>
+        <p class="text-sm text-sub">
+          Open to internships, research collaborations, computer vision builds, interactive simulations, and 3D/Unity experiments.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <a
+          href="mailto:rishii1430@gmail.com"
+          class="px-5 py-3 rounded-xl font-semibold text-sm bg-sky-500 hover:bg-sky-400 text-slate-950 transition-colors shadow-lg shadow-sky-500/20"
+        >
+          Email Me
+        </a>
+        <button
+          type="button"
+          class="copy-email-btn px-4 py-3 rounded-xl font-mono text-xs sm:text-sm surface-inset text-main hover:border-sky-400/50 transition-colors cursor-pointer"
+        >
+          Copy rishii1430@gmail.com
+        </button>
+        <a
+          href="https://github.com/rishii-i"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-4 py-3 rounded-xl font-semibold text-sm surface-inset text-main hover:border-sky-400/50 transition-colors"
+        >
+          github.com/rishii-i ↗
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       FOOTER
+       ========================================================================= -->
+  <footer class="relative z-10 border-t border-slate-500/15 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-mute">
+      <div>© 2026 Rishiraj S. Singh · B.Tech CSE, UPES (2025–2029)</div>
+      <div class="flex items-center gap-4">
+        <a href="mailto:rishii1430@gmail.com" class="hover:text-main transition-colors">rishii1430@gmail.com</a>
+        <span>·</span>
+        <a href="https://github.com/rishii-i" target="_blank" rel="noopener noreferrer" class="hover:text-main transition-colors">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Non-Blocking Toast Feedback (Replaces alert) -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 z-50 px-4 py-2.5 rounded-xl surface-card surface-opaque font-mono text-xs text-main shadow-2xl border border-sky-400/40">
+    Copied to clipboard!
+  </div>
+
+  <!-- Site-Wide Subtle Cursor Trail Canvas (Non-Interactive Overlay) -->
+  <canvas id="cursor-trail-canvas" aria-hidden="true"></canvas>
+
+  <!-- =========================================================================
+       INTERACTIVE ENGINE — THEME RADIAL REVEAL, MENU, CANVASES & SANDBOXES
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -----------------------------------------------------------------------
+         1. UTILITIES: TOAST, CLIPBOARD, COLOR LERP, RESPONSIVE CANVAS
+         ----------------------------------------------------------------------- */
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(message) {
+        if (!toastEl) return;
+        toastEl.textContent = message;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
+
+      function copyToClipboard(text, successMsg) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(successMsg || 'Copied!');
+        } catch (err) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => showToast(successMsg || 'Copied!')).catch(() => {});
+          }
+        }
+      }
+
+      document.querySelectorAll('.copy-email-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          copyToClipboard('rishii1430@gmail.com', 'Copied rishii1430@gmail.com');
+        });
+      });
+
+      function lerp(a, b, t) {
+        return a + (b - a) * t;
+      }
+
+      function hexToRgb(hex) {
+        const clean = hex.replace('#', '');
+        const num = parseInt(clean, 16);
+        return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+      }
+
+      function lerpColor(hexA, hexB, t, alpha) {
+        const a = hexToRgb(hexA);
+        const b = hexToRgb(hexB);
+        const r = Math.round(lerp(a[0], b[0], t));
+        const g = Math.round(lerp(a[1], b[1], t));
+        const bl = Math.round(lerp(a[2], b[2], t));
+        return alpha === undefined ? `rgb(${r},${g},${bl})` : `rgba(${r},${g},${bl},${alpha})`;
+      }
+
+      /**
+       * Configures a crisp DPR-aware canvas tied to its parent container.
+       * IMPORTANT: Initial sizing passes shouldNotify = false to prevent
+       * callbacks from firing before caller state variables finish initializing.
+       */
+      function setupResponsiveCanvas(canvas, onResize) {
+        if (!canvas) return null;
+        const ctx = canvas.getContext('2d');
+        const state = { w: 300, h: 200, dpr: 1 };
+
+        function resize(shouldNotify) {
+          const parent = canvas.parentElement;
+          if (!parent) return;
+          const rect = parent.getBoundingClientRect();
+          const w = Math.max(1, Math.floor(rect.width));
+          const h = Math.max(1, Math.floor(rect.height));
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const targetW = Math.floor(w * dpr);
+          const targetH = Math.floor(h * dpr);
+          if (canvas.width !== targetW || canvas.height !== targetH) {
+            canvas.width = targetW;
+            canvas.height = targetH;
+          }
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          state.w = w;
+          state.h = h;
+          state.dpr = dpr;
+          if (shouldNotify === true && typeof onResize === 'function') {
+            onResize(w, h);
+          }
+        }
+
+        resize(false);
+
+        if (typeof ResizeObserver !== 'undefined' && canvas.parentElement) {
+          const ro = new ResizeObserver(() => resize(true));
+          ro.observe(canvas.parentElement);
+        } else {
+          window.addEventListener('resize', () => resize(true));
+        }
+
+        return { ctx, state, resize };
+      }
+
+      /* -----------------------------------------------------------------------
+         2. THEME SYSTEM — RADIAL CIRCULAR REVEAL FROM SWITCH BUTTON
+         ----------------------------------------------------------------------- */
+      const rootEl = document.documentElement;
+      const themeBtn = document.getElementById('theme-toggle');
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      let savedTheme = 'dark';
+      try {
+        savedTheme = localStorage.getItem('rss-theme') || 'dark';
+      } catch (e) {
+        savedTheme = 'dark';
+      }
+
+      let currentTheme = savedTheme === 'light' ? 'light' : 'dark';
+      // 0 = dark, 1 = light (used for smooth canvas color interpolation)
+      let themeProgress = currentTheme === 'light' ? 1 : 0;
+      let targetThemeProgress = themeProgress;
+      let isThemeTransitioning = false;
+
+      rootEl.setAttribute('data-theme', currentTheme);
+
+      function getCanvasPalette() {
+        const t = themeProgress;
+        return {
+          bg: lerpColor('#070b14', '#f8fafc', t),
+          bgCard: lerpColor('#0c1322', '#f1f5f9', t),
+          grid: lerpColor('#1e293b', '#cbd5e1', t, 0.55),
+          axis: lerpColor('#475569', '#94a3b8', t, 0.7),
+          text: lerpColor('#e2e8f0', '#0f172a', t),
+          muted: lerpColor('#94a3b8', '#64748b', t),
+          accent: lerpColor('#38bdf8', '#0284c7', t),
+          accent2: lerpColor('#818cf8', '#4f46e5', t),
+          positive: lerpColor('#fb7185', '#e11d48', t),
+          negative: lerpColor('#38bdf8', '#0284c7', t),
+          emerald: lerpColor('#34d399', '#059669', t),
+          amber: lerpColor('#fbbf24', '#d97706', t),
+          t: t
+        };
+      }
+
+      function applyThemeDom(nextTheme) {
+        currentTheme = nextTheme;
+        rootEl.setAttribute('data-theme', nextTheme);
+        try {
+          localStorage.setItem('rss-theme', nextTheme);
+        } catch (e) {}
+      }
+
+      function pulseThemeButton(btn) {
+        if (!btn) return;
+        btn.classList.remove('pulsing');
+        void btn.offsetWidth;
+        btn.classList.add('pulsing');
+        setTimeout(() => btn.classList.remove('pulsing'), 600);
+      }
+
+      function toggleThemeRadial(triggerBtn) {
+        if (isThemeTransitioning) return;
+        const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        const nextProgress = nextTheme === 'light' ? 1 : 0;
+        pulseThemeButton(triggerBtn);
+
+        // Respect reduced motion preference
+        if (prefersReducedMotion.matches) {
+          applyThemeDom(nextTheme);
+          themeProgress = nextProgress;
+          targetThemeProgress = nextProgress;
+          redrawAllCanvasesNow();
+          return;
+        }
+
+        // Compute exact radial origin from the switching button center
+        const rect = triggerBtn.getBoundingClientRect();
+        const originX = rect.left + rect.width / 2;
+        const originY = rect.top + rect.height / 2;
+        const endRadius = Math.hypot(
+          Math.max(originX, window.innerWidth - originX),
+          Math.max(originY, window.innerHeight - originY)
+        );
+
+        // Use View Transitions API for crisp radial circular reveal across DOM + canvases
+        if (typeof document.startViewTransition === 'function') {
+          isThemeTransitioning = true;
+          try {
+            const transition = document.startViewTransition(() => {
+              applyThemeDom(nextTheme);
+              themeProgress = nextProgress;
+              targetThemeProgress = nextProgress;
+              redrawAllCanvasesNow();
+            });
+
+            transition.ready
+              .then(() => {
+                document.documentElement.animate(
+                  {
+                    clipPath: [
+                      `circle(0px at ${originX}px ${originY}px)`,
+                      `circle(${endRadius}px at ${originX}px ${originY}px)`
+                    ]
+                  },
+                  {
+                    duration: 680,
+                    easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                    pseudoElement: '::view-transition-new(root)'
+                  }
+                );
+              })
+              .catch(() => {})
+              .finally(() => {
+                transition.finished.finally(() => {
+                  isThemeTransitioning = false;
+                });
+              });
+            return;
+          } catch (err) {
+            isThemeTransitioning = false;
+          }
+        }
+
+        // Fallback: smooth CSS transition + canvas color lerp
+        rootEl.classList.add('theme-transitioning');
+        applyThemeDom(nextTheme);
+        targetThemeProgress = nextProgress;
+        setTimeout(() => {
+          rootEl.classList.remove('theme-transitioning');
+        }, 520);
+      }
+
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => toggleThemeRadial(themeBtn));
+      }
+
+      /* -----------------------------------------------------------------------
+         3. SMOOTH MORPHING HAMBURGER MENU & STAGGERED DRAWER
+         ----------------------------------------------------------------------- */
+      const menuToggle = document.getElementById('menu-toggle');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      const mobileScrim = document.getElementById('mobile-scrim');
+
+      function setMenuOpen(open) {
+        if (!menuToggle || !mobileDrawer || !mobileScrim) return;
+        menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        mobileDrawer.classList.toggle('open', open);
+        mobileScrim.classList.toggle('open', open);
+      }
+
+      if (menuToggle) {
+        menuToggle.addEventListener('click', () => {
+          const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+          setMenuOpen(!isOpen);
+        });
+      }
+      if (mobileScrim) {
+        mobileScrim.addEventListener('click', () => setMenuOpen(false));
+      }
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => setMenuOpen(false));
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') setMenuOpen(false);
+      });
+
+      /* -----------------------------------------------------------------------
+         4. HERO SECTION — LIVE ELECTRIC FIELD VECTOR CANVAS
+         ----------------------------------------------------------------------- */
+      const heroCanvas = document.getElementById('hero-canvas');
+      const heroExEl = document.getElementById('hero-ex');
+      const heroEyEl = document.getElementById('hero-ey');
+      const heroEmagEl = document.getElementById('hero-emag');
+      const heroCountEl = document.getElementById('hero-charge-count');
+      const heroClearBtn = document.getElementById('hero-clear-charges');
+
+      const heroState = {
+        charges: [
+          { rx: 0.68, ry: 0.36, q: 1 },
+          { rx: 0.82, ry: 0.64, q: -1 }
+        ],
+        nextSign: 1,
+        pointer: { x: 0.72, y: 0.48, active: false }
+      };
+
+      const heroSurf = setupResponsiveCanvas(heroCanvas, () => drawHeroField(0));
+
+      function updateHeroChargeCount() {
+        if (heroCountEl) heroCountEl.textContent = String(heroState.charges.length);
+      }
+      updateHeroChargeCount();
+
+      function computeElectricField(px, py, w, h) {
+        let ex = 0;
+        let ey = 0;
+        const k = 16000;
+        for (let i = 0; i < heroState.charges.length; i++) {
+          const c = heroState.charges[i];
+          const dx = px - c.rx * w;
+          const dy = py - c.ry * h;
+          const r2 = dx * dx + dy * dy + 650;
+          const r = Math.sqrt(r2);
+          const mag = (k * c.q) / r2;
+          ex += (mag * dx) / r;
+          ey += (mag * dy) / r;
+        }
+        if (heroState.pointer.active) {
+          const dx = px - heroState.pointer.x * w;
+          const dy = py - heroState.pointer.y * h;
+          const r2 = dx * dx + dy * dy + 1100;
+          const r = Math.sqrt(r2);
+          const mag = (9000 * 0.65) / r2;
+          ex += (mag * dx) / r;
+          ey += (mag * dy) / r;
+        }
+        return { ex, ey };
+      }
+
+      function drawHeroField(timeSec) {
+        if (!heroSurf) return;
+        const { ctx, state } = heroSurf;
+        const { w, h } = state;
+        if (w < 2 || h < 2) return;
+        const pal = getCanvasPalette();
+
+        // Keep hero canvas transparent so the background honeycomb sits gently beneath arrows & text
+        ctx.clearRect(0, 0, w, h);
+
+        // Vector arrow lattice
+        const spacing = w < 640 ? 34 : 38;
+        const cols = Math.ceil(w / spacing);
+        const rows = Math.ceil(h / spacing);
+
+        ctx.lineWidth = 1.25;
+        for (let gy = 0; gy <= rows; gy++) {
+          const y = gy * spacing + spacing * 0.5;
+          for (let gx = 0; gx <= cols; gx++) {
+            const x = gx * spacing + spacing * 0.5;
+            const { ex, ey } = computeElectricField(x, y, w, h);
+            const mag = Math.hypot(ex, ey);
+            const norm = Math.min(1, mag / 18);
+            const len = 7 + norm * 14;
+            const angle = Math.atan2(ey, ex);
+
+            const alpha = 0.16 + norm * 0.56;
+            ctx.strokeStyle = lerpColor(
+              pal.t < 0.5 ? '#38bdf8' : '#0284c7',
+              pal.t < 0.5 ? '#818cf8' : '#4f46e5',
+              norm,
+              alpha
+            );
+
+            const x2 = x + Math.cos(angle) * len;
+            const y2 = y + Math.sin(angle) * len;
+
+            ctx.beginPath();
+            ctx.moveTo(x - Math.cos(angle) * len * 0.35, y - Math.sin(angle) * len * 0.35);
+            ctx.lineTo(x2, y2);
+            ctx.stroke();
+
+            // Tiny arrowhead
+            const head = 3.5 + norm * 1.5;
+            ctx.beginPath();
+            ctx.moveTo(x2, y2);
+            ctx.lineTo(x2 - Math.cos(angle - 0.55) * head, y2 - Math.sin(angle - 0.55) * head);
+            ctx.moveTo(x2, y2);
+            ctx.lineTo(x2 - Math.cos(angle + 0.55) * head, y2 - Math.sin(angle + 0.55) * head);
+            ctx.stroke();
+          }
+        }
+
+        // Draw point charges (+q / -q) with soft pulse halo
+        const pulse = 1 + Math.sin(timeSec * 2.8) * 0.1;
+        heroState.charges.forEach((c) => {
+          const cx = c.rx * w;
+          const cy = c.ry * h;
+          const isPos = c.q > 0;
+          const col = isPos ? pal.positive : pal.negative;
+
+          const grad = ctx.createRadialGradient(cx, cy, 4, cx, cy, 34 * pulse);
+          grad.addColorStop(0, isPos ? 'rgba(251,113,133,0.45)' : 'rgba(56,189,248,0.45)');
+          grad.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 34 * pulse, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = col;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 10, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '700 12px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(isPos ? '+' : '−', cx, cy + 0.5);
+        });
+
+        // Update corner probe telemetry
+        const px = heroState.pointer.x * w;
+        const py = heroState.pointer.y * h;
+        const probe = computeElectricField(px, py, w, h);
+        const emag = Math.hypot(probe.ex, probe.ey);
+        if (heroExEl) heroExEl.textContent = probe.ex.toFixed(2);
+        if (heroEyEl) heroEyEl.textContent = probe.ey.toFixed(2);
+        if (heroEmagEl) heroEmagEl.textContent = emag.toFixed(2);
+      }
+
+      if (heroCanvas) {
+        const updateHeroPointer = (clientX, clientY) => {
+          const rect = heroCanvas.getBoundingClientRect();
+          if (rect.width < 1 || rect.height < 1) return;
+          heroState.pointer.x = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+          heroState.pointer.y = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
+          heroState.pointer.active = true;
+        };
+
+        heroCanvas.addEventListener('mousemove', (e) => updateHeroPointer(e.clientX, e.clientY));
+        heroCanvas.addEventListener('mouseleave', () => { heroState.pointer.active = false; });
+        heroCanvas.addEventListener('click', (e) => {
+          const rect = heroCanvas.getBoundingClientRect();
+          const rx = (e.clientX - rect.left) / rect.width;
+          const ry = (e.clientY - rect.top) / rect.height;
+          if (heroState.charges.length >= 3) {
+            heroState.charges.shift();
+          }
+          heroState.charges.push({ rx, ry, q: heroState.nextSign });
+          heroState.nextSign *= -1;
+          updateHeroChargeCount();
+        });
+      }
+
+      if (heroClearBtn) {
+        heroClearBtn.addEventListener('click', () => {
+          heroState.charges = [
+            { rx: 0.68, ry: 0.36, q: 1 },
+            { rx: 0.82, ry: 0.64, q: -1 }
+          ];
+          heroState.nextSign = 1;
+          updateHeroChargeCount();
+        });
+      }
+
+      /* -----------------------------------------------------------------------
+         5. PROJECT 1 — VISUALIZING PHYSICS (3 LIVE SANDBOXES)
+         ----------------------------------------------------------------------- */
+      const physCanvas = document.getElementById('physics-canvas');
+      const physControlsEl = document.getElementById('phys-controls');
+      const physTelemetryEl = document.getElementById('phys-telemetry');
+      const physHintEl = document.getElementById('phys-hint');
+      const physResetBtn = document.getElementById('phys-reset');
+
+      let activePhysicsSim = 'collisions';
+      let simFps = 60;
+
+      // Module A: 2D Multi-Particle Collisions
+      const collState = {
+        count: 4,
+        restitution: 0.94,
+        particles: [],
+        shockwaves: []
+      };
+
+      // Module B: Chaotic Double Pendulum (RK4)
+      const pendState = {
+        g: 9.81,
+        damping: 0.002,
+        a1: Math.PI * 0.72,
+        a2: Math.PI * 0.88,
+        w1: 0,
+        w2: 0,
+        m1: 1.4,
+        m2: 1.0,
+        l1: 1.0,
+        l2: 0.95,
+        trail: []
+      };
+
+      // Module C: 3D Spacetime Curvature
+      const spaceState = {
+        mass: 1.35,
+        yaw: 0.58,
+        pitch: 0.62,
+        orbitAngle: 0,
+        orbitTrail: [],
+        dragging: false,
+        lastX: 0,
+        lastY: 0
+      };
+
+      const physSurf = setupResponsiveCanvas(physCanvas, () => {
+        if (activePhysicsSim === 'collisions') clampParticlesToBounds();
+        drawPhysicsSim(0);
+      });
+
+      function initCollisions() {
+        const w = physSurf ? physSurf.state.w : 600;
+        const h = physSurf ? physSurf.state.h : 360;
+        const colors = ['#38bdf8', '#818cf8', '#34d399', '#fb7185', '#fbbf24'];
+        collState.particles = [];
+        for (let i = 0; i < collState.count; i++) {
+          const r = 16 + (i % 3) * 5;
+          const angle = (i / collState.count) * Math.PI * 2 + 0.4;
+          const speed = 110 + (i % 3) * 35;
+          collState.particles.push({
+            x: w * (0.22 + (i / Math.max(1, collState.count - 1)) * 0.56),
+            y: h * (0.35 + ((i % 2) * 0.3)),
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            r: r,
+            m: r * r * 0.04,
+            color: colors[i % colors.length]
+          });
+        }
+        collState.shockwaves = [];
+      }
+
+      function clampParticlesToBounds() {
+        if (!physSurf) return;
+        const { w, h } = physSurf.state;
+        collState.particles.forEach((p) => {
+          p.x = Math.max(p.r + 4, Math.min(w - p.r - 4, p.x));
+          p.y = Math.max(p.r + 4, Math.min(h - p.r - 4, p.y));
+        });
+      }
+
+      function initPendulum() {
+        pendState.a1 = Math.PI * 0.72 + (Math.random() - 0.5) * 0.15;
+        pendState.a2 = Math.PI * 0.88 + (Math.random() - 0.5) * 0.15;
+        pendState.w1 = 0;
+        pendState.w2 = 0;
+        pendState.trail = [];
+      }
+
+      function initSpacetime() {
+        spaceState.yaw = 0.58;
+        spaceState.pitch = 0.62;
+        spaceState.orbitAngle = 0;
+        spaceState.orbitTrail = [];
+      }
+
+      function renderPhysicsControls() {
+        if (!physControlsEl) return;
+        if (activePhysicsSim === 'collisions') {
+          if (physHintEl) physHintEl.textContent = 'Click / tap viewport to emit radial impulse';
+          physControlsEl.innerHTML = `
+            <label class="flex flex-col gap-1.5">
+              <span class="flex justify-between text-sub"><span>Particle Count</span><span id="c-count-val" class="text-main">${collState.count}</span></span>
+              <input id="c-count" type="range" min="2" max="5" step="1" value="${collState.count}" />
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="flex justify-between text-sub"><span>Restitution (e)</span><span id="c-rest-val" class="text-main">${collState.restitution.toFixed(2)}</span></span>
+              <input id="c-rest" type="range" min="0.50" max="1.00" step="0.02" value="${collState.restitution}" />
+            </label>
+            <div class="flex items-center text-sub">
+              <span>Solver: Elastic/Inelastic impulse + overlap projection</span>
+            </div>
+          `;
+          document.getElementById('c-count').addEventListener('input', (e) => {
+            collState.count = parseInt(e.target.value, 10);
+            document.getElementById('c-count-val').textContent = collState.count;
+            initCollisions();
+          });
+          document.getElementById('c-rest').addEventListener('input', (e) => {
+            collState.restitution = parseFloat(e.target.value);
+            document.getElementById('c-rest-val').textContent = collState.restitution.toFixed(2);
+          });
+        } else if (activePhysicsSim === 'pendulum') {
+          if (physHintEl) physHintEl.textContent = 'Click / tap viewport to perturb angular velocity';
+          physControlsEl.innerHTML = `
+            <label class="flex flex-col gap-1.5">
+              <span class="flex justify-between text-sub"><span>Gravity (m/s²)</span><span id="p-grav-val" class="text-main">${pendState.g.toFixed(1)}</span></span>
+              <input id="p-grav" type="range" min="3" max="20" step="0.5" value="${pendState.g}" />
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="flex justify-between text-sub"><span>Damping</span><span id="p-damp-val" class="text-main">${pendState.damping.toFixed(3)}</span></span>
+              <input id="p-damp" type="range" min="0" max="0.025" step="0.001" value="${pendState.damping}" />
+            </label>
+            <div class="flex items-center text-sub">
+              <span>Integrator: 8× sub-stepped 4th-order Runge-Kutta (RK4)</span>
+            </div>
+          `;
+          document.getElementById('p-grav').addEventListener('input', (e) => {
+            pendState.g = parseFloat(e.target.value);
+            document.getElementById('p-grav-val').textContent = pendState.g.toFixed(1);
+          });
+          document.getElementById('p-damp').addEventListener('input', (e) => {
+            pendState.damping = parseFloat(e.target.value);
+            document.getElementById('p-damp-val').textContent = pendState.damping.toFixed(3);
+          });
+        } else {
+          if (physHintEl) physHintEl.textContent = 'Drag inside viewport to tilt 3D spacetime grid';
+          physControlsEl.innerHTML = `
+            <label class="flex flex-col gap-1.5">
+              <span class="flex justify-between text-sub"><span>Central Mass (M)</span><span id="s-mass-val" class="text-main">${spaceState.mass.toFixed(2)} M☉</span></span>
+              <input id="s-mass" type="range" min="0.4" max="2.4" step="0.05" value="${spaceState.mass}" />
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="flex justify-between text-sub"><span>Camera Tilt</span><span id="s-pitch-val" class="text-main">${Math.round(spaceState.pitch * 57.3)}°</span></span>
+              <input id="s-pitch" type="range" min="0.25" max="1.25" step="0.02" value="${spaceState.pitch}" />
+            </label>
+            <div class="flex items-center text-sub">
+              <span>Metric: Flamm's paraboloid gravitational well + geodesic orbit</span>
+            </div>
+          `;
+          document.getElementById('s-mass').addEventListener('input', (e) => {
+            spaceState.mass = parseFloat(e.target.value);
+            document.getElementById('s-mass-val').textContent = spaceState.mass.toFixed(2) + ' M☉';
+          });
+          document.getElementById('s-pitch').addEventListener('input', (e) => {
+            spaceState.pitch = parseFloat(e.target.value);
+            document.getElementById('s-pitch-val').textContent = Math.round(spaceState.pitch * 57.3) + '°';
+          });
+        }
+      }
+
+      // RK4 derivatives for Double Pendulum
+      function pendulumDeriv(a1, a2, w1, w2) {
+        const { g, m1, m2, l1, l2 } = pendState;
+        const delta = a1 - a2;
+        const denom1 = l1 * (2 * m1 + m2 - m2 * Math.cos(2 * delta));
+        const denom2 = l2 * (2 * m1 + m2 - m2 * Math.cos(2 * delta));
+        const dw1 =
+          (-g * (2 * m1 + m2) * Math.sin(a1) -
+            m2 * g * Math.sin(a1 - 2 * a2) -
+            2 * Math.sin(delta) * m2 * (w2 * w2 * l2 + w1 * w1 * l1 * Math.cos(delta))) /
+          denom1;
+        const dw2 =
+          (2 *
+            Math.sin(delta) *
+            (w1 * w1 * l1 * (m1 + m2) +
+              g * (m1 + m2) * Math.cos(a1) +
+              w2 * w2 * l2 * m2 * Math.cos(delta))) /
+          denom2;
+        return [w1, w2, dw1, dw2];
+      }
+
+      function stepPhysicsSim(dt) {
+        if (!physSurf) return;
+        const { w, h } = physSurf.state;
+        const clampedDt = Math.min(dt, 0.035);
+
+        if (activePhysicsSim === 'collisions') {
+          const ps = collState.particles;
+          const e = collState.restitution;
+
+          for (let i = 0; i < ps.length; i++) {
+            const p = ps[i];
+            p.x += p.vx * clampedDt;
+            p.y += p.vy * clampedDt;
+
+            if (p.x - p.r < 0) { p.x = p.r; p.vx = Math.abs(p.vx) * e; }
+            if (p.x + p.r > w) { p.x = w - p.r; p.vx = -Math.abs(p.vx) * e; }
+            if (p.y - p.r < 0) { p.y = p.r; p.vy = Math.abs(p.vy) * e; }
+            if (p.y + p.r > h) { p.y = h - p.r; p.vy = -Math.abs(p.vy) * e; }
+          }
+
+          for (let i = 0; i < ps.length; i++) {
+            for (let j = i + 1; j < ps.length; j++) {
+              const a = ps[i];
+              const b = ps[j];
+              const dx = b.x - a.x;
+              const dy = b.y - a.y;
+              const dist = Math.hypot(dx, dy) || 0.001;
+              const minDist = a.r + b.r;
+              if (dist < minDist) {
+                const nx = dx / dist;
+                const ny = dy / dist;
+                const overlap = (minDist - dist) * 0.5;
+                a.x -= nx * overlap;
+                a.y -= ny * overlap;
+                b.x += nx * overlap;
+                b.y += ny * overlap;
+
+                const rvx = b.vx - a.vx;
+                const rvy = b.vy - a.vy;
+                const velAlongNormal = rvx * nx + rvy * ny;
+                if (velAlongNormal < 0) {
+                  const jImp = (-(1 + e) * velAlongNormal) / (1 / a.m + 1 / b.m);
+                  const ix = jImp * nx;
+                  const iy = jImp * ny;
+                  a.vx -= ix / a.m;
+                  a.vy -= iy / a.m;
+                  b.vx += ix / b.m;
+                  b.vy += iy / b.m;
+                }
+              }
+            }
+          }
+
+          for (let i = collState.shockwaves.length - 1; i >= 0; i--) {
+            collState.shockwaves[i].r += 240 * clampedDt;
+            collState.shockwaves[i].a -= 1.8 * clampedDt;
+            if (collState.shockwaves[i].a <= 0) collState.shockwaves.splice(i, 1);
+          }
+        } else if (activePhysicsSim === 'pendulum') {
+          const steps = 8;
+          const hStep = (clampedDt * 1.45) / steps;
+          for (let s = 0; s < steps; s++) {
+            const { a1, a2, w1, w2 } = pendState;
+            const k1 = pendulumDeriv(a1, a2, w1, w2);
+            const k2 = pendulumDeriv(a1 + k1[0] * hStep * 0.5, a2 + k1[1] * hStep * 0.5, w1 + k1[2] * hStep * 0.5, w2 + k1[3] * hStep * 0.5);
+            const k3 = pendulumDeriv(a1 + k2[0] * hStep * 0.5, a2 + k2[1] * hStep * 0.5, w1 + k2[2] * hStep * 0.5, w2 + k2[3] * hStep * 0.5);
+            const k4 = pendulumDeriv(a1 + k3[0] * hStep, a2 + k3[1] * hStep, w1 + k3[2] * hStep, w2 + k3[3] * hStep);
+
+            pendState.a1 += (hStep / 6) * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]);
+            pendState.a2 += (hStep / 6) * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]);
+            pendState.w1 += (hStep / 6) * (k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2]);
+            pendState.w2 += (hStep / 6) * (k1[3] + 2 * k2[3] + 2 * k3[3] + k4[3]);
+
+            const damp = Math.max(0, 1 - pendState.damping * 0.15);
+            pendState.w1 *= damp;
+            pendState.w2 *= damp;
+          }
+        } else {
+          if (!spaceState.dragging) {
+            spaceState.yaw += clampedDt * 0.22;
+          }
+          spaceState.orbitAngle += clampedDt * (0.9 + spaceState.mass * 0.65);
+        }
+      }
+
+      function drawPhysicsSim(dt) {
+        if (!physSurf) return;
+        const { ctx, state } = physSurf;
+        const { w, h } = state;
+        if (w < 2 || h < 2) return;
+        const pal = getCanvasPalette();
+
+        ctx.fillStyle = pal.bgCard;
+        ctx.fillRect(0, 0, w, h);
+
+        // Subtle engineering grid
+        ctx.strokeStyle = pal.grid;
+        ctx.lineWidth = 1;
+        const gStep = 32;
+        ctx.beginPath();
+        for (let x = gStep; x < w; x += gStep) {
+          ctx.moveTo(x, 0); ctx.lineTo(x, h);
+        }
+        for (let y = gStep; y < h; y += gStep) {
+          ctx.moveTo(0, y); ctx.lineTo(w, y);
+        }
+        ctx.stroke();
+
+        if (activePhysicsSim === 'collisions') {
+          let totalKE = 0;
+          let pxSum = 0;
+          let pySum = 0;
+
+          collState.shockwaves.forEach((sw) => {
+            ctx.strokeStyle = lerpColor('#38bdf8', '#0284c7', pal.t, Math.max(0, sw.a));
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+            ctx.stroke();
+          });
+
+          collState.particles.forEach((p, idx) => {
+            const v2 = p.vx * p.vx + p.vy * p.vy;
+            totalKE += 0.5 * p.m * v2 * 0.001;
+            pxSum += p.m * p.vx * 0.01;
+            pySum += p.m * p.vy * 0.01;
+
+            // Velocity vector
+            ctx.strokeStyle = pal.muted;
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p.x + p.vx * 0.22, p.y + p.vy * 0.22);
+            ctx.stroke();
+
+            // Particle disc
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#0f172a';
+            ctx.font = '700 11px "JetBrains Mono", monospace';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('m' + (idx + 1), p.x, p.y + 0.5);
+          });
+
+          const pMag = Math.hypot(pxSum, pySum);
+          if (physTelemetryEl) {
+            physTelemetryEl.textContent = `KE: ${totalKE.toFixed(1)} J  |  |P|: ${pMag.toFixed(1)} kg·m/s  |  ${Math.round(simFps)} FPS`;
+          }
+        } else if (activePhysicsSim === 'pendulum') {
+          const cx = w * 0.5;
+          const cy = h * 0.34;
+          const scale = Math.min(w, h) * 0.27;
+          const x1 = cx + Math.sin(pendState.a1) * pendState.l1 * scale;
+          const y1 = cy + Math.cos(pendState.a1) * pendState.l1 * scale;
+          const x2 = x1 + Math.sin(pendState.a2) * pendState.l2 * scale;
+          const y2 = y1 + Math.cos(pendState.a2) * pendState.l2 * scale;
+
+          if (dt > 0) {
+            pendState.trail.push({ x: x2, y: y2 });
+            if (pendState.trail.length > 150) pendState.trail.shift();
+          }
+
+          // Fading chaotic trail
+          for (let i = 1; i < pendState.trail.length; i++) {
+            const frac = i / pendState.trail.length;
+            ctx.strokeStyle = lerpColor('#38bdf8', '#818cf8', frac, frac * 0.85);
+            ctx.lineWidth = 1 + frac * 2.2;
+            ctx.beginPath();
+            ctx.moveTo(pendState.trail[i - 1].x, pendState.trail[i - 1].y);
+            ctx.lineTo(pendState.trail[i].x, pendState.trail[i].y);
+            ctx.stroke();
+          }
+
+          // Arms
+          ctx.strokeStyle = pal.text;
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+
+          // Pivot & bobs
+          ctx.fillStyle = pal.muted;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 5, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = pal.accent;
+          ctx.beginPath();
+          ctx.arc(x1, y1, 10, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = pal.positive;
+          ctx.beginPath();
+          ctx.arc(x2, y2, 11, 0, Math.PI * 2);
+          ctx.fill();
+
+          const deg1 = (((pendState.a1 * 180) / Math.PI) % 360).toFixed(0);
+          const deg2 = (((pendState.a2 * 180) / Math.PI) % 360).toFixed(0);
+          if (physTelemetryEl) {
+            physTelemetryEl.textContent = `θ1: ${deg1}°  |  θ2: ${deg2}°  |  RK4 8× Sub-step  |  ${Math.round(simFps)} FPS`;
+          }
+        } else {
+          // 3D Spacetime Curvature Gravity Well
+          const cx = w * 0.5;
+          const cy = h * 0.48;
+          const scale = Math.min(w, h) * 0.25;
+          const cosY = Math.cos(spaceState.yaw);
+          const sinY = Math.sin(spaceState.yaw);
+          const cosP = Math.cos(spaceState.pitch);
+          const sinP = Math.sin(spaceState.pitch);
+
+          function projectWell(x, y, z) {
+            const x1 = x * cosY - z * sinY;
+            const z1 = x * sinY + z * cosY;
+            const y2 = y * cosP - z1 * sinP;
+            const z2 = y * sinP + z1 * cosP;
+            const persp = 4.5 / (4.5 + z2 * 0.35);
+            return { sx: cx + x1 * scale * persp, sy: cy + y2 * scale * persp, depth: z2 };
+          }
+
+          function wellDepth(x, z) {
+            const r = Math.hypot(x, z);
+            return (spaceState.mass * 1.18) / (r + 0.42);
+          }
+
+          const N = 16;
+          const extent = 1.7;
+          ctx.lineWidth = 1.15;
+
+          for (let i = 0; i <= N; i++) {
+            const u = -extent + (i / N) * extent * 2;
+            ctx.beginPath();
+            for (let j = 0; j <= N; j++) {
+              const v = -extent + (j / N) * extent * 2;
+              const p = projectWell(u, wellDepth(u, v) - 0.55, v);
+              if (j === 0) ctx.moveTo(p.sx, p.sy);
+              else ctx.lineTo(p.sx, p.sy);
+            }
+            ctx.strokeStyle = lerpColor('#38bdf8', '#0284c7', pal.t, 0.42);
+            ctx.stroke();
+
+            ctx.beginPath();
+            for (let j = 0; j <= N; j++) {
+              const v = -extent + (j / N) * extent * 2;
+              const p = projectWell(v, wellDepth(v, u) - 0.55, u);
+              if (j === 0) ctx.moveTo(p.sx, p.sy);
+              else ctx.lineTo(p.sx, p.sy);
+            }
+            ctx.strokeStyle = lerpColor('#818cf8', '#4f46e5', pal.t, 0.42);
+            ctx.stroke();
+          }
+
+          // Central massive star/singularity
+          const centerPt = projectWell(0, wellDepth(0, 0) - 0.72, 0);
+          const starR = 11 + spaceState.mass * 5;
+          const starGrad = ctx.createRadialGradient(centerPt.sx, centerPt.sy, 2, centerPt.sx, centerPt.sy, starR * 2);
+          starGrad.addColorStop(0, '#fbbf24');
+          starGrad.addColorStop(0.5, 'rgba(251,146,60,0.55)');
+          starGrad.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = starGrad;
+          ctx.beginPath();
+          ctx.arc(centerPt.sx, centerPt.sy, starR * 2, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#fde68a';
+          ctx.beginPath();
+          ctx.arc(centerPt.sx, centerPt.sy, starR * 0.68, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Orbiting test body on the curved surface
+          const orbR = 1.05;
+          const ox = Math.cos(spaceState.orbitAngle) * orbR;
+          const oz = Math.sin(spaceState.orbitAngle) * orbR;
+          const oy = wellDepth(ox, oz) - 0.62;
+          const orbPt = projectWell(ox, oy, oz);
+
+          if (dt > 0) {
+            spaceState.orbitTrail.push({ x: ox, y: oy, z: oz });
+            if (spaceState.orbitTrail.length > 55) spaceState.orbitTrail.shift();
+          }
+
+          ctx.beginPath();
+          spaceState.orbitTrail.forEach((pt, idx) => {
+            const pr = projectWell(pt.x, pt.y, pt.z);
+            if (idx === 0) ctx.moveTo(pr.sx, pr.sy);
+            else ctx.lineTo(pr.sx, pr.sy);
+          });
+          ctx.strokeStyle = pal.emerald;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.fillStyle = pal.emerald;
+          ctx.beginPath();
+          ctx.arc(orbPt.sx, orbPt.sy, 6.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (physTelemetryEl) {
+            physTelemetryEl.textContent = `Mass: ${spaceState.mass.toFixed(2)} M☉  |  Φ(r) = −GM/r  |  Orbit ω: ${(0.9 + spaceState.mass * 0.65).toFixed(2)} rad/s`;
+          }
+        }
+      }
+
+      // Physics interactions
+      if (physCanvas) {
+        physCanvas.addEventListener('pointerdown', (e) => {
+          const rect = physCanvas.getBoundingClientRect();
+          const px = e.clientX - rect.left;
+          const py = e.clientY - rect.top;
+
+          if (activePhysicsSim === 'collisions') {
+            collState.shockwaves.push({ x: px, y: py, r: 8, a: 0.9 });
+            collState.particles.forEach((p) => {
+              const dx = p.x - px;
+              const dy = p.y - py;
+              const d = Math.hypot(dx, dy) + 18;
+              const force = 26000 / d;
+              p.vx += (dx / d) * force * 0.08;
+              p.vy += (dy / d) * force * 0.08;
+            });
+          } else if (activePhysicsSim === 'pendulum') {
+            pendState.w1 += (Math.random() > 0.5 ? 1 : -1) * 2.2;
+            pendState.w2 += (Math.random() > 0.5 ? 1 : -1) * 3.1;
+          } else {
+            spaceState.dragging = true;
+            spaceState.lastX = e.clientX;
+            spaceState.lastY = e.clientY;
+            physCanvas.setPointerCapture(e.pointerId);
+          }
+        });
+
+        physCanvas.addEventListener('pointermove', (e) => {
+          if (!spaceState.dragging || activePhysicsSim !== 'spacetime') return;
+          const dx = e.clientX - spaceState.lastX;
+          const dy = e.clientY - spaceState.lastY;
+          spaceState.lastX = e.clientX;
+          spaceState.lastY = e.clientY;
+          spaceState.yaw += dx * 0.008;
+          spaceState.pitch = Math.max(0.25, Math.min(1.25, spaceState.pitch + dy * 0.008));
+          const pitchSlider = document.getElementById('s-pitch');
+          const pitchVal = document.getElementById('s-pitch-val');
+          if (pitchSlider) pitchSlider.value = spaceState.pitch;
+          if (pitchVal) pitchVal.textContent = Math.round(spaceState.pitch * 57.3) + '°';
+        });
+
+        const stopDrag = () => { spaceState.dragging = false; };
+        physCanvas.addEventListener('pointerup', stopDrag);
+        physCanvas.addEventListener('pointercancel', stopDrag);
+      }
+
+      document.querySelectorAll('.phys-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.phys-tab').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activePhysicsSim = btn.dataset.sim;
+          renderPhysicsControls();
+          drawPhysicsSim(0);
+        });
+      });
+
+      if (physResetBtn) {
+        physResetBtn.addEventListener('click', () => {
+          if (activePhysicsSim === 'collisions') initCollisions();
+          else if (activePhysicsSim === 'pendulum') initPendulum();
+          else initSpacetime();
+          drawPhysicsSim(0);
+        });
+      }
+
+      initCollisions();
+      initPendulum();
+      renderPhysicsControls();
+
+      /* -----------------------------------------------------------------------
+         6. PROJECT 2 — PLANT DISEASE LEAF INFERENCE INSPECTOR
+         ----------------------------------------------------------------------- */
+      const leafCanvas = document.getElementById('leaf-canvas');
+      const softmaxEl = document.getElementById('softmax-bars');
+      const weatherEl = document.getElementById('weather-readout');
+      const leafViewBadgeEl = document.getElementById('leaf-view-badge');
+      const leafLatencyEl = document.getElementById('leaf-latency');
+
+      const leafSamples = [
+        {
+          name: 'Tomato — Early Blight',
+          leafColor: '#2f855a',
+          veinColor: '#68d391',
+          lesionColor: '#7c2d12',
+          lesions: [
+            { rx: -0.09, ry: -0.07, r: 0.075 },
+            { rx: 0.10, ry: 0.06, r: 0.085 },
+            { rx: -0.03, ry: 0.16, r: 0.055 }
+          ],
+          lesionPct: '18.4%',
+          latency: '14 ms',
+          preds: [
+            { label: 'Tomato___Early_blight', conf: 95.4 },
+            { label: 'Tomato___Septoria_spot', conf: 3.1 },
+            { label: 'Tomato___Target_Spot', conf: 1.5 }
+          ],
+          weather: 'Dehradun · 27°C · Humidity 78% · High fungal spore risk'
+        },
+        {
+          name: 'Apple — Apple Scab',
+          leafColor: '#3f7d3a',
+          veinColor: '#86efac',
+          lesionColor: '#3f3f46',
+          lesions: [
+            { rx: 0.08, ry: -0.11, r: 0.07 },
+            { rx: -0.11, ry: 0.04, r: 0.065 }
+          ],
+          lesionPct: '11.2%',
+          latency: '12 ms',
+          preds: [
+            { label: 'Apple___Apple_scab', conf: 96.8 },
+            { label: 'Apple___Black_rot', conf: 2.2 },
+            { label: 'Apple___Cedar_rust', conf: 1.0 }
+          ],
+          weather: 'Shimla · 19°C · Humidity 82% · Cool damp canopy alert'
+        },
+        {
+          name: 'Corn — Common Rust',
+          leafColor: '#4d7c0f',
+          veinColor: '#bef264',
+          lesionColor: '#b45309',
+          lesions: [
+            { rx: -0.07, ry: -0.14, r: 0.05 },
+            { rx: 0.05, ry: -0.02, r: 0.06 },
+            { rx: -0.06, ry: 0.10, r: 0.055 },
+            { rx: 0.09, ry: 0.15, r: 0.045 }
+          ],
+          lesionPct: '14.9%',
+          latency: '15 ms',
+          preds: [
+            { label: 'Corn___Common_rust', conf: 94.1 },
+            { label: 'Corn___Northern_Blight', conf: 4.3 },
+            { label: 'Corn___Gray_leaf_spot', conf: 1.6 }
+          ],
+          weather: 'Ludhiana · 29°C · Humidity 68% · Monitor windborne rust'
+        },
+        {
+          name: 'Potato — Healthy',
+          leafColor: '#15803d',
+          veinColor: '#4ade80',
+          lesionColor: '#15803d',
+          lesions: [],
+          lesionPct: '0.0%',
+          latency: '11 ms',
+          preds: [
+            { label: 'Potato___healthy', conf: 98.7 },
+            { label: 'Potato___Early_blight', conf: 0.9 },
+            { label: 'Potato___Late_blight', conf: 0.4 }
+          ],
+          weather: 'Agra · 24°C · Humidity 52% · Optimal yield window'
+        }
+      ];
+
+      let activeLeafIdx = 0;
+      let activeLeafView = 'rgb';
+
+      const leafSurf = setupResponsiveCanvas(leafCanvas, () => drawLeafInspector());
+
+      function drawLeafPath(ctx, cx, cy, w, h) {
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - h * 0.39);
+        ctx.bezierCurveTo(cx + w * 0.34, cy - h * 0.24, cx + w * 0.32, cy + h * 0.22, cx, cy + h * 0.38);
+        ctx.bezierCurveTo(cx - w * 0.32, cy + h * 0.22, cx - w * 0.34, cy - h * 0.24, cx, cy - h * 0.39);
+        ctx.closePath();
+      }
+
+      function renderLeafTelemetry() {
+        const sample = leafSamples[activeLeafIdx];
+        if (leafLatencyEl) leafLatencyEl.textContent = sample.latency;
+
+        if (softmaxEl) {
+          softmaxEl.innerHTML = sample.preds
+            .map(
+              (p, i) => `
+              <div class="space-y-1">
+                <div class="flex justify-between text-[11px] font-mono">
+                  <span class="${i === 0 ? 'text-main font-semibold' : 'text-sub'} truncate pr-2">${p.label}</span>
+                  <span class="${i === 0 ? 'accent-text font-semibold' : 'text-mute'}">${p.conf.toFixed(1)}%</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-slate-500/20 overflow-hidden">
+                  <div class="h-full rounded-full ${i === 0 ? 'bg-sky-400' : 'bg-slate-400/60'} transition-all duration-300" style="width:${p.conf}%"></div>
+                </div>
+              </div>
+            `
+            )
+            .join('');
+        }
+
+        if (weatherEl) {
+          weatherEl.innerHTML = `
+            <div class="text-mute uppercase text-[10px]">OpenWeatherMap &amp; OpenCV</div>
+            <div class="text-main">${sample.weather}</div>
+            <div class="text-mute">Segmented Lesion Area: <span class="text-main font-semibold">${sample.lesionPct}</span></div>
+          `;
+        }
+      }
+
+      function drawLeafInspector() {
+        if (!leafSurf) return;
+        const { ctx, state } = leafSurf;
+        const { w, h } = state;
+        if (w < 2 || h < 2) return;
+
+        const pal = getCanvasPalette();
+        const sample = leafSamples[activeLeafIdx];
+        const cx = w * 0.5;
+        const cy = h * 0.5;
+
+        ctx.fillStyle = pal.bgCard;
+        ctx.fillRect(0, 0, w, h);
+
+        if (activeLeafView === 'rgb') {
+          if (leafViewBadgeEl) leafViewBadgeEl.textContent = 'RGB Input · 128×128';
+          drawLeafPath(ctx, cx, cy, w, h);
+          ctx.fillStyle = sample.leafColor;
+          ctx.fill();
+
+          // Midrib & veins
+          ctx.strokeStyle = sample.veinColor;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy - h * 0.34);
+          ctx.lineTo(cx, cy + h * 0.42);
+          for (let i = -2; i <= 2; i++) {
+            const vy = cy + i * h * 0.11;
+            ctx.moveTo(cx, vy);
+            ctx.lineTo(cx + w * 0.14, vy - h * 0.06);
+            ctx.moveTo(cx, vy);
+            ctx.lineTo(cx - w * 0.14, vy - h * 0.06);
+          }
+          ctx.stroke();
+
+          // Lesions
+          sample.lesions.forEach((ls) => {
+            ctx.fillStyle = sample.lesionColor;
+            ctx.beginPath();
+            ctx.arc(cx + ls.rx * w, cy + ls.ry * h, ls.r * Math.min(w, h), 0, Math.PI * 2);
+            ctx.fill();
+          });
+        } else if (activeLeafView === 'tensor') {
+          if (leafViewBadgeEl) leafViewBadgeEl.textContent = 'MobileNetV2 Tensor [-1, 1]';
+          // Quantized normalized tensor cells
+          const cols = 16;
+          const rows = 12;
+          const cw = w / cols;
+          const ch = h / rows;
+
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              const px = (c + 0.5) * cw;
+              const py = (r + 0.5) * ch;
+              const nx = (px - cx) / (w * 0.28);
+              const ny = (py - cy) / (h * 0.38);
+              const inside = nx * nx + ny * ny < 1;
+
+              let isLesion = false;
+              sample.lesions.forEach((ls) => {
+                if (Math.hypot(px - (cx + ls.rx * w), py - (cy + ls.ry * h)) < ls.r * Math.min(w, h) * 1.15) {
+                  isLesion = true;
+                }
+              });
+
+              let val = -0.82;
+              if (inside) val = isLesion ? 0.88 : 0.26;
+              ctx.fillStyle = isLesion
+                ? 'rgba(251, 113, 133, 0.78)'
+                : inside
+                  ? 'rgba(56, 189, 248, 0.42)'
+                  : lerpColor('#0f172a', '#e2e8f0', pal.t, 0.85);
+              ctx.fillRect(c * cw + 1, r * ch + 1, cw - 2, ch - 2);
+
+              if (cols <= 16 && (r + c) % 3 === 0) {
+                ctx.fillStyle = pal.text;
+                ctx.font = '500 8px "JetBrains Mono", monospace';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(val.toFixed(1), px, py);
+              }
+            }
+          }
+        } else {
+          if (leafViewBadgeEl) leafViewBadgeEl.textContent = `OpenCV Mask · Lesion ${sample.lesionPct}`;
+          // Binary / HSV contour segmentation view
+          ctx.fillStyle = '#050810';
+          ctx.fillRect(0, 0, w, h);
+
+          drawLeafPath(ctx, cx, cy, w, h);
+          ctx.strokeStyle = '#34d399';
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+
+          if (sample.lesions.length === 0) {
+            ctx.fillStyle = '#34d399';
+            ctx.font = '600 12px "JetBrains Mono", monospace';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('0 LESIONS DETECTED', cx, cy);
+          } else {
+            sample.lesions.forEach((ls, idx) => {
+              const lx = cx + ls.rx * w;
+              const ly = cy + ls.ry * h;
+              const lr = ls.r * Math.min(w, h);
+              ctx.fillStyle = 'rgba(251, 113, 133, 0.55)';
+              ctx.beginPath();
+              ctx.arc(lx, ly, lr, 0, Math.PI * 2);
+              ctx.fill();
+
+              // OpenCV bounding box
+              ctx.strokeStyle = '#fbbf24';
+              ctx.lineWidth = 1.4;
+              ctx.strokeRect(lx - lr - 3, ly - lr - 3, (lr + 3) * 2, (lr + 3) * 2);
+              ctx.fillStyle = '#fbbf24';
+              ctx.font = '600 9px "JetBrains Mono", monospace';
+              ctx.textAlign = 'left';
+              ctx.fillText(`ROI#${idx + 1}`, lx - lr - 3, ly - lr - 7);
+            });
+          }
+        }
+      }
+
+      document.querySelectorAll('.leaf-sample-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.leaf-sample-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeLeafIdx = parseInt(btn.dataset.leaf, 10);
+          renderLeafTelemetry();
+          drawLeafInspector();
+        });
+      });
+
+      document.querySelectorAll('.leaf-view-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.leaf-view-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeLeafView = btn.dataset.view;
+          drawLeafInspector();
+        });
+      });
+
+      renderLeafTelemetry();
+
+      /* -----------------------------------------------------------------------
+         7. PROJECT 3 — UNITY COLOR-LOCK CHAMBER PUZZLE
+         ----------------------------------------------------------------------- */
+      const unityLevels = [
+        {
+          mode: 'Additive RGB',
+          target: [255, 255, 0],
+          channels: [
+            { name: 'Red Beam', color: '#ef4444', vec: [255, 0, 0] },
+            { name: 'Green Beam', color: '#22c55e', vec: [0, 255, 0] },
+            { name: 'Blue Beam', color: '#3b82f6', vec: [0, 0, 255] }
+          ],
+          compute: (active) => {
+            let r = 0, g = 0, b = 0;
+            active.forEach((on, i) => {
+              if (on) {
+                r = Math.min(255, r + unityLevels[0].channels[i].vec[0]);
+                g = Math.min(255, g + unityLevels[0].channels[i].vec[1]);
+                b = Math.min(255, b + unityLevels[0].channels[i].vec[2]);
+              }
+            });
+            return [r, g, b];
+          }
+        },
+        {
+          mode: 'Additive RGB',
+          target: [0, 255, 255],
+          channels: [
+            { name: 'Red Beam', color: '#ef4444', vec: [255, 0, 0] },
+            { name: 'Green Beam', color: '#22c55e', vec: [0, 255, 0] },
+            { name: 'Blue Beam', color: '#3b82f6', vec: [0, 0, 255] }
+          ],
+          compute: (active) => {
+            let r = 0, g = 0, b = 0;
+            active.forEach((on, i) => {
+              if (on) {
+                r = Math.min(255, r + unityLevels[1].channels[i].vec[0]);
+                g = Math.min(255, g + unityLevels[1].channels[i].vec[1]);
+                b = Math.min(255, b + unityLevels[1].channels[i].vec[2]);
+              }
+            });
+            return [r, g, b];
+          }
+        },
+        {
+          mode: 'Subtractive CMY',
+          target: [0, 255, 0],
+          channels: [
+            { name: 'Cyan Filter', color: '#06b6d4', mask: [0, 1, 1] },
+            { name: 'Magenta Filter', color: '#d946ef', mask: [1, 0, 1] },
+            { name: 'Yellow Filter', color: '#eab308', mask: [1, 1, 0] }
+          ],
+          compute: (active) => {
+            let r = 255, g = 255, b = 255;
+            active.forEach((on, i) => {
+              if (on) {
+                const m = unityLevels[2].channels[i].mask;
+                r *= m[0];
+                g *= m[1];
+                b *= m[2];
+              }
+            });
+            return [r, g, b];
+          }
+        }
+      ];
+
+      let activeUnityLvl = 0;
+      let unityToggles = [false, false, false];
+
+      const unityTargetSwatch = document.getElementById('unity-target-swatch');
+      const unityCurrentSwatch = document.getElementById('unity-current-swatch');
+      const unityTargetHex = document.getElementById('unity-target-hex');
+      const unityCurrentHex = document.getElementById('unity-current-hex');
+      const unityChannelsEl = document.getElementById('unity-channels');
+      const unityStatusEl = document.getElementById('unity-status');
+      const unityModeBadge = document.getElementById('unity-mode-badge');
+      const unityNextBtn = document.getElementById('unity-next-btn');
+
+      function rgbToHex(rgb) {
+        return '#' + rgb.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('').toUpperCase();
+      }
+
+      function renderUnityChamber() {
+        const lvl = unityLevels[activeUnityLvl];
+        const cur = lvl.compute(unityToggles);
+        const tHex = rgbToHex(lvl.target);
+        const cHex = rgbToHex(cur);
+
+        if (unityModeBadge) unityModeBadge.textContent = 'Mode: ' + lvl.mode;
+        if (unityTargetSwatch) unityTargetSwatch.style.backgroundColor = tHex;
+        if (unityCurrentSwatch) unityCurrentSwatch.style.backgroundColor = cHex;
+        if (unityTargetHex) unityTargetHex.textContent = tHex;
+        if (unityCurrentHex) unityCurrentHex.textContent = cHex;
+
+        if (unityChannelsEl) {
+          unityChannelsEl.innerHTML = lvl.channels
+            .map((ch, idx) => {
+              const on = unityToggles[idx];
+              return `
+                <button
+                  type="button"
+                  data-ch="${idx}"
+                  class="unity-ch-btn px-2.5 py-2.5 rounded-xl font-mono text-[11px] font-semibold border transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+                    on ? 'surface-card border-sky-400 text-main scale-[0.98]' : 'surface-card opacity-75 text-sub hover:opacity-100'
+                  }"
+                >
+                  <span class="w-2.5 h-2.5 rounded-full" style="background:${ch.color}; box-shadow:${on ? '0 0 10px ' + ch.color : 'none'}"></span>
+                  <span>${ch.name.split(' ')[0]}</span>
+                </button>
+              `;
+            })
+            .join('');
+
+          unityChannelsEl.querySelectorAll('.unity-ch-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const idx = parseInt(btn.dataset.ch, 10);
+              unityToggles[idx] = !unityToggles[idx];
+              renderUnityChamber();
+            });
+          });
+        }
+
+        const solved = tHex === cHex;
+        if (unityStatusEl) {
+          unityStatusEl.textContent = solved
+            ? `✓ Chamber L${activeUnityLvl + 1} unlocked! Wavelength matched.`
+            : lvl.mode === 'Subtractive CMY'
+              ? 'Apply optical pigment filters to white light.'
+              : 'Activate emitters to match target wavelength.';
+          unityStatusEl.style.color = solved ? 'var(--accent-3)' : '';
+        }
+        if (unityNextBtn) {
+          unityNextBtn.classList.toggle('hidden', !solved);
+          unityNextBtn.textContent = activeUnityLvl < 2 ? 'Next Level →' : 'Replay L1 ↻';
+        }
+      }
+
+      document.querySelectorAll('.unity-lvl-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.unity-lvl-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeUnityLvl = parseInt(btn.dataset.lvl, 10);
+          unityToggles = [false, false, false];
+          renderUnityChamber();
+        });
+      });
+
+      if (unityNextBtn) {
+        unityNextBtn.addEventListener('click', () => {
+          activeUnityLvl = (activeUnityLvl + 1) % unityLevels.length;
+          unityToggles = [false, false, false];
+          document.querySelectorAll('.unity-lvl-btn').forEach((b, i) => b.classList.toggle('active', i === activeUnityLvl));
+          renderUnityChamber();
+        });
+      }
+
+      renderUnityChamber();
+
+      /* -----------------------------------------------------------------------
+         8. SECTION 2 — COMPLEX 3D & BPY PROCEDURAL STUDIO
+         ----------------------------------------------------------------------- */
+      const studioCanvas = document.getElementById('studio-canvas');
+      const studioStatsEl = document.getElementById('studio-stats');
+      const p1Label = document.getElementById('studio-p1-label');
+      const p1Input = document.getElementById('studio-p1');
+      const p1Val = document.getElementById('studio-p1-val');
+      const p2Label = document.getElementById('studio-p2-label');
+      const p2Input = document.getElementById('studio-p2');
+      const p2Val = document.getElementById('studio-p2-val');
+      const zoomInput = document.getElementById('studio-zoom');
+      const zoomVal = document.getElementById('studio-zoom-val');
+
+      const bpyToggle = document.getElementById('bpy-toggle');
+      const bpyDrawer = document.getElementById('bpy-drawer');
+      const bpyFilename = document.getElementById('bpy-filename');
+      const bpyLines = document.getElementById('bpy-lines');
+      const bpyCodeEl = document.getElementById('bpy-code');
+      const bpyCopyBtn = document.getElementById('bpy-copy');
+
+      const studioState = {
+        model: 'torus',
+        renderMode: 'solid',
+        yaw: 0.55,
+        pitch: 0.42,
+        zoom: 1.0,
+        dragging: false,
+        lastX: 0,
+        lastY: 0,
+        p1: 3,
+        p2: 34,
+        mesh: { verts: [], faces: [] }
+      };
+
+      const studioSurf = setupResponsiveCanvas(studioCanvas, () => drawStudio3D(0));
+
+      function buildTorusKnotMesh(p, radiusScaled) {
+        const q = p === 2 ? 3 : p === 3 ? 2 : p === 4 ? 3 : 2;
+        const tubeR = radiusScaled / 100;
+        const segU = 84;
+        const segV = 12;
+        const verts = [];
+        const faces = [];
+
+        function knotPoint(t) {
+          const r = 1.0 + 0.42 * Math.cos(q * t);
+          return [r * Math.cos(p * t), 0.42 * Math.sin(q * t), r * Math.sin(p * t)];
+        }
+
+        for (let i = 0; i < segU; i++) {
+          const t = (i / segU) * Math.PI * 2;
+          const pt = knotPoint(t);
+          const ptNext = knotPoint(t + 0.01);
+
+          // Tangent, normal, binormal Frenet frame
+          let tx = ptNext[0] - pt[0], ty = ptNext[1] - pt[1], tz = ptNext[2] - pt[2];
+          const tLen = Math.hypot(tx, ty, tz) || 1;
+          tx /= tLen; ty /= tLen; tz /= tLen;
+
+          let nx = -pt[0], ny = -pt[1], nz = -pt[2];
+          const dot = nx * tx + ny * ty + nz * tz;
+          nx -= dot * tx; ny -= dot * ty; nz -= dot * tz;
+          const nLen = Math.hypot(nx, ny, nz) || 1;
+          nx /= nLen; ny /= nLen; nz /= nLen;
+
+          const bx = ty * nz - tz * ny;
+          const by = tz * nx - tx * nz;
+          const bz = tx * ny - ty * nx;
+
+          // Subtle sculpted fluting along the tube
+          for (let j = 0; j < segV; j++) {
+            const v = (j / segV) * Math.PI * 2;
+            const flute = tubeR * (1 + 0.14 * Math.cos(v * 3 + t * p * 2));
+            const cv = Math.cos(v) * flute;
+            const sv = Math.sin(v) * flute;
+            verts.push([
+              pt[0] + nx * cv + bx * sv,
+              pt[1] + ny * cv + by * sv,
+              pt[2] + nz * cv + bz * sv
+            ]);
+          }
+        }
+
+        for (let i = 0; i < segU; i++) {
+          const ni = (i + 1) % segU;
+          for (let j = 0; j < segV; j++) {
+            const nj = (j + 1) % segV;
+            const a = i * segV + j;
+            const b = ni * segV + j;
+            const c = ni * segV + nj;
+            const d = i * segV + nj;
+            faces.push({ idx: [a, b, c], tint: 0 });
+            faces.push({ idx: [a, c, d], tint: 0 });
+          }
+        }
+        return { verts, faces };
+      }
+
+      function buildGeodesicArtifactMesh(spikeScaled, tiltDeg) {
+        const spike = spikeScaled / 100;
+        const tilt = (tiltDeg * Math.PI) / 180;
+        const phi = (1 + Math.sqrt(5)) / 2;
+        const baseRaw = [
+          [-1, phi, 0], [1, phi, 0], [-1, -phi, 0], [1, -phi, 0],
+          [0, -1, phi], [0, 1, phi], [0, -1, -phi], [0, 1, -phi],
+          [phi, 0, -1], [phi, 0, 1], [-phi, 0, -1], [-phi, 0, 1]
+        ];
+        const baseVerts = baseRaw.map((v) => {
+          const l = Math.hypot(v[0], v[1], v[2]);
+          return [v[0] / l * 0.92, v[1] / l * 0.92, v[2] / l * 0.92];
+        });
+        const icoFaces = [
+          [0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11],
+          [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8],
+          [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9],
+          [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1]
+        ];
+
+        const verts = baseVerts.slice();
+        const faces = [];
+
+        // Extrude beveled crystal pyramids out of every icosahedron face
+        icoFaces.forEach((f) => {
+          const a = baseVerts[f[0]];
+          const b = baseVerts[f[1]];
+          const c = baseVerts[f[2]];
+          let cx = (a[0] + b[0] + c[0]) / 3;
+          let cy = (a[1] + b[1] + c[1]) / 3;
+          let cz = (a[2] + b[2] + c[2]) / 3;
+          const cl = Math.hypot(cx, cy, cz) || 1;
+          const tipLen = 0.96 + spike;
+          const tipIdx = verts.length;
+          verts.push([(cx / cl) * tipLen, (cy / cl) * tipLen, (cz / cl) * tipLen]);
+
+          faces.push({ idx: [f[0], f[1], tipIdx], tint: 0 });
+          faces.push({ idx: [f[1], f[2], tipIdx], tint: 0 });
+          faces.push({ idx: [f[2], f[0], tipIdx], tint: 0 });
+        });
+
+        // Add dual tilted orbital rings
+        function addRing(rad, thickness, rxAngle, rzAngle, tintId) {
+          const segs = 36;
+          const startIdx = verts.length;
+          const crx = Math.cos(rxAngle), srx = Math.sin(rxAngle);
+          const crz = Math.cos(rzAngle), srz = Math.sin(rzAngle);
+
+          for (let i = 0; i < segs; i++) {
+            const a = (i / segs) * Math.PI * 2;
+            for (let side = 0; side < 2; side++) {
+              const r = rad + (side === 0 ? -thickness : thickness);
+              const x0 = Math.cos(a) * r;
+              const y0 = (side === 0 ? -0.04 : 0.04);
+              const z0 = Math.sin(a) * r;
+              // Rotate X then Z
+              const y1 = y0 * crx - z0 * srx;
+              const z1 = y0 * srx + z0 * crx;
+              const x2 = x0 * crz - y1 * srz;
+              const y2 = x0 * srz + y1 * crz;
+              verts.push([x2, y2, z1]);
+            }
+          }
+          for (let i = 0; i < segs; i++) {
+            const ni = (i + 1) % segs;
+            const a = startIdx + i * 2;
+            const b = startIdx + i * 2 + 1;
+            const c = startIdx + ni * 2 + 1;
+            const d = startIdx + ni * 2;
+            faces.push({ idx: [a, b, c], tint: tintId });
+            faces.push({ idx: [a, c, d], tint: tintId });
+          }
+        }
+
+        addRing(1.52, 0.065, tilt, 0.25, 1);
+        addRing(1.74, 0.048, -tilt * 0.85, -0.45, 2);
+
+        return { verts, faces };
+      }
+
+      function buildAlpineTerrainMesh(sharpnessScaled, elevScaled) {
+        const sharp = sharpnessScaled / 10;
+        const elev = elevScaled / 100;
+        const N = 22;
+        const verts = [];
+        const faces = [];
+
+        function ridgeNoise(x, z) {
+          const n1 = 1 - Math.abs(Math.sin(x * 1.65 + 0.4) * Math.cos(z * 1.45 - 0.3));
+          const n2 = 1 - Math.abs(Math.sin((x + z) * 2.4) * Math.cos((x - z) * 2.1));
+          const n3 = 0.5 + 0.5 * Math.sin(x * 4.5) * Math.cos(z * 4.2);
+          const falloff = Math.max(0, 1 - (x * x + z * z) * 0.22);
+          return (Math.pow(n1, sharp) * 0.65 + Math.pow(n2, sharp) * 0.25 + n3 * 0.1) * elev * falloff;
+        }
+
+        for (let r = 0; r <= N; r++) {
+          for (let c = 0; c <= N; c++) {
+            const x = -1.75 + (c / N) * 3.5;
+            const z = -1.75 + (r / N) * 3.5;
+            const y = 0.55 - ridgeNoise(x, z) * 1.45;
+            verts.push([x, y, z]);
+          }
+        }
+
+        for (let r = 0; r < N; r++) {
+          for (let c = 0; c < N; c++) {
+            const a = r * (N + 1) + c;
+            const b = a + 1;
+            const d = a + (N + 1);
+            const e = d + 1;
+            const avgH = 0.55 - (verts[a][1] + verts[b][1] + verts[e][1]) / 3;
+            const tint = avgH > 0.72 ? 2 : avgH > 0.34 ? 0 : 1;
+            faces.push({ idx: [a, b, e], tint });
+            faces.push({ idx: [a, e, d], tint });
+          }
+        }
+
+        return { verts, faces };
+      }
+
+      function generateBpyScript() {
+        if (studioState.model === 'torus') {
+          const p = studioState.p1;
+          const q = p === 2 ? 3 : p === 3 ? 2 : p === 4 ? 3 : 2;
+          const r = (studioState.p2 / 100).toFixed(2);
+          return {
+            filename: 'gen_torus_knot.py',
+            code: `import bpy, bmesh, math
+from mathutils import Vector
+
+# Sculpted (${p}, ${q}) Torus Knot Manifold — Rishiraj S. Singh
+P_WINDING, Q_WINDING = ${p}, ${q}
+TUBE_RADIUS = ${r}
+SEG_U, SEG_V = 96, 16
+
+mesh = bpy.data.meshes.new("TorusKnotManifold")
+obj = bpy.data.objects.new("TorusKnotManifold", mesh)
+bpy.context.collection.objects.link(obj)
+bm = bmesh.new()
+
+def knot_pt(t):
+    rad = 1.0 + 0.42 * math.cos(Q_WINDING * t)
+    return Vector((rad * math.cos(P_WINDING * t),
+                   rad * math.sin(P_WINDING * t),
+                   0.42 * math.sin(Q_WINDING * t)))
+
+rings = []
+for i in range(SEG_U):
+    t = (i / SEG_U) * math.tau
+    pt = knot_pt(t)
+    tangent = (knot_pt(t + 0.01) - pt).normalized()
+    normal = (-pt - (-pt).dot(tangent) * tangent).normalized()
+    binormal = tangent.cross(normal)
+    ring = []
+    for j in range(SEG_V):
+        v = (j / SEG_V) * math.tau
+        flute = TUBE_RADIUS * (1.0 + 0.14 * math.cos(v * 3 + t * P_WINDING * 2))
+        pos = pt + (normal * math.cos(v) + binormal * math.sin(v)) * flute
+        ring.append(bm.verts.new(pos))
+    rings.append(ring)
+
+for i in range(SEG_U):
+    ni = (i + 1) % SEG_U
+    for j in range(SEG_V):
+        nj = (j + 1) % SEG_V
+        bm.faces.new((rings[i][j], rings[ni][j], rings[ni][nj], rings[i][nj]))
+
+bm.to_mesh(mesh)
+bm.free()
+bpy.ops.object.shade_smooth()`
+          };
+        } else if (studioState.model === 'artifact') {
+          const spike = (studioState.p1 / 100).toFixed(2);
+          const tilt = studioState.p2;
+          return {
+            filename: 'gen_geodesic_artifact.py',
+            code: `import bpy, bmesh, math
+
+# Geodesic Sci-Fi Artifact + Orbital Rings — Rishiraj S. Singh
+SPIKE_EXTRUSION = ${spike}
+RING_TILT_DEG = ${tilt}
+
+bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=0.92)
+core = bpy.context.active_object
+core.name = "GeodesicCore"
+
+bm = bmesh.new()
+bm.from_mesh(core.data)
+for face in list(bm.faces):
+    res = bmesh.ops.poke(bm, faces=[face])
+    for v in res["verts"]:
+        v.co = v.co.normalized() * (0.96 + SPIKE_EXTRUSION)
+bm.to_mesh(core.data)
+bm.free()
+
+# Dual orbital rings
+for idx, (rad, tilt) in enumerate([(1.52, RING_TILT_DEG), (1.74, -RING_TILT_DEG * 0.85)]):
+    bpy.ops.mesh.primitive_torus_add(
+        major_radius=rad, minor_radius=0.055,
+        major_segments=48, minor_segments=12
+    )
+    ring = bpy.context.active_object
+    ring.name = f"OrbitalRing_{idx + 1}"
+    ring.rotation_euler = (math.radians(tilt), 0.0, 0.25 if idx == 0 else -0.45)`
+          };
+        } else {
+          const sharp = (studioState.p1 / 10).toFixed(1);
+          const elev = (studioState.p2 / 100).toFixed(2);
+          return {
+            filename: 'gen_alpine_terrain.py',
+            code: `import bpy, bmesh, math
+
+# Ridged Alpine Terrain Heightfield — Rishiraj S. Singh
+RIDGE_SHARPNESS = ${sharp}
+ELEVATION_SCALE = ${elev}
+GRID_RES = 48
+
+bpy.ops.mesh.primitive_grid_add(x_subdivisions=GRID_RES, y_subdivisions=GRID_RES, size=3.5)
+terrain = bpy.context.active_object
+terrain.name = "RidgedAlpineTerrain"
+
+bm = bmesh.new()
+bm.from_mesh(terrain.data)
+for v in bm.verts:
+    x, y = v.co.x, v.co.y
+    n1 = 1.0 - abs(math.sin(x * 1.65 + 0.4) * math.cos(y * 1.45 - 0.3))
+    n2 = 1.0 - abs(math.sin((x + y) * 2.4) * math.cos((x - y) * 2.1))
+    falloff = max(0.0, 1.0 - (x * x + y * y) * 0.22)
+    v.co.z = ((n1 ** RIDGE_SHARPNESS) * 0.65 + (n2 ** RIDGE_SHARPNESS) * 0.25) * ELEVATION_SCALE * falloff
+
+bm.to_mesh(terrain.data)
+bm.free()
+bpy.ops.object.shade_smooth()`
+          };
+        }
+      }
+
+      function rebuildStudioMeshAndCode() {
+        if (studioState.model === 'torus') {
+          studioState.mesh = buildTorusKnotMesh(studioState.p1, studioState.p2);
+        } else if (studioState.model === 'artifact') {
+          studioState.mesh = buildGeodesicArtifactMesh(studioState.p1, studioState.p2);
+        } else {
+          studioState.mesh = buildAlpineTerrainMesh(studioState.p1, studioState.p2);
+        }
+
+        if (studioStatsEl) {
+          studioStatsEl.textContent = `Tris: ${studioState.mesh.faces.length} · Verts: ${studioState.mesh.verts.length} · Mode: ${studioState.renderMode}`;
+        }
+
+        const scriptObj = generateBpyScript();
+        if (bpyFilename) bpyFilename.textContent = scriptObj.filename;
+        if (bpyCodeEl) bpyCodeEl.textContent = scriptObj.code;
+        if (bpyLines) bpyLines.textContent = `${scriptObj.code.split('\n').length} lines`;
+      }
+
+      function configureStudioSlidersForModel() {
+        if (studioState.model === 'torus') {
+          p1Label.textContent = 'Knot Winding (p)';
+          p1Input.min = 2; p1Input.max = 5; p1Input.step = 1;
+          studioState.p1 = 3; p1Input.value = 3; p1Val.textContent = '3';
+
+          p2Label.textContent = 'Tube Radius';
+          p2Input.min = 18; p2Input.max = 52; p2Input.step = 1;
+          studioState.p2 = 34; p2Input.value = 34; p2Val.textContent = '0.34';
+        } else if (studioState.model === 'artifact') {
+          p1Label.textContent = 'Spike Extrusion';
+          p1Input.min = 10; p1Input.max = 75; p1Input.step = 1;
+          studioState.p1 = 42; p1Input.value = 42; p1Val.textContent = '0.42';
+
+          p2Label.textContent = 'Orbital Ring Tilt';
+          p2Input.min = 10; p2Input.max = 80; p2Input.step = 1;
+          studioState.p2 = 38; p2Input.value = 38; p2Val.textContent = '38°';
+        } else {
+          p1Label.textContent = 'Ridge Sharpness';
+          p1Input.min = 10; p1Input.max = 35; p1Input.step = 1;
+          studioState.p1 = 22; p1Input.value = 22; p1Val.textContent = '2.2';
+
+          p2Label.textContent = 'Peak Elevation';
+          p2Input.min = 45; p2Input.max = 150; p2Input.step = 1;
+          studioState.p2 = 105; p2Input.value = 105; p2Val.textContent = '1.05';
+        }
+        rebuildStudioMeshAndCode();
+      }
+
+      function drawStudio3D(dt) {
+        if (!studioSurf) return;
+        const { ctx, state } = studioSurf;
+        const { w, h } = state;
+        if (w < 2 || h < 2) return;
+
+        const pal = getCanvasPalette();
+        if (!studioState.dragging && dt > 0) {
+          studioState.yaw += dt * 0.34;
+        }
+
+        // Studio backdrop with subtle radial spotlight
+        ctx.fillStyle = pal.bgCard;
+        ctx.fillRect(0, 0, w, h);
+        const spot = ctx.createRadialGradient(w * 0.5, h * 0.45, 20, w * 0.5, h * 0.5, Math.max(w, h) * 0.6);
+        spot.addColorStop(0, lerpColor('#1e293b', '#ffffff', pal.t, 0.55));
+        spot.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = spot;
+        ctx.fillRect(0, 0, w, h);
+
+        const cx = w * 0.5;
+        const cy = h * 0.5;
+        const scale = Math.min(w, h) * 0.33 * studioState.zoom;
+
+        const cosY = Math.cos(studioState.yaw);
+        const sinY = Math.sin(studioState.yaw);
+        const cosP = Math.cos(studioState.pitch);
+        const sinP = Math.sin(studioState.pitch);
+
+        const verts = studioState.mesh.verts;
+        const transformed = new Array(verts.length);
+        const projected = new Array(verts.length);
+
+        for (let i = 0; i < verts.length; i++) {
+          const v = verts[i];
+          const x1 = v[0] * cosY - v[2] * sinY;
+          const z1 = v[0] * sinY + v[2] * cosY;
+          const y2 = v[1] * cosP - z1 * sinP;
+          const z2 = v[1] * sinP + z1 * cosP;
+          transformed[i] = [x1, y2, z2];
+          const persp = 5.2 / (5.2 + z2);
+          projected[i] = [cx + x1 * scale * persp, cy + y2 * scale * persp, z2];
+        }
+
+        // Painter's algorithm depth sort + directional Phong + specular lighting
+        const lightDir = [0.48, -0.64, -0.60];
+        const lLen = Math.hypot(lightDir[0], lightDir[1], lightDir[2]);
+        lightDir[0] /= lLen; lightDir[1] /= lLen; lightDir[2] /= lLen;
+
+        const drawList = [];
+        const faces = studioState.mesh.faces;
+        for (let i = 0; i < faces.length; i++) {
+          const f = faces[i];
+          const a = transformed[f.idx[0]];
+          const b = transformed[f.idx[1]];
+          const c = transformed[f.idx[2]];
+
+          const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2];
+          const vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+          let nx = uy * vz - uz * vy;
+          let ny = uz * vx - ux * vz;
+          let nz = ux * vy - uy * vx;
+          const nLen = Math.hypot(nx, ny, nz) || 1;
+          nx /= nLen; ny /= nLen; nz /= nLen;
+
+          // Double-sided lighting flip so open terrain & rings render cleanly
+          if (nz > 0) {
+            nx = -nx; ny = -ny; nz = -nz;
+          }
+
+          const depth = (a[2] + b[2] + c[2]) / 3;
+          drawList.push({ f, depth, nx, ny, nz });
+        }
+
+        drawList.sort((p, q) => q.depth - p.depth);
+
+        for (let i = 0; i < drawList.length; i++) {
+          const item = drawList[i];
+          const p0 = projected[item.f.idx[0]];
+          const p1 = projected[item.f.idx[1]];
+          const p2 = projected[item.f.idx[2]];
+
+          ctx.beginPath();
+          ctx.moveTo(p0[0], p0[1]);
+          ctx.lineTo(p1[0], p1[1]);
+          ctx.lineTo(p2[0], p2[1]);
+          ctx.closePath();
+
+          if (studioState.renderMode === 'wire') {
+            ctx.strokeStyle = lerpColor('#38bdf8', '#0284c7', pal.t, 0.58);
+            ctx.lineWidth = 0.9;
+            ctx.stroke();
+          } else {
+            const diff = Math.max(0, item.nx * lightDir[0] + item.ny * lightDir[1] + item.nz * lightDir[2]);
+            // Blinn-Phong half-vector specular
+            const hx = lightDir[0], hy = lightDir[1], hz = lightDir[2] - 1;
+            const hLen = Math.hypot(hx, hy, hz) || 1;
+            const spec = Math.pow(Math.max(0, (item.nx * hx + item.ny * hy + item.nz * hz) / hLen), 24);
+            const lit = Math.min(1, 0.22 + diff * 0.78);
+
+            let baseHex = '#38bdf8';
+            let darkHex = '#0c4a6e';
+            if (studioState.renderMode === 'clay') {
+              baseHex = '#cbd5e1';
+              darkHex = '#475569';
+            } else if (item.f.tint === 1) {
+              baseHex = '#818cf8';
+              darkHex = '#312e81';
+            } else if (item.f.tint === 2) {
+              baseHex = '#34d399';
+              darkHex = '#064e3b';
+            }
+
+            const baseCol = hexToRgb(darkHex);
+            const hiCol = hexToRgb(baseHex);
+            const r = Math.min(255, Math.round(lerp(baseCol[0], hiCol[0], lit) + spec * 115));
+            const g = Math.min(255, Math.round(lerp(baseCol[1], hiCol[1], lit) + spec * 115));
+            const b = Math.min(255, Math.round(lerp(baseCol[2], hiCol[2], lit) + spec * 115));
+
+            ctx.fillStyle = `rgb(${r},${g},${b})`;
+            ctx.fill();
+            ctx.strokeStyle = `rgba(${r},${g},${b},0.65)`;
+            ctx.lineWidth = 0.5;
+            ctx.stroke();
+          }
+        }
+
+        // Draw vertex dots in Wireframe + Verts mode
+        if (studioState.renderMode === 'wire') {
+          ctx.fillStyle = pal.accent2;
+          for (let i = 0; i < projected.length; i += 2) {
+            ctx.fillRect(projected[i][0] - 1.2, projected[i][1] - 1.2, 2.4, 2.4);
+          }
+        }
+      }
+
+      // Studio orbit & wheel zoom events
+      if (studioCanvas) {
+        studioCanvas.addEventListener('pointerdown', (e) => {
+          studioState.dragging = true;
+          studioState.lastX = e.clientX;
+          studioState.lastY = e.clientY;
+          studioCanvas.setPointerCapture(e.pointerId);
+        });
+        studioCanvas.addEventListener('pointermove', (e) => {
+          if (!studioState.dragging) return;
+          const dx = e.clientX - studioState.lastX;
+          const dy = e.clientY - studioState.lastY;
+          studioState.lastX = e.clientX;
+          studioState.lastY = e.clientY;
+          studioState.yaw += dx * 0.009;
+          studioState.pitch = Math.max(-1.35, Math.min(1.35, studioState.pitch + dy * 0.009));
+        });
+        const endOrbit = () => { studioState.dragging = false; };
+        studioCanvas.addEventListener('pointerup', endOrbit);
+        studioCanvas.addEventListener('pointercancel', endOrbit);
+
+        studioCanvas.addEventListener('wheel', (e) => {
+          e.preventDefault();
+          studioState.zoom = Math.max(0.65, Math.min(1.55, studioState.zoom - e.deltaY * 0.0008));
+          if (zoomInput) zoomInput.value = Math.round(studioState.zoom * 100);
+          if (zoomVal) zoomVal.textContent = studioState.zoom.toFixed(2) + '×';
+        }, { passive: false });
+      }
+
+      document.querySelectorAll('.model-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.model-tab').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          studioState.model = btn.dataset.model;
+          configureStudioSlidersForModel();
+          drawStudio3D(0);
+        });
+      });
+
+      document.querySelectorAll('.render-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.render-tab').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          studioState.renderMode = btn.dataset.render;
+          rebuildStudioMeshAndCode();
+          drawStudio3D(0);
+        });
+      });
+
+      if (p1Input) {
+        p1Input.addEventListener('input', () => {
+          studioState.p1 = parseInt(p1Input.value, 10);
+          if (studioState.model === 'torus') p1Val.textContent = String(studioState.p1);
+          else if (studioState.model === 'artifact') p1Val.textContent = (studioState.p1 / 100).toFixed(2);
+          else p1Val.textContent = (studioState.p1 / 10).toFixed(1);
+          rebuildStudioMeshAndCode();
+        });
+      }
+
+      if (p2Input) {
+        p2Input.addEventListener('input', () => {
+          studioState.p2 = parseInt(p2Input.value, 10);
+          if (studioState.model === 'torus') p2Val.textContent = (studioState.p2 / 100).toFixed(2);
+          else if (studioState.model === 'artifact') p2Val.textContent = studioState.p2 + '°';
+          else p2Val.textContent = (studioState.p2 / 100).toFixed(2);
+          rebuildStudioMeshAndCode();
+        });
+      }
+
+      if (zoomInput) {
+        zoomInput.addEventListener('input', () => {
+          studioState.zoom = parseInt(zoomInput.value, 10) / 100;
+          zoomVal.textContent = studioState.zoom.toFixed(2) + '×';
+        });
+      }
+
+      // Collapsible bpy drawer toggle (collapsed by default)
+      function toggleBpyDrawer() {
+        if (!bpyToggle || !bpyDrawer) return;
+        const expanded = bpyToggle.getAttribute('aria-expanded') === 'true';
+        bpyToggle.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+        bpyDrawer.classList.toggle('open', !expanded);
+      }
+
+      if (bpyToggle) {
+        bpyToggle.addEventListener('click', toggleBpyDrawer);
+        bpyToggle.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleBpyDrawer();
+          }
+        });
+      }
+
+      if (bpyCopyBtn) {
+        bpyCopyBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const scriptObj = generateBpyScript();
+          copyToClipboard(scriptObj.code, `Copied ${scriptObj.filename}`);
+        });
+      }
+
+      configureStudioSlidersForModel();
+
+      /* -----------------------------------------------------------------------
+         9. SITE-WIDE SUBTLE MOUSE CURSOR TRAILING EFFECT & UNDERLAY HONEYCOMB
+         ----------------------------------------------------------------------- */
+      const honeycombCanvas = document.getElementById('honeycomb-bg-canvas');
+      const honeycombCtx = honeycombCanvas ? honeycombCanvas.getContext('2d') : null;
+      const cursorCanvas = document.getElementById('cursor-trail-canvas');
+      const cursorCtx = cursorCanvas ? cursorCanvas.getContext('2d') : null;
+      const isFinePointer = window.matchMedia('(pointer: fine)');
+
+      const cursorTrail = {
+        enabled: isFinePointer.matches && !prefersReducedMotion.matches,
+        w: window.innerWidth,
+        h: window.innerHeight,
+        active: false,
+        hoveringInteractive: false,
+        alpha: 0,
+        ringRadius: 9,
+        honeycombRadius: 122,
+        x: window.innerWidth * 0.5,
+        y: window.innerHeight * 0.5,
+        followX: window.innerWidth * 0.5,
+        followY: window.innerHeight * 0.5,
+        points: [],
+        maxPoints: 16,
+        ripples: []
+      };
+
+      function resizeCursorCanvas() {
+        const w = Math.max(1, window.innerWidth);
+        const h = Math.max(1, window.innerHeight);
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        cursorTrail.w = w;
+        cursorTrail.h = h;
+
+        if (cursorCanvas && cursorCtx) {
+          cursorCanvas.width = Math.floor(w * dpr);
+          cursorCanvas.height = Math.floor(h * dpr);
+          cursorCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        if (honeycombCanvas && honeycombCtx) {
+          honeycombCanvas.width = Math.floor(w * dpr);
+          honeycombCanvas.height = Math.floor(h * dpr);
+          honeycombCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+      }
+
+      function syncCursorEnabled() {
+        cursorTrail.enabled = isFinePointer.matches && !prefersReducedMotion.matches;
+        if (!cursorTrail.enabled) {
+          if (cursorCtx) cursorCtx.clearRect(0, 0, cursorTrail.w, cursorTrail.h);
+          if (honeycombCtx) honeycombCtx.clearRect(0, 0, cursorTrail.w, cursorTrail.h);
+          cursorTrail.active = false;
+          cursorTrail.hoveringInteractive = false;
+          cursorTrail.alpha = 0;
+          cursorTrail.points = [];
+          cursorTrail.ripples = [];
+        }
+      }
+
+      /**
+       * Renders a gentle page-anchored honeycomb hexagonal lattice softly
+       * revealed inside a radial spotlight on the underlay layer (z-index: 0).
+       */
+      function drawCursorHoneycomb(ctx, fx, fy, revealRadius, alpha, primaryHex, secondaryHex, isDark) {
+        if (!ctx || alpha < 0.01) return;
+
+        const hexR = 17;
+        const drawR = hexR - 1.1; // Slight inset avoids double-bright shared edges
+        const hexW = Math.sqrt(3) * hexR;
+        const rowStep = 1.5 * hexR;
+        const scrollX = window.scrollX || 0;
+        const scrollY = window.scrollY || 0;
+
+        // Anchor lattice to page coordinates so texture feels etched onto the surface
+        const pageX = fx + scrollX;
+        const pageY = fy + scrollY;
+
+        const minRow = Math.floor((pageY - revealRadius - hexR) / rowStep);
+        const maxRow = Math.ceil((pageY + revealRadius + hexR) / rowStep);
+        const minCol = Math.floor((pageX - revealRadius - hexW) / hexW);
+        const maxCol = Math.ceil((pageX + revealRadius + hexW) / hexW);
+
+        ctx.lineWidth = 0.85;
+
+        for (let row = minRow; row <= maxRow; row++) {
+          const isOddRow = (((row % 2) + 2) % 2) === 1;
+          const rowOffsetX = isOddRow ? hexW * 0.5 : 0;
+          const sy = row * rowStep - scrollY;
+
+          for (let col = minCol; col <= maxCol; col++) {
+            const sx = col * hexW + rowOffsetX - scrollX;
+            const dist = Math.hypot(sx - fx, sy - fy);
+            if (dist >= revealRadius) continue;
+
+            // Smooth radial falloff toward the outer edge of the cursor spotlight
+            const falloff = Math.pow(1 - dist / revealRadius, 1.85);
+            const strokeAlpha = falloff * (isDark ? 0.25 : 0.21) * alpha;
+            if (strokeAlpha < 0.004) continue;
+
+            ctx.beginPath();
+            for (let k = 0; k < 6; k++) {
+              const ang = (k * Math.PI) / 3 - Math.PI / 6;
+              const vx = sx + Math.cos(ang) * drawR;
+              const vy = sy + Math.sin(ang) * drawR;
+              if (k === 0) ctx.moveTo(vx, vy);
+              else ctx.lineTo(vx, vy);
+            }
+            ctx.closePath();
+
+            // Delicate inner tint on cells closest to the cursor
+            if (falloff > 0.25) {
+              const fillAlpha = (falloff - 0.25) * (isDark ? 0.08 : 0.055) * alpha;
+              ctx.fillStyle = lerpColor(primaryHex, secondaryHex, 0.35, fillAlpha);
+              ctx.fill();
+            }
+
+            ctx.strokeStyle = lerpColor(primaryHex, secondaryHex, 1 - falloff, strokeAlpha);
+            ctx.stroke();
+          }
+        }
+      }
+
+      if (cursorCanvas && cursorCtx) {
+        resizeCursorCanvas();
+        window.addEventListener('resize', resizeCursorCanvas);
+        if (typeof isFinePointer.addEventListener === 'function') {
+          isFinePointer.addEventListener('change', syncCursorEnabled);
+          prefersReducedMotion.addEventListener('change', syncCursorEnabled);
+        }
+
+        const interactiveSelector = 'a, button, input, [role="button"], select, textarea';
+
+        window.addEventListener('mousemove', (e) => {
+          if (!cursorTrail.enabled) return;
+          cursorTrail.x = e.clientX;
+          cursorTrail.y = e.clientY;
+          if (!cursorTrail.active) {
+            cursorTrail.followX = e.clientX;
+            cursorTrail.followY = e.clientY;
+            cursorTrail.points = [];
+          }
+          cursorTrail.active = true;
+          cursorTrail.hoveringInteractive = Boolean(
+            e.target && typeof e.target.closest === 'function' && e.target.closest(interactiveSelector)
+          );
+        }, { passive: true });
+
+        document.addEventListener('mouseleave', () => {
+          cursorTrail.active = false;
+          cursorTrail.hoveringInteractive = false;
+        });
+
+        window.addEventListener('mousedown', (e) => {
+          if (!cursorTrail.enabled || e.button !== 0) return;
+          cursorTrail.ripples.push({
+            x: e.clientX,
+            y: e.clientY,
+            r: 5,
+            alpha: 0.34
+          });
+        }, { passive: true });
+      }
+
+      function stepAndDrawCursorTrail(dt) {
+        if (!cursorCtx || !cursorTrail.enabled) return;
+        const { w, h } = cursorTrail;
+        cursorCtx.clearRect(0, 0, w, h);
+        if (honeycombCtx) honeycombCtx.clearRect(0, 0, w, h);
+
+        // Smooth visibility fade-in / fade-out
+        const targetAlpha = cursorTrail.active ? 1 : 0;
+        cursorTrail.alpha += (targetAlpha - cursorTrail.alpha) * Math.min(1, dt * 10);
+        if (cursorTrail.alpha < 0.01 && cursorTrail.ripples.length === 0) return;
+
+        // Smooth exponential spring follower for subtle lag
+        const followEase = 1 - Math.exp(-dt * 15);
+        cursorTrail.followX += (cursorTrail.x - cursorTrail.followX) * followEase;
+        cursorTrail.followY += (cursorTrail.y - cursorTrail.followY) * followEase;
+
+        const targetRadius = cursorTrail.hoveringInteractive ? 14 : 9;
+        cursorTrail.ringRadius += (targetRadius - cursorTrail.ringRadius) * Math.min(1, dt * 12);
+
+        const targetHoneycombR = cursorTrail.hoveringInteractive ? 146 : 122;
+        cursorTrail.honeycombRadius += (targetHoneycombR - cursorTrail.honeycombRadius) * Math.min(1, dt * 8);
+
+        // Record trail nodes & gently age them so the ribbon retracts cleanly when idle
+        if (dt > 0 && cursorTrail.active) {
+          cursorTrail.points.unshift({ x: cursorTrail.followX, y: cursorTrail.followY, age: 0 });
+          if (cursorTrail.points.length > cursorTrail.maxPoints) {
+            cursorTrail.points.pop();
+          }
+        }
+        for (let i = cursorTrail.points.length - 1; i >= 0; i--) {
+          cursorTrail.points[i].age += dt;
+          if (cursorTrail.points[i].age > 0.28) {
+            cursorTrail.points.splice(i, 1);
+          }
+        }
+
+        const pal = getCanvasPalette();
+        const isDark = pal.t < 0.5;
+        const primaryHex = isDark ? '#38bdf8' : '#0284c7';
+        const secondaryHex = isDark ? '#818cf8' : '#4f46e5';
+
+        // 0. Draw honeycomb spotlight on dedicated underlay canvas (beneath text & sandboxes)
+        if (honeycombCtx) {
+          drawCursorHoneycomb(
+            honeycombCtx,
+            cursorTrail.followX,
+            cursorTrail.followY,
+            cursorTrail.honeycombRadius,
+            cursorTrail.alpha,
+            primaryHex,
+            secondaryHex,
+            isDark
+          );
+        }
+
+        // 1. Subtle tapered ribbon trail
+        if (cursorTrail.points.length > 1) {
+          cursorCtx.lineCap = 'round';
+          cursorCtx.lineJoin = 'round';
+          for (let i = 0; i < cursorTrail.points.length - 1; i++) {
+            const p0 = cursorTrail.points[i];
+            const p1 = cursorTrail.points[i + 1];
+            const life = Math.max(0, 1 - p0.age / 0.28);
+            const frac = 1 - i / cursorTrail.points.length;
+            const segAlpha = life * frac * (isDark ? 0.26 : 0.22) * cursorTrail.alpha;
+            if (segAlpha < 0.005) continue;
+
+            cursorCtx.strokeStyle = lerpColor(primaryHex, secondaryHex, 1 - frac, segAlpha);
+            cursorCtx.lineWidth = Math.max(0.5, frac * 3.2 * life);
+            cursorCtx.beginPath();
+            cursorCtx.moveTo(p0.x, p0.y);
+            cursorCtx.lineTo(p1.x, p1.y);
+            cursorCtx.stroke();
+          }
+        }
+
+        // 2. Ultra-subtle ambient glow + fine spring-followed ring
+        if (cursorTrail.alpha > 0.01) {
+          const glowR = cursorTrail.ringRadius * 2.4;
+          const glow = cursorCtx.createRadialGradient(
+            cursorTrail.followX, cursorTrail.followY, 1,
+            cursorTrail.followX, cursorTrail.followY, glowR
+          );
+          glow.addColorStop(0, lerpColor(primaryHex, secondaryHex, 0.3, (isDark ? 0.11 : 0.08) * cursorTrail.alpha));
+          glow.addColorStop(1, 'rgba(0,0,0,0)');
+          cursorCtx.fillStyle = glow;
+          cursorCtx.beginPath();
+          cursorCtx.arc(cursorTrail.followX, cursorTrail.followY, glowR, 0, Math.PI * 2);
+          cursorCtx.fill();
+
+          cursorCtx.beginPath();
+          cursorCtx.arc(cursorTrail.followX, cursorTrail.followY, cursorTrail.ringRadius, 0, Math.PI * 2);
+          if (cursorTrail.hoveringInteractive) {
+            cursorCtx.fillStyle = lerpColor(primaryHex, secondaryHex, 0.4, 0.06 * cursorTrail.alpha);
+            cursorCtx.fill();
+          }
+          cursorCtx.strokeStyle = lerpColor(
+            primaryHex,
+            secondaryHex,
+            cursorTrail.hoveringInteractive ? 0.65 : 0.15,
+            (cursorTrail.hoveringInteractive ? 0.48 : 0.30) * cursorTrail.alpha
+          );
+          cursorCtx.lineWidth = 1.15;
+          cursorCtx.stroke();
+        }
+
+        // 3. Minimal click ripple feedback
+        for (let i = cursorTrail.ripples.length - 1; i >= 0; i--) {
+          const rp = cursorTrail.ripples[i];
+          if (dt > 0) {
+            rp.r += dt * 78;
+            rp.alpha -= dt * 1.15;
+          }
+          if (rp.alpha <= 0.005) {
+            cursorTrail.ripples.splice(i, 1);
+            continue;
+          }
+          cursorCtx.strokeStyle = lerpColor(primaryHex, secondaryHex, 0.4, rp.alpha);
+          cursorCtx.lineWidth = 1.1;
+          cursorCtx.beginPath();
+          cursorCtx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+          cursorCtx.stroke();
+        }
+      }
+
+      /* -----------------------------------------------------------------------
+         10. UNIFIED ANIMATION LOOP & SYNCHRONOUS CANVAS REDRAW FOR RADIAL THEME
+         ----------------------------------------------------------------------- */
+      function redrawAllCanvasesNow() {
+        drawHeroField(performance.now() * 0.001);
+        drawPhysicsSim(0);
+        drawLeafInspector();
+        drawStudio3D(0);
+        stepAndDrawCursorTrail(0);
+      }
+
+      let lastFrameTime = performance.now();
+      let loopRunning = false;
+
+      function tick(now) {
+        const dt = Math.min(0.05, Math.max(0.001, (now - lastFrameTime) / 1000));
+        lastFrameTime = now;
+        simFps = simFps * 0.9 + (1 / dt) * 0.1;
+
+        // Smooth canvas interpolation when fallback theme transition is active
+        if (Math.abs(themeProgress - targetThemeProgress) > 0.002) {
+          themeProgress += (targetThemeProgress - themeProgress) * Math.min(1, dt * 10);
+          drawLeafInspector();
+        } else if (themeProgress !== targetThemeProgress) {
+          themeProgress = targetThemeProgress;
+          drawLeafInspector();
+        }
+
+        if (!document.hidden) {
+          drawHeroField(now * 0.001);
+          stepPhysicsSim(dt);
+          drawPhysicsSim(dt);
+          drawStudio3D(dt);
+          stepAndDrawCursorTrail(dt);
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      function startPortfolioApp() {
+        if (loopRunning) return;
+        loopRunning = true;
+        if (heroSurf) heroSurf.resize(false);
+        if (physSurf) physSurf.resize(false);
+        if (leafSurf) leafSurf.resize(false);
+        if (studioSurf) studioSurf.resize(false);
+        initCollisions();
+        redrawAllCanvasesNow();
+        lastFrameTime = performance.now();
+        requestAnimationFrame(tick);
+      }
+
+      if (document.readyState === 'complete') {
+        startPortfolioApp();
+      } else {
+        window.addEventListener('load', startPortfolioApp);
+      }
+    })();
+  </script>
+</body>
+</html>
