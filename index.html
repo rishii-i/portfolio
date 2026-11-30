@@ -262,9 +262,82 @@
        SEMANTIC SURFACE UTILITIES
        ========================================================================= */
     .surface-card {
+      position: relative;
       background-color: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       box-shadow: var(--shadow-card);
+      transition: border-color 280ms ease, box-shadow 320ms ease;
+    }
+
+    .surface-card:hover {
+      border-color: color-mix(in srgb, var(--accent) 30%, var(--border-subtle));
+    }
+
+    /* Luminous top hairline accent for flagship showcase cards */
+    .card-glow-top::before {
+      content: "";
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      top: 0;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--accent-2), transparent);
+      opacity: 0.65;
+      pointer-events: none;
+    }
+
+    /* Vibrant gradient display title */
+    .hero-gradient-text {
+      background: linear-gradient(125deg, var(--text-primary) 18%, var(--accent) 62%, var(--accent-2) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Ambient atmospheric orbs inside hero & CTA banner */
+    .ambient-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(80px);
+      pointer-events: none;
+      opacity: 0.24;
+    }
+
+    html[data-theme="light"] .ambient-orb {
+      opacity: 0.16;
+    }
+
+    /* Visual Showcase Gallery hover polish */
+    .visual-showcase-card {
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), border-color 260ms ease, box-shadow 320ms ease;
+    }
+    .visual-showcase-card:hover {
+      transform: translateY(-5px);
+      border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    }
+    .visual-showcase-card svg {
+      transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .visual-showcase-card:hover svg {
+      transform: scale(1.03);
+    }
+
+    /* Unity Optical Prism Chamber animations */
+    @keyframes prism-pulse {
+      0%, 100% { opacity: 0.82; }
+      50% { opacity: 1; }
+    }
+    .chamber-beam {
+      transition: opacity 260ms ease, stroke-width 260ms ease;
+    }
+    .chamber-beam.active {
+      animation: prism-pulse 2.2s ease-in-out infinite;
+    }
+
+    /* Subtle architectural dot grid for graphic frames */
+    .graphic-dot-bg {
+      background-image: radial-gradient(color-mix(in srgb, var(--text-muted) 26%, transparent) 1px, transparent 1px);
+      background-size: 16px 16px;
     }
 
     .surface-opaque {
@@ -765,6 +838,10 @@
        HERO SECTION — LIVE INTERACTIVE ELECTRIC FIELD CANVAS
        ========================================================================= -->
   <section id="top" class="relative z-10 overflow-hidden border-b border-slate-500/15">
+    <!-- Ambient Atmospheric Aurora Orbs -->
+    <div class="ambient-orb w-80 h-80 -top-20 -left-20 bg-sky-500 z-0" aria-hidden="true"></div>
+    <div class="ambient-orb w-96 h-96 -bottom-28 right-10 bg-indigo-500 z-0" aria-hidden="true"></div>
+
     <!-- Interactive Canvas Layer -->
     <div class="absolute inset-0 z-0">
       <canvas id="hero-canvas" class="cursor-crosshair"></canvas>
@@ -776,7 +853,7 @@
       style="background: radial-gradient(circle at 22% 45%, color-mix(in srgb, var(--bg-page) 86%, transparent) 0%, color-mix(in srgb, var(--bg-page) 45%, transparent) 55%, transparent 100%);"
     ></div>
 
-    <div id="hero-parallax-wrap" class="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 lg:py-28 pointer-events-none">
+    <div id="hero-parallax-wrap" class="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 lg:py-24 pointer-events-none">
       <div class="max-w-2xl space-y-6 pointer-events-auto">
         <div data-reveal="fade" style="--reveal-delay: 40ms" class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full accent-badge text-xs font-mono font-medium">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -785,7 +862,7 @@
           <span>Interactive Visual Systems</span>
         </div>
 
-        <h1 data-reveal="up" style="--reveal-delay: 120ms" class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-main leading-[1.08]">
+        <h1 data-reveal="up" style="--reveal-delay: 120ms" class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.06] hero-gradient-text">
           Rishiraj S. Singh
         </h1>
 
@@ -796,8 +873,9 @@
         </p>
 
         <div data-reveal="up" style="--reveal-delay: 280ms" class="flex flex-wrap items-center gap-3 pt-1">
-          <a href="#projects" class="px-5 py-3 rounded-xl font-semibold text-sm bg-sky-500 hover:bg-sky-400 text-slate-950 transition-colors shadow-lg shadow-sky-500/20">
-            Explore Interactive Projects
+          <a href="#projects" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm bg-gradient-to-r from-sky-400 to-indigo-400 hover:from-sky-300 hover:to-indigo-300 text-slate-950 transition-all shadow-lg shadow-sky-500/25">
+            <span>Explore Interactive Projects</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
           <a href="https://github.com/rishii-i" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl font-semibold text-sm surface-card text-main hover:border-sky-400/50 transition-colors">
             GitHub ↗
@@ -805,6 +883,49 @@
           <button type="button" class="copy-email-btn px-4 py-3 rounded-xl font-mono text-xs sm:text-sm surface-inset text-sub hover:text-main transition-colors cursor-pointer">
             rishii1430@gmail.com
           </button>
+        </div>
+
+        <!-- Visual Capability & Impact Telemetry Strip -->
+        <div data-reveal="up" data-stagger-group style="--reveal-delay: 340ms" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-3 max-w-2xl">
+          <div class="stagger-chip surface-card rounded-2xl p-3 flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl accent-badge flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+            </span>
+            <div class="leading-tight">
+              <div class="font-mono font-bold text-sm text-main">6+</div>
+              <div class="text-[10px] font-mono text-mute">Physics Solvers</div>
+            </div>
+          </div>
+
+          <div class="stagger-chip surface-card rounded-2xl p-3 flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-400/25 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+            </span>
+            <div class="leading-tight">
+              <div class="font-mono font-bold text-sm text-main">162.9k</div>
+              <div class="text-[10px] font-mono text-mute">CV Leaf Images</div>
+            </div>
+          </div>
+
+          <div class="stagger-chip surface-card rounded-2xl p-3 flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-indigo-500/15 text-indigo-400 border border-indigo-400/25 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            </span>
+            <div class="leading-tight">
+              <div class="font-mono font-bold text-sm text-main">Blender</div>
+              <div class="text-[10px] font-mono text-mute">3D &amp; bpy Code</div>
+            </div>
+          </div>
+
+          <div class="stagger-chip surface-card rounded-2xl p-3 flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-400 border border-amber-400/25 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 19h20L12 2Z"/><path d="m12 9 4.5 7.5h-9L12 9Z"/></svg>
+            </span>
+            <div class="leading-tight">
+              <div class="font-mono font-bold text-sm text-main">Unity</div>
+              <div class="text-[10px] font-mono text-mute">Color Puzzles</div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -862,7 +983,7 @@
       <!-- =====================================================================
            PROJECT 1: VISUALIZING PHYSICS (3 LIVE SWITCHABLE SANDBOXES)
            ===================================================================== -->
-      <article data-reveal="up" data-stagger-group class="surface-card rounded-3xl p-5 sm:p-8 space-y-6">
+      <article data-reveal="up" data-stagger-group class="surface-card card-glow-top rounded-3xl p-5 sm:p-8 space-y-6">
         <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
           <div class="space-y-2 max-w-2xl">
             <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
@@ -881,6 +1002,46 @@
             <span class="stagger-chip px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">NumPy</span>
             <span class="stagger-chip px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">Matplotlib</span>
             <span class="stagger-chip px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">PyInstaller</span>
+          </div>
+        </div>
+
+        <!-- Visual Engine Pipeline Schematic Strip -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <div class="p-3 rounded-2xl surface-inset flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-sky-500/15 text-sky-400 border border-sky-400/25 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+            </span>
+            <div class="leading-tight">
+              <div class="font-mono text-xs font-semibold text-main">Vectorized NumPy</div>
+              <div class="text-[11px] text-mute">EM &amp; Mechanics Kernels</div>
+            </div>
+          </div>
+          <div class="p-3 rounded-2xl surface-inset flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-indigo-500/15 text-indigo-400 border border-indigo-400/25 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12c2.5-6 5.5-6 8 0s5.5 6 8 0 2.5-3 4-3"/></svg>
+            </span>
+            <div class="leading-tight">
+              <div class="font-mono text-xs font-semibold text-main">Sub-Stepped RK4</div>
+              <div class="text-[11px] text-mute">High-Stability ODEs</div>
+            </div>
+          </div>
+          <div class="p-3 rounded-2xl surface-inset flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-400/25 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m12 7 3 5-3 5-3-5Z"/></svg>
+            </span>
+            <div class="leading-tight">
+              <div class="font-mono text-xs font-semibold text-main">25 Auto-Quizzes</div>
+              <div class="text-[11px] text-mute">Regex Theory + Probes</div>
+            </div>
+          </div>
+          <div class="p-3 rounded-2xl surface-inset flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-400 border border-amber-400/25 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            </span>
+            <div class="leading-tight">
+              <div class="font-mono text-xs font-semibold text-main">One-Click .exe</div>
+              <div class="text-[11px] text-mute">PyInstaller Bundle</div>
+            </div>
           </div>
         </div>
 
@@ -927,7 +1088,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
 
         <!-- PROJECT 2: PLANT DISEASE DETECTION & CROP INSIGHTS -->
-        <article data-reveal="left" data-stagger-group class="surface-card rounded-3xl p-5 sm:p-7 flex flex-col justify-between gap-6">
+        <article data-reveal="left" data-stagger-group class="surface-card card-glow-top rounded-3xl p-5 sm:p-7 flex flex-col justify-between gap-6">
           <div class="space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
               <span class="px-2.5 py-1 rounded-full accent-badge font-medium">Computer Vision &amp; AgriTech</span>
@@ -939,6 +1100,48 @@
               <p class="text-sm text-sub mt-2 leading-relaxed">
                 End-to-end Python application powered by a frozen <span class="text-main font-medium">MobileNetV2</span> transfer learning pipeline (128×128 RGB normalized to <code class="font-mono text-xs">[-1, 1]</code>, GlobalAveragePooling2D, 128-unit ReLU, 0.2 Dropout) classifying <span class="text-main font-medium">38 leaf health classes across 14 crops</span> trained on 162,916 images, paired with live OpenWeatherMap analytics.
               </p>
+            </div>
+
+            <!-- Visual MobileNetV2 Transfer-Learning Architecture Schematic (SVG Graphic) -->
+            <div class="rounded-2xl surface-inset p-3 graphic-dot-bg overflow-x-auto">
+              <svg viewBox="0 0 540 82" class="w-full min-w-[420px] h-auto" role="img" aria-label="MobileNetV2 neural network inference pipeline diagram">
+                <defs>
+                  <linearGradient id="mlGrad1" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/>
+                    <stop offset="100%" stop-color="#818cf8" stop-opacity="0.16"/>
+                  </linearGradient>
+                  <linearGradient id="mlGrad2" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#34d399" stop-opacity="0.30"/>
+                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.18"/>
+                  </linearGradient>
+                </defs>
+                <!-- Connectors -->
+                <path d="M108 41 H134 M254 41 H280 M396 41 H422" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="3 3" opacity="0.75"/>
+                <polygon points="134,37 141,41 134,45" fill="var(--accent)"/>
+                <polygon points="280,37 287,41 280,45" fill="var(--accent)"/>
+                <polygon points="422,37 429,41 422,45" fill="var(--accent-3)"/>
+
+                <!-- Block 1: Input Tensor -->
+                <rect x="6" y="13" width="102" height="56" rx="12" fill="url(#mlGrad1)" stroke="var(--accent)" stroke-opacity="0.45"/>
+                <text x="57" y="34" text-anchor="middle" fill="var(--text-primary)" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">128×128×3</text>
+                <text x="57" y="51" text-anchor="middle" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="9">RGB [-1, 1]</text>
+
+                <!-- Block 2: MobileNetV2 Backbone -->
+                <rect x="142" y="10" width="112" height="62" rx="12" fill="url(#mlGrad1)" stroke="var(--accent-2)" stroke-opacity="0.55"/>
+                <text x="198" y="32" text-anchor="middle" fill="var(--text-primary)" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">MobileNetV2</text>
+                <text x="198" y="48" text-anchor="middle" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="8.5">Frozen Backbone</text>
+                <text x="198" y="61" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="8">162,916 imgs</text>
+
+                <!-- Block 3: Custom Head -->
+                <rect x="288" y="13" width="108" height="56" rx="12" fill="url(#mlGrad1)" stroke="var(--accent)" stroke-opacity="0.45"/>
+                <text x="342" y="34" text-anchor="middle" fill="var(--text-primary)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">GAP + Dense</text>
+                <text x="342" y="51" text-anchor="middle" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="8.5">128 ReLU · 0.2 DO</text>
+
+                <!-- Block 4: Softmax Output -->
+                <rect x="430" y="13" width="104" height="56" rx="12" fill="url(#mlGrad2)" stroke="var(--accent-3)" stroke-opacity="0.55"/>
+                <text x="482" y="34" text-anchor="middle" fill="var(--text-primary)" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">38 Classes</text>
+                <text x="482" y="51" text-anchor="middle" fill="var(--accent-3)" font-family="JetBrains Mono, monospace" font-size="8.5">14 Crop Species</text>
+              </svg>
             </div>
 
             <!-- Interactive Leaf Inspector Controls -->
@@ -994,7 +1197,7 @@
         </article>
 
         <!-- PROJECT 3: UNITY COLOR-THEORY GAME (SPECTRUM PROTOCOL) -->
-        <article data-reveal="right" data-stagger-group style="--reveal-delay: 110ms" class="surface-card rounded-3xl p-5 sm:p-7 flex flex-col justify-between gap-6">
+        <article data-reveal="right" data-stagger-group style="--reveal-delay: 110ms" class="surface-card card-glow-top rounded-3xl p-5 sm:p-7 flex flex-col justify-between gap-6">
           <div class="space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
               <span class="px-2.5 py-1 rounded-full accent-badge font-medium">Game Dev · Color Theory</span>
@@ -1004,11 +1207,11 @@
             <div>
               <h3 class="text-xl font-bold text-main">Spectrum Protocol — Color-Theory Puzzle Game</h3>
               <p class="text-sm text-sub mt-2 leading-relaxed">
-                Designed and built an original Unity game where players solve environmental lock chambers by combining additive light emitters and subtractive pigment filters. Try the interactive 3-level Color-Lock Chamber mini-puzzle below.
+                Designed and built an original Unity game where players solve environmental lock chambers by combining additive light emitters and subtractive pigment filters. Try the interactive 3-level Optical Prism Chamber mini-puzzle below.
               </p>
             </div>
 
-            <!-- Interactive Color-Lock Chamber Mini-Puzzle -->
+            <!-- Interactive Optical Prism Chamber Visual Stage -->
             <div class="p-4 rounded-2xl surface-inset space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-1.5">
@@ -1021,22 +1224,76 @@
                 </span>
               </div>
 
-              <!-- Target vs Current Chamber Swatches -->
-              <div class="grid grid-cols-2 gap-3">
-                <div class="p-3 rounded-xl surface-card space-y-2">
-                  <div class="flex items-center justify-between text-[11px] font-mono">
-                    <span class="text-mute">TARGET LOCK</span>
-                    <span id="unity-target-hex" class="text-main">#FFFF00</span>
-                  </div>
-                  <div id="unity-target-swatch" class="h-20 rounded-xl border border-slate-500/25 shadow-inner transition-colors duration-300"></div>
-                </div>
-                <div class="p-3 rounded-xl surface-card space-y-2">
-                  <div class="flex items-center justify-between text-[11px] font-mono">
-                    <span class="text-mute">CHAMBER BEAM</span>
-                    <span id="unity-current-hex" class="text-main">#000000</span>
-                  </div>
-                  <div id="unity-current-swatch" class="h-20 rounded-xl border border-slate-500/25 shadow-inner transition-colors duration-300"></div>
-                </div>
+              <!-- Live Optical Prism Chamber SVG Graphic -->
+              <div class="relative rounded-2xl surface-card overflow-hidden graphic-dot-bg p-2">
+                <svg id="unity-chamber-svg" viewBox="0 0 420 185" class="w-full h-[185px]" role="img" aria-label="Interactive optical prism color lock chamber">
+                  <defs>
+                    <filter id="beamGlow" x="-30%" y="-30%" width="160%" height="160%">
+                      <feGaussianBlur stdDeviation="5" result="blur"/>
+                      <feMerge>
+                        <feMergeNode in="blur"/>
+                        <feMergeNode in="SourceGraphic"/>
+                      </feMerge>
+                    </filter>
+                    <radialGradient id="chamberAura" cx="50%" cy="50%" r="50%">
+                      <stop id="aura-stop-1" offset="0%" stop-color="#38bdf8" stop-opacity="0.35"/>
+                      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+
+                  <!-- Subtle floor grid perspective lines -->
+                  <g stroke="var(--border-subtle)" stroke-width="1" opacity="0.7">
+                    <line x1="20" y1="168" x2="400" y2="168"/>
+                    <line x1="70" y1="168" x2="170" y2="92"/>
+                    <line x1="350" y1="168" x2="250" y2="92"/>
+                    <circle cx="236" cy="92" r="74" fill="none" stroke-dasharray="4 5"/>
+                  </g>
+
+                  <!-- Dynamic Core Glow Aura -->
+                  <circle cx="236" cy="92" r="72" fill="url(#chamberAura)"/>
+
+                  <!-- Emitter Beams (Updated dynamically by JS) -->
+                  <line id="beam-0" class="chamber-beam" x1="56" y1="36" x2="236" y2="92" stroke="#ef4444" stroke-width="3" opacity="0.12" filter="url(#beamGlow)" stroke-linecap="round"/>
+                  <line id="beam-1" class="chamber-beam" x1="56" y1="92" x2="236" y2="92" stroke="#22c55e" stroke-width="3" opacity="0.12" filter="url(#beamGlow)" stroke-linecap="round"/>
+                  <line id="beam-2" class="chamber-beam" x1="56" y1="148" x2="236" y2="92" stroke="#3b82f6" stroke-width="3" opacity="0.12" filter="url(#beamGlow)" stroke-linecap="round"/>
+
+                  <!-- 3 Emitter Hardware Nodes on Left -->
+                  <g>
+                    <rect x="20" y="24" width="38" height="24" rx="7" fill="var(--bg-surface-2)" stroke="var(--border-strong)"/>
+                    <circle id="node-dot-0" cx="46" cy="36" r="5" fill="#ef4444" opacity="0.35"/>
+                    <text x="31" y="39" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="9">E1</text>
+
+                    <rect x="20" y="80" width="38" height="24" rx="7" fill="var(--bg-surface-2)" stroke="var(--border-strong)"/>
+                    <circle id="node-dot-1" cx="46" cy="92" r="5" fill="#22c55e" opacity="0.35"/>
+                    <text x="31" y="95" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="9">E2</text>
+
+                    <rect x="20" y="136" width="38" height="24" rx="7" fill="var(--bg-surface-2)" stroke="var(--border-strong)"/>
+                    <circle id="node-dot-2" cx="46" cy="148" r="5" fill="#3b82f6" opacity="0.35"/>
+                    <text x="31" y="151" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="9">E3</text>
+                  </g>
+
+                  <!-- Outer Target Lock Vault Ring -->
+                  <circle id="unity-target-ring" cx="236" cy="92" r="54" fill="none" stroke="#FFFF00" stroke-width="9" stroke-dasharray="14 6" opacity="0.92" filter="url(#beamGlow)"/>
+                  <circle cx="236" cy="92" r="44" fill="var(--bg-page)" stroke="var(--border-strong)" stroke-width="1.2"/>
+
+                  <!-- Inner Crystal Prism Showing Active Chamber Beam Color -->
+                  <polygon id="unity-prism-core" points="236,54 270,92 236,130 202,92" fill="#000000" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" filter="url(#beamGlow)"/>
+                  <polygon points="236,54 270,92 236,92" fill="rgba(255,255,255,0.18)"/>
+                  <polygon points="236,92 202,92 236,130" fill="rgba(0,0,0,0.18)"/>
+
+                  <!-- Right Side Telemetry Callouts -->
+                  <g font-family="JetBrains Mono, monospace">
+                    <rect x="314" y="28" width="94" height="52" rx="10" fill="var(--bg-surface-2)" stroke="var(--border-subtle)"/>
+                    <text x="324" y="45" fill="var(--text-muted)" font-size="8.5">TARGET RING</text>
+                    <rect id="unity-target-swatch-svg" x="324" y="54" width="14" height="14" rx="4" fill="#FFFF00" stroke="var(--border-strong)"/>
+                    <text id="unity-target-hex" x="344" y="65" fill="var(--text-primary)" font-size="10.5" font-weight="600">#FFFF00</text>
+
+                    <rect x="314" y="102" width="94" height="52" rx="10" fill="var(--bg-surface-2)" stroke="var(--border-subtle)"/>
+                    <text x="324" y="119" fill="var(--text-muted)" font-size="8.5">PRISM BEAM</text>
+                    <rect id="unity-current-swatch-svg" x="324" y="128" width="14" height="14" rx="4" fill="#000000" stroke="var(--border-strong)"/>
+                    <text id="unity-current-hex" x="344" y="139" fill="var(--text-primary)" font-size="10.5" font-weight="600">#000000</text>
+                  </g>
+                </svg>
               </div>
 
               <!-- Tactile Channel Emitter / Filter Toggles -->
@@ -1080,7 +1337,7 @@
         </p>
       </div>
 
-      <div data-reveal="zoom" class="surface-card rounded-3xl overflow-hidden">
+      <div data-reveal="zoom" class="surface-card card-glow-top rounded-3xl overflow-hidden">
         <!-- Studio Toolbar -->
         <div class="p-4 sm:p-5 border-b border-slate-500/15 flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Procedural 3D models">
@@ -1173,6 +1430,177 @@
           </div>
         </div>
       </div>
+
+      <!-- =====================================================================
+           VISUAL CRAFT & CREATIVE GRAPHICS GALLERY (BLENDER · UNITY · FIGMA)
+           ===================================================================== -->
+      <div class="pt-4 space-y-4">
+        <div data-reveal="fade" class="flex items-center justify-between gap-4">
+          <h3 class="font-mono text-xs uppercase tracking-widest text-mute">Visual Craft &amp; Pipeline Snapshots</h3>
+          <span class="font-mono text-[11px] text-mute hidden sm:inline">Blender bpy · Unity Shaders · Figma UI Systems</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Card 1: Blender Procedural Node Graph & Isometric Mesh Illustration -->
+          <div data-reveal="left" class="surface-card visual-showcase-card rounded-3xl overflow-hidden flex flex-col">
+            <div class="h-44 surface-inset border-0 border-b border-slate-500/15 graphic-dot-bg p-3 flex items-center justify-center overflow-hidden">
+              <svg viewBox="0 0 320 165" class="w-full h-full" role="img" aria-label="Blender procedural geometry nodes and isometric mesh illustration">
+                <defs>
+                  <linearGradient id="blNode1" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#38bdf8"/>
+                    <stop offset="100%" stop-color="#818cf8"/>
+                  </linearGradient>
+                  <linearGradient id="blIsoTop" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#7dd3fc"/>
+                    <stop offset="100%" stop-color="#38bdf8"/>
+                  </linearGradient>
+                  <linearGradient id="blIsoLeft" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#0284c7"/>
+                    <stop offset="100%" stop-color="#1e3a8a"/>
+                  </linearGradient>
+                  <linearGradient id="blIsoRight" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#6366f1"/>
+                    <stop offset="100%" stop-color="#312e81"/>
+                  </linearGradient>
+                </defs>
+                <!-- Node Bezier Wires -->
+                <path d="M98 46 C125 46, 120 78, 148 78" fill="none" stroke="#38bdf8" stroke-width="2" opacity="0.85"/>
+                <path d="M98 118 C125 118, 120 96, 148 96" fill="none" stroke="#818cf8" stroke-width="2" opacity="0.85"/>
+                <path d="M210 86 C228 86, 232 82, 246 82" fill="none" stroke="#34d399" stroke-width="2" stroke-dasharray="4 3"/>
+
+                <!-- Node 1: bmesh Input -->
+                <rect x="14" y="20" width="84" height="48" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)"/>
+                <rect x="14" y="20" width="84" height="14" rx="4" fill="#0284c7" opacity="0.85"/>
+                <text x="22" y="30" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="8" font-weight="600">BMesh Grid</text>
+                <text x="22" y="48" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="7.5">subdiv: 48</text>
+                <text x="22" y="60" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="7.5">radius: 1.4</text>
+                <circle cx="98" cy="46" r="3.5" fill="#38bdf8"/>
+
+                <!-- Node 2: Displace Noise -->
+                <rect x="14" y="92" width="84" height="48" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)"/>
+                <rect x="14" y="92" width="84" height="14" rx="4" fill="#4f46e5" opacity="0.85"/>
+                <text x="22" y="102" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="8" font-weight="600">Ridge Noise</text>
+                <text x="22" y="120" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="7.5">octaves: 4</text>
+                <text x="22" y="132" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="7.5">scale: 2.2</text>
+                <circle cx="98" cy="118" r="3.5" fill="#818cf8"/>
+
+                <!-- Node 3: Shader / Output -->
+                <rect x="148" y="56" width="62" height="58" rx="8" fill="var(--bg-surface)" stroke="url(#blNode1)" stroke-width="1.4"/>
+                <rect x="148" y="56" width="62" height="14" rx="4" fill="#059669" opacity="0.9"/>
+                <text x="155" y="66" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="600">Principled</text>
+                <circle cx="148" cy="78" r="3.2" fill="#38bdf8"/>
+                <circle cx="148" cy="96" r="3.2" fill="#818cf8"/>
+                <circle cx="210" cy="86" r="3.5" fill="#34d399"/>
+                <text x="156" y="88" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="7">Metal 0.8</text>
+                <text x="156" y="101" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="7">Rough 0.2</text>
+
+                <!-- Isometric Rendered Polyhedron -->
+                <g transform="translate(268, 84)">
+                  <ellipse cx="0" cy="46" rx="32" ry="10" fill="#38bdf8" opacity="0.16"/>
+                  <polygon points="0,-42 36,-18 0,6 -36,-18" fill="url(#blIsoTop)"/>
+                  <polygon points="-36,-18 0,6 0,40 -36,16" fill="url(#blIsoLeft)"/>
+                  <polygon points="36,-18 0,6 0,40 36,16" fill="url(#blIsoRight)"/>
+                  <polygon points="0,-42 36,-18 0,6 -36,-18" fill="none" stroke="#e0f2fe" stroke-width="0.9" opacity="0.8"/>
+                  <line x1="0" y1="6" x2="0" y2="40" stroke="#e0f2fe" stroke-width="0.8" opacity="0.6"/>
+                </g>
+              </svg>
+            </div>
+            <div class="p-4 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="font-semibold text-sm text-main">Blender &amp; <code class="font-mono text-xs accent-text">bpy</code> Automation</span>
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded-md accent-badge">3D Python</span>
+              </div>
+              <p class="text-xs text-sub leading-relaxed">Procedural `bmesh` generators, parametric geometry scripting, and clean shader lighting workflows.</p>
+            </div>
+          </div>
+
+          <!-- Card 2: Unity Isometric Optical Puzzle Room Illustration -->
+          <div data-reveal="up" style="--reveal-delay: 100ms" class="surface-card visual-showcase-card rounded-3xl overflow-hidden flex flex-col">
+            <div class="h-44 surface-inset border-0 border-b border-slate-500/15 graphic-dot-bg p-3 flex items-center justify-center overflow-hidden">
+              <svg viewBox="0 0 320 165" class="w-full h-full" role="img" aria-label="Unity Spectrum Protocol isometric puzzle chamber concept graphic">
+                <defs>
+                  <filter id="uniGlow" x="-40%" y="-40%" width="180%" height="180%">
+                    <feGaussianBlur stdDeviation="3.5" result="b"/>
+                    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                  </filter>
+                </defs>
+                <!-- Isometric Room Floor -->
+                <polygon points="160,26 284,88 160,148 36,88" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.3"/>
+                <!-- Subtle isometric tiles -->
+                <path d="M98,57 L222,118 M129,42 L253,103 M222,57 L98,118 M191,42 L67,103" stroke="var(--border-subtle)" stroke-width="1"/>
+
+                <!-- Light Beams Crossing Room -->
+                <line x1="78" y1="86" x2="160" y2="86" stroke="#ef4444" stroke-width="3.5" filter="url(#uniGlow)" stroke-linecap="round"/>
+                <line x1="160" y1="42" x2="160" y2="86" stroke="#22c55e" stroke-width="3.5" filter="url(#uniGlow)" stroke-linecap="round"/>
+                <line x1="160" y1="86" x2="244" y2="86" stroke="#facc15" stroke-width="4.5" filter="url(#uniGlow)" stroke-linecap="round"/>
+                <line x1="160" y1="86" x2="160" y2="128" stroke="#38bdf8" stroke-width="3" filter="url(#uniGlow)" stroke-linecap="round"/>
+
+                <!-- Emitter Pedestals -->
+                <circle cx="78" cy="86" r="8" fill="#ef4444" stroke="#ffffff" stroke-width="1.5"/>
+                <circle cx="160" cy="42" r="8" fill="#22c55e" stroke="#ffffff" stroke-width="1.5"/>
+                <circle cx="160" cy="128" r="7" fill="#38bdf8" stroke="#ffffff" stroke-width="1.5"/>
+
+                <!-- Central Glass Splitter Prism -->
+                <polygon points="160,64 178,86 160,108 142,86" fill="rgba(255,255,255,0.22)" stroke="#ffffff" stroke-width="1.6" filter="url(#uniGlow)"/>
+
+                <!-- Vault Door Target Receptor on Right -->
+                <rect x="240" y="70" width="18" height="32" rx="4" fill="#facc15" stroke="#ffffff" stroke-width="1.5" filter="url(#uniGlow)"/>
+                <text x="160" y="159" text-anchor="middle" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="8.5">R + G → YELLOW LOCK GATE [OPEN]</text>
+              </svg>
+            </div>
+            <div class="p-4 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="font-semibold text-sm text-main">Unity Optical Puzzle Design</span>
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-400 border border-amber-400/25">C# · Shaders</span>
+              </div>
+              <p class="text-xs text-sub leading-relaxed">Interactive color-mixing mechanics combining raycast emitters, prism splitters, and additive/subtractive lighting.</p>
+            </div>
+          </div>
+
+          <!-- Card 3: Figma UI System & Visual Prototyping Mockup -->
+          <div data-reveal="right" style="--reveal-delay: 180ms" class="surface-card visual-showcase-card rounded-3xl overflow-hidden flex flex-col">
+            <div class="h-44 surface-inset border-0 border-b border-slate-500/15 graphic-dot-bg p-3 flex items-center justify-center overflow-hidden">
+              <svg viewBox="0 0 320 165" class="w-full h-full" role="img" aria-label="Figma UI design system wireframe and color tokens mockup">
+                <!-- Selection Frame with Figma-style Blue Bounding Box -->
+                <rect x="26" y="18" width="174" height="126" rx="10" fill="var(--bg-surface)" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="4 2"/>
+                <rect x="23" y="15" width="6" height="6" fill="#ffffff" stroke="#38bdf8" stroke-width="1.2"/>
+                <rect x="197" y="15" width="6" height="6" fill="#ffffff" stroke="#38bdf8" stroke-width="1.2"/>
+                <rect x="23" y="141" width="6" height="6" fill="#ffffff" stroke="#38bdf8" stroke-width="1.2"/>
+                <rect x="197" y="141" width="6" height="6" fill="#ffffff" stroke="#38bdf8" stroke-width="1.2"/>
+                <text x="32" y="13" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="7.5">Frame / Hero-HUD</text>
+
+                <!-- Mini UI Layout inside Frame -->
+                <rect x="38" y="30" width="76" height="10" rx="5" fill="#38bdf8" opacity="0.35"/>
+                <rect x="38" y="48" width="142" height="14" rx="4" fill="var(--text-primary)" opacity="0.85"/>
+                <rect x="38" y="68" width="112" height="8" rx="4" fill="var(--text-muted)" opacity="0.5"/>
+                <rect x="38" y="88" width="62" height="22" rx="6" fill="#38bdf8"/>
+                <rect x="108" y="88" width="62" height="22" rx="6" fill="var(--bg-surface-2)" stroke="var(--border-strong)"/>
+                <!-- Mini Waveform Graphic inside UI -->
+                <path d="M38 130 Q58 116 78 128 T118 124 T158 128 T186 120" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
+
+                <!-- Right Side: Color Token Palette Swatches -->
+                <rect x="218" y="20" width="84" height="124" rx="10" fill="var(--bg-surface)" stroke="var(--border-strong)"/>
+                <text x="228" y="36" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="7.5">TOKENS</text>
+                <circle cx="236" cy="54" r="9" fill="#38bdf8"/>
+                <text x="252" y="57" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="8">#38BDF8</text>
+                <circle cx="236" cy="79" r="9" fill="#818cf8"/>
+                <text x="252" y="82" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="8">#818CF8</text>
+                <circle cx="236" cy="104" r="9" fill="#34d399"/>
+                <text x="252" y="107" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="8">#34D399</text>
+                <circle cx="236" cy="129" r="9" fill="#fb7185"/>
+                <text x="252" y="132" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="8">#FB7185</text>
+              </svg>
+            </div>
+            <div class="p-4 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="font-semibold text-sm text-main">Figma Design Systems</span>
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-400/25">UI / UX</span>
+              </div>
+              <p class="text-xs text-sub leading-relaxed">Component libraries, high-contrast telemetry layouts, and interactive HUD prototypes built before coding.</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- =======================================================================
@@ -1186,11 +1614,21 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Academic Card -->
-        <div data-reveal="left" class="lg:col-span-5 surface-card rounded-3xl p-6 flex flex-col justify-between gap-5">
-          <div class="space-y-3">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full accent-badge font-mono text-xs">
-              2025 – 2029
+        <!-- Academic Card with Geometric Crest Graphic & Timeline -->
+        <div data-reveal="left" class="lg:col-span-5 surface-card card-glow-top rounded-3xl p-6 flex flex-col justify-between gap-5">
+          <div class="space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full accent-badge font-mono text-xs">
+                2025 – 2029
+              </div>
+              <!-- Bespoke Geometric Academic Crest SVG -->
+              <svg class="w-12 h-12 shrink-0" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+                <rect x="4" y="4" width="48" height="48" rx="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-opacity="0.35"/>
+                <path d="M28 14 42 21 28 28 14 21 28 14Z" stroke="var(--accent)" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M18 24v9c0 3 4.5 6 10 6s10-3 10-6v-9" stroke="var(--accent-2)" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="42" cy="31" r="2" fill="var(--accent-3)"/>
+                <line x1="42" y1="21" x2="42" y2="30" stroke="var(--accent)" stroke-width="1.6"/>
+              </svg>
             </div>
             <div>
               <h3 class="text-xl font-bold text-main">Rishiraj S. Singh</h3>
@@ -1200,6 +1638,18 @@
             <p class="text-sm text-sub leading-relaxed">
               Focusing on the intersection of applied machine learning, numerical physics simulations, procedural 3D tooling, and interactive game design.
             </p>
+
+            <!-- Visual Degree Timeline Progress Bar -->
+            <div class="p-3 rounded-2xl surface-inset space-y-2 font-mono text-[11px]">
+              <div class="flex justify-between text-mute">
+                <span>2025 · Start</span>
+                <span class="accent-text font-semibold">In Progress</span>
+                <span>2029 · B.Tech</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-500/20 overflow-hidden">
+                <div class="h-full w-[34%] rounded-full bg-gradient-to-r from-sky-400 via-indigo-400 to-emerald-400"></div>
+              </div>
+            </div>
           </div>
 
           <div class="pt-4 border-t border-slate-500/15 grid grid-cols-2 gap-3 font-mono text-xs">
@@ -1257,8 +1707,15 @@
     <!-- =======================================================================
          SECTION 4: CONTACT BAR
          ======================================================================= -->
-    <section id="contact" data-reveal="up" class="scroll-mt-20 surface-card rounded-3xl p-6 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-      <div class="space-y-2 max-w-xl">
+    <section id="contact" data-reveal="up" class="scroll-mt-20 surface-card card-glow-top rounded-3xl p-6 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 overflow-hidden">
+      <!-- Subtle decorative background orbital rings -->
+      <svg class="absolute -right-12 -top-12 w-72 h-72 opacity-20 pointer-events-none" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+        <circle cx="120" cy="120" r="108" stroke="var(--accent)" stroke-width="1" stroke-dasharray="6 6"/>
+        <circle cx="120" cy="120" r="76" stroke="var(--accent-2)" stroke-width="1"/>
+        <circle cx="120" cy="120" r="42" stroke="var(--accent-3)" stroke-width="1" stroke-dasharray="3 4"/>
+      </svg>
+
+      <div class="relative z-10 space-y-2 max-w-xl">
         <p class="font-mono text-xs uppercase tracking-widest accent-text font-semibold">04 // Get In Touch</p>
         <h2 class="text-2xl sm:text-3xl font-bold text-main">Let's build something interactive.</h2>
         <div class="reveal-line"></div>
@@ -1267,10 +1724,10 @@
         </p>
       </div>
 
-      <div class="flex flex-wrap items-center gap-3">
+      <div class="relative z-10 flex flex-wrap items-center gap-3">
         <a
           href="mailto:rishii1430@gmail.com"
-          class="px-5 py-3 rounded-xl font-semibold text-sm bg-sky-500 hover:bg-sky-400 text-slate-950 transition-colors shadow-lg shadow-sky-500/20"
+          class="px-5 py-3 rounded-xl font-semibold text-sm bg-gradient-to-r from-sky-400 to-indigo-400 hover:from-sky-300 hover:to-indigo-300 text-slate-950 transition-all shadow-lg shadow-sky-500/25"
         >
           Email Me
         </a>
@@ -1954,7 +2411,7 @@
         const colors = ['#38bdf8', '#818cf8', '#34d399', '#fb7185', '#fbbf24'];
         collState.particles = [];
         for (let i = 0; i < collState.count; i++) {
-          const r = 16 + (i % 3) * 5;
+          const r = 17 + (i % 3) * 5;
           const angle = (i / collState.count) * Math.PI * 2 + 0.4;
           const speed = 110 + (i % 3) * 35;
           collState.particles.push({
@@ -1964,7 +2421,8 @@
             vy: Math.sin(angle) * speed,
             r: r,
             m: r * r * 0.04,
-            color: colors[i % colors.length]
+            color: colors[i % colors.length],
+            trail: []
           });
         }
         collState.shockwaves = [];
@@ -2107,38 +2565,10 @@
             if (p.x + p.r > w) { p.x = w - p.r; p.vx = -Math.abs(p.vx) * e; }
             if (p.y - p.r < 0) { p.y = p.r; p.vy = Math.abs(p.vy) * e; }
             if (p.y + p.r > h) { p.y = h - p.r; p.vy = -Math.abs(p.vy) * e; }
-          }
 
-          for (let i = 0; i < ps.length; i++) {
-            for (let j = i + 1; j < ps.length; j++) {
-              const a = ps[i];
-              const b = ps[j];
-              const dx = b.x - a.x;
-              const dy = b.y - a.y;
-              const dist = Math.hypot(dx, dy) || 0.001;
-              const minDist = a.r + b.r;
-              if (dist < minDist) {
-                const nx = dx / dist;
-                const ny = dy / dist;
-                const overlap = (minDist - dist) * 0.5;
-                a.x -= nx * overlap;
-                a.y -= ny * overlap;
-                b.x += nx * overlap;
-                b.y += ny * overlap;
-
-                const rvx = b.vx - a.vx;
-                const rvy = b.vy - a.vy;
-                const velAlongNormal = rvx * nx + rvy * ny;
-                if (velAlongNormal < 0) {
-                  const jImp = (-(1 + e) * velAlongNormal) / (1 / a.m + 1 / b.m);
-                  const ix = jImp * nx;
-                  const iy = jImp * ny;
-                  a.vx -= ix / a.m;
-                  a.vy -= iy / a.m;
-                  b.vx += ix / b.m;
-                  b.vy += iy / b.m;
-                }
-              }
+            if (p.trail) {
+              p.trail.push({ x: p.x, y: p.y });
+              if (p.trail.length > 16) p.trail.shift();
             }
           }
 
@@ -2215,14 +2645,52 @@
             pxSum += p.m * p.vx * 0.01;
             pySum += p.m * p.vy * 0.01;
 
+            // Motion trail ribbon
+            if (p.trail && p.trail.length > 1) {
+              for (let k = 1; k < p.trail.length; k++) {
+                const frac = k / p.trail.length;
+                ctx.strokeStyle = lerpColor(p.color, p.color, 0, frac * 0.35);
+                ctx.lineWidth = Math.max(1.2, p.r * 0.42 * frac);
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(p.trail[k - 1].x, p.trail[k - 1].y);
+                ctx.lineTo(p.trail[k].x, p.trail[k].y);
+                ctx.stroke();
+              }
+            }
+
+            // Velocity vector with arrowhead
+            const vxEnd = p.x + p.vx * 0.24;
+            const vyEnd = p.y + p.vy * 0.24;
+            const vAng = Math.atan2(p.vy, p.vx);
             ctx.strokeStyle = pal.muted;
             ctx.lineWidth = 1.6;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
-            ctx.lineTo(p.x + p.vx * 0.22, p.y + p.vy * 0.22);
+            ctx.lineTo(vxEnd, vyEnd);
+            ctx.lineTo(vxEnd - Math.cos(vAng - 0.5) * 6, vyEnd - Math.sin(vAng - 0.5) * 6);
+            ctx.moveTo(vxEnd, vyEnd);
+            ctx.lineTo(vxEnd - Math.cos(vAng + 0.5) * 6, vyEnd - Math.sin(vAng + 0.5) * 6);
             ctx.stroke();
 
-            ctx.fillStyle = p.color;
+            // Outer ambient glow
+            const glowGrad = ctx.createRadialGradient(p.x, p.y, p.r * 0.3, p.x, p.y, p.r * 1.85);
+            glowGrad.addColorStop(0, lerpColor(p.color, p.color, 0, 0.32));
+            glowGrad.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = glowGrad;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r * 1.85, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 3D Lit Sphere Gradient
+            const sphereGrad = ctx.createRadialGradient(
+              p.x - p.r * 0.32, p.y - p.r * 0.32, p.r * 0.12,
+              p.x, p.y, p.r
+            );
+            sphereGrad.addColorStop(0, '#ffffff');
+            sphereGrad.addColorStop(0.32, p.color);
+            sphereGrad.addColorStop(1, lerpColor(p.color, '#0f172a', 0.45));
+            ctx.fillStyle = sphereGrad;
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
             ctx.fill();
@@ -2278,6 +2746,15 @@
           ctx.fillStyle = pal.accent;
           ctx.beginPath();
           ctx.arc(x1, y1, 10, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Luminous halo around chaotic lower bob
+          const bobGlow = ctx.createRadialGradient(x2, y2, 3, x2, y2, 26);
+          bobGlow.addColorStop(0, lerpColor('#fb7185', '#e11d48', pal.t, 0.55));
+          bobGlow.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = bobGlow;
+          ctx.beginPath();
+          ctx.arc(x2, y2, 26, 0, Math.PI * 2);
           ctx.fill();
 
           ctx.fillStyle = pal.positive;
@@ -2543,6 +3020,7 @@
 
       let activeLeafIdx = 0;
       let activeLeafView = 'rgb';
+      let leafScanPhase = 0;
 
       const leafSurf = setupResponsiveCanvas(leafCanvas, () => drawLeafInspector());
 
@@ -2601,30 +3079,112 @@
 
         if (activeLeafView === 'rgb') {
           if (leafViewBadgeEl) leafViewBadgeEl.textContent = 'RGB Input · 128×128';
-          drawLeafPath(ctx, cx, cy, w, h);
-          ctx.fillStyle = sample.leafColor;
-          ctx.fill();
 
-          ctx.strokeStyle = sample.veinColor;
-          ctx.lineWidth = 1.6;
-          ctx.beginPath();
-          ctx.moveTo(cx, cy - h * 0.34);
-          ctx.lineTo(cx, cy + h * 0.42);
-          for (let i = -2; i <= 2; i++) {
-            const vy = cy + i * h * 0.11;
-            ctx.moveTo(cx, vy);
-            ctx.lineTo(cx + w * 0.14, vy - h * 0.06);
-            ctx.moveTo(cx, vy);
-            ctx.lineTo(cx - w * 0.14, vy - h * 0.06);
+          // Soft botanical studio halo backdrop
+          const bgHalo = ctx.createRadialGradient(cx, cy, 10, cx, cy, Math.max(w, h) * 0.55);
+          bgHalo.addColorStop(0, lerpColor('#14532d', '#dcfce7', pal.t, 0.35));
+          bgHalo.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = bgHalo;
+          ctx.fillRect(0, 0, w, h);
+
+          // Leaf drop shadow
+          ctx.save();
+          ctx.translate(4, 7);
+          drawLeafPath(ctx, cx, cy, w, h);
+          ctx.fillStyle = 'rgba(0,0,0,0.28)';
+          ctx.fill();
+          ctx.restore();
+
+          // Multi-stop chlorophyll gradient fill
+          ctx.save();
+          drawLeafPath(ctx, cx, cy, w, h);
+          const leafGrad = ctx.createLinearGradient(cx - w * 0.3, cy - h * 0.35, cx + w * 0.3, cy + h * 0.35);
+          leafGrad.addColorStop(0, sample.veinColor);
+          leafGrad.addColorStop(0.35, sample.leafColor);
+          leafGrad.addColorStop(1, lerpColor(sample.leafColor, '#052e16', 0.52));
+          ctx.fillStyle = leafGrad;
+          ctx.fill();
+          ctx.clip();
+
+          // Subtle organic cellular texture dots
+          ctx.fillStyle = 'rgba(255,255,255,0.06)';
+          for (let i = 0; i < 42; i++) {
+            const sx = cx + Math.sin(i * 12.989) * w * 0.26;
+            const sy = cy + Math.cos(i * 78.233) * h * 0.32;
+            ctx.beginPath();
+            ctx.arc(sx, sy, 1.3 + (i % 3) * 0.5, 0, Math.PI * 2);
+            ctx.fill();
           }
+
+          // Detailed branching venation network
+          ctx.strokeStyle = lerpColor(sample.veinColor, '#ffffff', 0.25, 0.72);
+          ctx.lineWidth = 2.0;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(cx, cy - h * 0.37);
+          ctx.lineTo(cx, cy + h * 0.44);
           ctx.stroke();
 
-          sample.lesions.forEach((ls) => {
-            ctx.fillStyle = sample.lesionColor;
+          ctx.lineWidth = 1.25;
+          for (let i = -3; i <= 3; i++) {
+            const vy = cy + i * h * 0.095;
+            const spread = (1 - Math.abs(i) * 0.16) * w * 0.23;
             ctx.beginPath();
-            ctx.arc(cx + ls.rx * w, cy + ls.ry * h, ls.r * Math.min(w, h), 0, Math.PI * 2);
+            ctx.moveTo(cx, vy);
+            ctx.quadraticCurveTo(cx + spread * 0.5, vy - h * 0.02, cx + spread, vy - h * 0.08);
+            ctx.moveTo(cx, vy);
+            ctx.quadraticCurveTo(cx - spread * 0.5, vy - h * 0.02, cx - spread, vy - h * 0.08);
+            ctx.stroke();
+          }
+
+          // Realistic layered disease lesions (chlorosis halo + necrotic core + concentric rings)
+          sample.lesions.forEach((ls) => {
+            const lx = cx + ls.rx * w;
+            const ly = cy + ls.ry * h;
+            const lr = ls.r * Math.min(w, h);
+
+            // Outer yellow-ochre chlorosis halo
+            const halo = ctx.createRadialGradient(lx, ly, lr * 0.3, lx, ly, lr * 1.48);
+            halo.addColorStop(0, 'rgba(234, 179, 8, 0.55)');
+            halo.addColorStop(1, 'rgba(234, 179, 8, 0)');
+            ctx.fillStyle = halo;
+            ctx.beginPath();
+            ctx.arc(lx, ly, lr * 1.48, 0, Math.PI * 2);
             ctx.fill();
+
+            // Inner necrotic spot
+            const coreGrad = ctx.createRadialGradient(lx - lr * 0.2, ly - lr * 0.2, 1, lx, ly, lr);
+            coreGrad.addColorStop(0, lerpColor(sample.lesionColor, '#fef08a', 0.22));
+            coreGrad.addColorStop(0.65, sample.lesionColor);
+            coreGrad.addColorStop(1, '#27130a');
+            ctx.fillStyle = coreGrad;
+            ctx.beginPath();
+            ctx.arc(lx, ly, lr, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Target blight concentric ring detail
+            ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+            ctx.lineWidth = 0.8;
+            ctx.beginPath();
+            ctx.arc(lx, ly, lr * 0.55, 0, Math.PI * 2);
+            ctx.stroke();
           });
+
+          ctx.restore();
+
+          // Crisp rim specular highlight around leaf edge
+          drawLeafPath(ctx, cx, cy, w, h);
+          ctx.strokeStyle = lerpColor(sample.veinColor, '#ffffff', 0.35, 0.45);
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+
+          // Stem petiole
+          ctx.strokeStyle = sample.veinColor;
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy + h * 0.37);
+          ctx.quadraticCurveTo(cx + 2, cy + h * 0.44, cx - 3, cy + h * 0.48);
+          ctx.stroke();
         } else if (activeLeafView === 'tensor') {
           if (leafViewBadgeEl) leafViewBadgeEl.textContent = 'MobileNetV2 Tensor [-1, 1]';
           const cols = 16;
@@ -2670,7 +3230,19 @@
           ctx.fillStyle = '#050810';
           ctx.fillRect(0, 0, w, h);
 
+          // Subtle radar grid
+          ctx.strokeStyle = 'rgba(52, 211, 153, 0.12)';
+          ctx.lineWidth = 1;
+          for (let x = 24; x < w; x += 24) {
+            ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+          }
+          for (let y = 24; y < h; y += 24) {
+            ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+          }
+
           drawLeafPath(ctx, cx, cy, w, h);
+          ctx.fillStyle = 'rgba(52, 211, 153, 0.08)';
+          ctx.fill();
           ctx.strokeStyle = '#34d399';
           ctx.lineWidth = 1.8;
           ctx.stroke();
@@ -2680,7 +3252,7 @@
             ctx.font = '600 12px "JetBrains Mono", monospace';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
-            ctx.fillText('0 LESIONS DETECTED', cx, cy);
+            ctx.fillText('✓ 0 LESIONS DETECTED', cx, cy);
           } else {
             sample.lesions.forEach((ls, idx) => {
               const lx = cx + ls.rx * w;
@@ -2691,15 +3263,41 @@
               ctx.arc(lx, ly, lr, 0, Math.PI * 2);
               ctx.fill();
 
+              // Corner-bracketed OpenCV ROI box
+              const bx = lx - lr - 4;
+              const by = ly - lr - 4;
+              const bw = (lr + 4) * 2;
+              const bh = (lr + 4) * 2;
               ctx.strokeStyle = '#fbbf24';
-              ctx.lineWidth = 1.4;
-              ctx.strokeRect(lx - lr - 3, ly - lr - 3, (lr + 3) * 2, (lr + 3) * 2);
+              ctx.lineWidth = 1.5;
+              ctx.strokeRect(bx, by, bw, bh);
+
+              // Target crosshair
+              ctx.beginPath();
+              ctx.moveTo(lx - 4, ly); ctx.lineTo(lx + 4, ly);
+              ctx.moveTo(lx, ly - 4); ctx.lineTo(lx, ly + 4);
+              ctx.stroke();
+
               ctx.fillStyle = '#fbbf24';
               ctx.font = '600 9px "JetBrains Mono", monospace';
               ctx.textAlign = 'left';
-              ctx.fillText(`ROI#${idx + 1}`, lx - lr - 3, ly - lr - 7);
+              ctx.fillText(`ROI#${idx + 1}`, bx, by - 5);
             });
           }
+
+          // Animated horizontal OpenCV scanner laser sweep
+          const scanY = ((Math.sin(leafScanPhase) * 0.5 + 0.5) * (h - 16)) + 8;
+          const scanGrad = ctx.createLinearGradient(0, scanY - 18, 0, scanY + 4);
+          scanGrad.addColorStop(0, 'rgba(56, 189, 248, 0)');
+          scanGrad.addColorStop(1, 'rgba(56, 189, 248, 0.28)');
+          ctx.fillStyle = scanGrad;
+          ctx.fillRect(0, scanY - 18, w, 18);
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.85)';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(0, scanY);
+          ctx.lineTo(w, scanY);
+          ctx.stroke();
         }
       }
 
@@ -2794,8 +3392,11 @@
       let activeUnityLvl = 0;
       let unityToggles = [false, false, false];
 
-      const unityTargetSwatch = document.getElementById('unity-target-swatch');
-      const unityCurrentSwatch = document.getElementById('unity-current-swatch');
+      const unityTargetRing = document.getElementById('unity-target-ring');
+      const unityPrismCore = document.getElementById('unity-prism-core');
+      const unityAuraStop = document.getElementById('aura-stop-1');
+      const unityTargetSwatchSvg = document.getElementById('unity-target-swatch-svg');
+      const unityCurrentSwatchSvg = document.getElementById('unity-current-swatch-svg');
       const unityTargetHex = document.getElementById('unity-target-hex');
       const unityCurrentHex = document.getElementById('unity-current-hex');
       const unityChannelsEl = document.getElementById('unity-channels');
@@ -2812,12 +3413,36 @@
         const cur = lvl.compute(unityToggles);
         const tHex = rgbToHex(lvl.target);
         const cHex = rgbToHex(cur);
+        const solved = tHex === cHex;
 
         if (unityModeBadge) unityModeBadge.textContent = 'Mode: ' + lvl.mode;
-        if (unityTargetSwatch) unityTargetSwatch.style.backgroundColor = tHex;
-        if (unityCurrentSwatch) unityCurrentSwatch.style.backgroundColor = cHex;
+        if (unityTargetRing) {
+          unityTargetRing.setAttribute('stroke', tHex);
+          unityTargetRing.setAttribute('stroke-dasharray', solved ? 'none' : '14 6');
+        }
+        if (unityPrismCore) unityPrismCore.setAttribute('fill', cHex);
+        if (unityAuraStop) unityAuraStop.setAttribute('stop-color', cHex === '#000000' ? tHex : cHex);
+        if (unityTargetSwatchSvg) unityTargetSwatchSvg.setAttribute('fill', tHex);
+        if (unityCurrentSwatchSvg) unityCurrentSwatchSvg.setAttribute('fill', cHex);
         if (unityTargetHex) unityTargetHex.textContent = tHex;
         if (unityCurrentHex) unityCurrentHex.textContent = cHex;
+
+        // Update 3 optical emitter beams & hardware indicator dots inside the chamber SVG
+        lvl.channels.forEach((ch, idx) => {
+          const on = unityToggles[idx];
+          const beam = document.getElementById(`beam-${idx}`);
+          const dot = document.getElementById(`node-dot-${idx}`);
+          if (beam) {
+            beam.setAttribute('stroke', ch.color);
+            beam.setAttribute('opacity', on ? '0.92' : '0.12');
+            beam.setAttribute('stroke-width', on ? '4.5' : '2');
+            beam.classList.toggle('active', on);
+          }
+          if (dot) {
+            dot.setAttribute('fill', ch.color);
+            dot.setAttribute('opacity', on ? '1' : '0.3');
+          }
+        });
 
         if (unityChannelsEl) {
           unityChannelsEl.innerHTML = lvl.channels
@@ -2847,7 +3472,6 @@
           });
         }
 
-        const solved = tHex === cHex;
         if (unityStatusEl) {
           unityStatusEl.textContent = solved
             ? `✓ Chamber L${activeUnityLvl + 1} unlocked! Wavelength matched.`
@@ -3290,6 +3914,42 @@ bpy.ops.object.shade_smooth()`
         const cosP = Math.cos(studioState.pitch);
         const sinP = Math.sin(studioState.pitch);
 
+        // Draw subtle 3D Blender-style reference floor grid behind mesh
+        function projectStudioPt(px, py, pz) {
+          const x1 = px * cosY - pz * sinY;
+          const z1 = px * sinY + pz * cosY;
+          const y2 = py * cosP - z1 * sinP;
+          const z2 = py * sinP + z1 * cosP;
+          const persp = 5.2 / (5.2 + z2);
+          return [cx + x1 * scale * persp, cy + y2 * scale * persp];
+        }
+
+        const floorY = 1.48;
+        const gridExt = 2.0;
+        const gridSteps = 8;
+        ctx.lineWidth = 0.85;
+        for (let g = 0; g <= gridSteps; g++) {
+          const v = -gridExt + (g / gridSteps) * gridExt * 2;
+          const isCenter = g === gridSteps / 2;
+          ctx.strokeStyle = isCenter
+            ? lerpColor('#38bdf8', '#0284c7', pal.t, 0.28)
+            : lerpColor('#334155', '#94a3b8', pal.t, 0.22);
+
+          const a1 = projectStudioPt(v, floorY, -gridExt);
+          const a2 = projectStudioPt(v, floorY, gridExt);
+          ctx.beginPath();
+          ctx.moveTo(a1[0], a1[1]);
+          ctx.lineTo(a2[0], a2[1]);
+          ctx.stroke();
+
+          const b1 = projectStudioPt(-gridExt, floorY, v);
+          const b2 = projectStudioPt(gridExt, floorY, v);
+          ctx.beginPath();
+          ctx.moveTo(b1[0], b1[1]);
+          ctx.lineTo(b2[0], b2[1]);
+          ctx.stroke();
+        }
+
         const verts = studioState.mesh.verts;
         const transformed = new Array(verts.length);
         const projected = new Array(verts.length);
@@ -3391,63 +4051,50 @@ bpy.ops.object.shade_smooth()`
             ctx.fillRect(projected[i][0] - 1.2, projected[i][1] - 1.2, 2.4, 2.4);
           }
         }
-      }
 
-      if (studioCanvas) {
-        studioCanvas.addEventListener('pointerdown', (e) => {
-          studioState.dragging = true;
-          studioState.lastX = e.clientX;
-          studioState.lastY = e.clientY;
-          studioCanvas.setPointerCapture(e.pointerId);
+        // Blender-style 3D Orientation Gizmo (XYZ Axes) in Bottom-Left Viewport Corner
+        const gx = 46;
+        const gy = h - 42;
+        const gLen = 22;
+        const gizmoAxes = [
+          { label: 'X', vec: [1, 0, 0], color: '#fb7185' },
+          { label: 'Y', vec: [0, -1, 0], color: '#34d399' },
+          { label: 'Z', vec: [0, 0, 1], color: '#38bdf8' }
+        ].map((ax) => {
+          const x1 = ax.vec[0] * cosY - ax.vec[2] * sinY;
+          const z1 = ax.vec[0] * sinY + ax.vec[2] * cosY;
+          const y2 = ax.vec[1] * cosP - z1 * sinP;
+          const z2 = ax.vec[1] * sinP + z1 * cosP;
+          return { ...ax, px: gx + x1 * gLen, py: gy + y2 * gLen, depth: z2 };
         });
-        studioCanvas.addEventListener('pointermove', (e) => {
-          if (!studioState.dragging) return;
-          const dx = e.clientX - studioState.lastX;
-          const dy = e.clientY - studioState.lastY;
-          studioState.lastX = e.clientX;
-          studioState.lastY = e.clientY;
-          studioState.yaw += dx * 0.009;
-          studioState.pitch = Math.max(-1.35, Math.min(1.35, studioState.pitch + dy * 0.009));
-        });
-        const endOrbit = () => { studioState.dragging = false; };
-        studioCanvas.addEventListener('pointerup', endOrbit);
-        studioCanvas.addEventListener('pointercancel', endOrbit);
 
-        studioCanvas.addEventListener('wheel', (e) => {
-          e.preventDefault();
-          studioState.zoom = Math.max(0.65, Math.min(1.55, studioState.zoom - e.deltaY * 0.0008));
-          if (zoomInput) zoomInput.value = Math.round(studioState.zoom * 100);
-          if (zoomVal) zoomVal.textContent = studioState.zoom.toFixed(2) + '×';
-        }, { passive: false });
-      }
+        gizmoAxes.sort((a, b) => b.depth - a.depth);
+        ctx.fillStyle = lerpColor('#0f172a', '#ffffff', pal.t, 0.55);
+        ctx.strokeStyle = pal.grid;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(gx, gy, 30, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
 
-      document.querySelectorAll('.model-tab').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.model-tab').forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          studioState.model = btn.dataset.model;
-          configureStudioSlidersForModel();
-          drawStudio3D(0);
-        });
-      });
+        gizmoAxes.forEach((ax) => {
+          ctx.strokeStyle = ax.color;
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(gx, gy);
+          ctx.lineTo(ax.px, ax.py);
+          ctx.stroke();
 
-      document.querySelectorAll('.render-tab').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.render-tab').forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          studioState.renderMode = btn.dataset.render;
-          rebuildStudioMeshAndCode();
-          drawStudio3D(0);
-        });
-      });
+          ctx.fillStyle = ax.color;
+          ctx.beginPath();
+          ctx.arc(ax.px, ax.py, 5.5, 0, Math.PI * 2);
+          ctx.fill();
 
-      if (p1Input) {
-        p1Input.addEventListener('input', () => {
-          studioState.p1 = parseInt(p1Input.value, 10);
-          if (studioState.model === 'torus') p1Val.textContent = String(studioState.p1);
-          else if (studioState.model === 'artifact') p1Val.textContent = (studioState.p1 / 100).toFixed(2);
-          else p1Val.textContent = (studioState.p1 / 10).toFixed(1);
-          rebuildStudioMeshAndCode();
+          ctx.fillStyle = '#070b14';
+          ctx.font = '700 8px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(ax.label, ax.px, ax.py + 0.5);
         });
       }
 
@@ -3800,6 +4447,10 @@ bpy.ops.object.shade_smooth()`
           drawHeroField(now * 0.001);
           stepPhysicsSim(dt);
           drawPhysicsSim(dt);
+          if (activeLeafView === 'mask') {
+            leafScanPhase += dt * 2.4;
+            drawLeafInspector();
+          }
           drawStudio3D(dt);
           stepAndDrawCursorTrail(dt);
         }
