@@ -168,6 +168,96 @@
       border-bottom: 1px solid var(--border-subtle);
     }
 
+    /* =========================================================================
+       TOP MENU BAR HOVER GLOW & ACCENT REACTIONS
+       ========================================================================= */
+    .nav-link {
+      position: relative;
+      color: var(--text-secondary);
+      transition:
+        color 220ms ease,
+        background-color 220ms ease,
+        box-shadow 240ms ease,
+        transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        text-shadow 220ms ease;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 16%;
+      right: 16%;
+      bottom: 4px;
+      height: 2px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transform: scaleX(0);
+      opacity: 0;
+      transition:
+        transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 220ms ease;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      color: var(--accent);
+      background-color: var(--accent-soft);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    html[data-theme="dark"] .nav-link:hover,
+    html[data-theme="dark"] .nav-link:focus-visible {
+      text-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+      box-shadow: 0 0 18px -4px rgba(56, 189, 248, 0.38), inset 0 0 0 1px rgba(56, 189, 248, 0.28);
+    }
+
+    html[data-theme="light"] .nav-link:hover,
+    html[data-theme="light"] .nav-link:focus-visible {
+      text-shadow: 0 0 10px rgba(2, 132, 199, 0.24);
+      box-shadow: 0 4px 14px -4px rgba(2, 132, 199, 0.25), inset 0 0 0 1px rgba(2, 132, 199, 0.24);
+    }
+
+    .nav-link:hover::after,
+    .nav-link:focus-visible::after {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+
+    .nav-icon-btn {
+      transition:
+        color 220ms ease,
+        border-color 220ms ease,
+        box-shadow 240ms ease,
+        transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-icon-btn:hover,
+    .nav-icon-btn:focus-visible {
+      color: var(--accent);
+      border-color: color-mix(in srgb, var(--accent) 52%, transparent);
+      transform: translateY(-1px);
+    }
+
+    html[data-theme="dark"] .nav-icon-btn:hover,
+    html[data-theme="dark"] .nav-icon-btn:focus-visible {
+      box-shadow: 0 0 16px -3px rgba(56, 189, 248, 0.45);
+    }
+
+    html[data-theme="light"] .nav-icon-btn:hover,
+    html[data-theme="light"] .nav-icon-btn:focus-visible {
+      box-shadow: 0 4px 14px -4px rgba(2, 132, 199, 0.28);
+    }
+
+    .brand-link:hover .brand-monogram {
+      transform: scale(1.06);
+      box-shadow: 0 0 16px -2px color-mix(in srgb, var(--accent) 55%, transparent);
+    }
+
+    .brand-link:hover .brand-name {
+      color: var(--accent);
+    }
+
     .text-main { color: var(--text-primary); }
     .text-sub { color: var(--text-secondary); }
     .text-mute { color: var(--text-muted); }
@@ -409,8 +499,15 @@
       .ham-bar,
       .mobile-drawer,
       .drawer-item,
-      .collapsible-body {
+      .collapsible-body,
+      .nav-link,
+      .nav-link::after,
+      .nav-icon-btn {
         transition: none !important;
+      }
+      .nav-link:hover,
+      .nav-icon-btn:hover {
+        transform: none !important;
       }
     }
   </style>
@@ -426,22 +523,22 @@
   <header class="sticky top-0 z-50 nav-glass">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <!-- Brand Monogram -->
-      <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
-        <span class="w-9 h-9 rounded-xl flex items-center justify-center font-mono font-bold text-sm accent-badge transition-transform duration-200 group-hover:scale-105">
+      <a href="#top" class="brand-link flex items-center gap-2.5 group focus:outline-none">
+        <span class="brand-monogram w-9 h-9 rounded-xl flex items-center justify-center font-mono font-bold text-sm accent-badge transition-all duration-200">
           RS
         </span>
         <div class="leading-tight">
-          <div class="font-semibold text-sm sm:text-base text-main tracking-tight">Rishiraj S. Singh</div>
+          <div class="brand-name font-semibold text-sm sm:text-base text-main tracking-tight transition-colors duration-200">Rishiraj S. Singh</div>
           <div class="font-mono text-[11px] text-mute hidden sm:block">B.Tech CSE · UPES 2025–2029</div>
         </div>
       </a>
 
       <!-- Desktop Links -->
-      <nav class="hidden md:flex items-center gap-1" aria-label="Primary navigation">
-        <a href="#projects" class="px-3 py-2 rounded-lg text-sm font-medium text-sub hover:text-main transition-colors">Projects</a>
-        <a href="#studio-3d" class="px-3 py-2 rounded-lg text-sm font-medium text-sub hover:text-main transition-colors">3D &amp; bpy Lab</a>
-        <a href="#education" class="px-3 py-2 rounded-lg text-sm font-medium text-sub hover:text-main transition-colors">Education</a>
-        <a href="#contact" class="px-3 py-2 rounded-lg text-sm font-medium text-sub hover:text-main transition-colors">Contact</a>
+      <nav class="hidden md:flex items-center gap-1.5" aria-label="Primary navigation">
+        <a href="#projects" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium">Projects</a>
+        <a href="#studio-3d" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium">3D &amp; bpy Lab</a>
+        <a href="#education" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium">Education</a>
+        <a href="#contact" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium">Contact</a>
       </nav>
 
       <!-- Right Controls: GitHub, Theme Switcher, Mobile Hamburger -->
@@ -451,7 +548,7 @@
           target="_blank"
           rel="noopener noreferrer"
           aria-label="GitHub Profile"
-          class="hidden sm:inline-flex items-center justify-center w-10 h-10 rounded-xl surface-inset text-sub hover:text-main transition-colors"
+          class="nav-icon-btn hidden sm:inline-flex items-center justify-center w-10 h-10 rounded-xl surface-inset text-sub"
         >
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
@@ -464,7 +561,7 @@
           type="button"
           aria-label="Toggle dark and light theme"
           title="Switch Dark / Light Mode"
-          class="theme-btn w-10 h-10 rounded-xl surface-inset text-main hover:border-sky-400/50 flex items-center justify-center cursor-pointer focus:outline-none focus:ring-2 focus:ring-sky-400/50"
+          class="theme-btn nav-icon-btn w-10 h-10 rounded-xl surface-inset text-main flex items-center justify-center cursor-pointer focus:outline-none focus:ring-2 focus:ring-sky-400/50"
         >
           <!-- Sun icon (visible in dark mode to switch to light) -->
           <svg class="icon-sun w-5 h-5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1258,6 +1355,10 @@
         // Use View Transitions API for crisp radial circular reveal across DOM + canvases
         if (typeof document.startViewTransition === 'function') {
           isThemeTransitioning = true;
+          const failsafeUnlock = setTimeout(() => {
+            isThemeTransitioning = false;
+          }, 900);
+
           try {
             const transition = document.startViewTransition(() => {
               applyThemeDom(nextTheme);
@@ -1282,14 +1383,17 @@
                   }
                 );
               })
+              .catch(() => {});
+
+            transition.finished
               .catch(() => {})
               .finally(() => {
-                transition.finished.finally(() => {
-                  isThemeTransitioning = false;
-                });
+                clearTimeout(failsafeUnlock);
+                isThemeTransitioning = false;
               });
             return;
           } catch (err) {
+            clearTimeout(failsafeUnlock);
             isThemeTransitioning = false;
           }
         }
