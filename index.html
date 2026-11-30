@@ -111,6 +111,7 @@
       color: var(--text-primary);
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       overflow-x: hidden;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -144,6 +145,120 @@
     }
 
     /* =========================================================================
+       DYNAMIC SCROLL-DRIVEN REVEAL CHOREOGRAPHY
+       ========================================================================= */
+    #scroll-progress-bar {
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      height: 2px;
+      width: 100%;
+      transform-origin: left center;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+      box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 65%, transparent);
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    html.reveal-ready [data-reveal] {
+      opacity: 0;
+      will-change: transform, opacity, filter;
+      transition:
+        opacity 760ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 860ms cubic-bezier(0.16, 1, 0.3, 1),
+        filter 700ms cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+
+    html.reveal-ready [data-reveal="up"] {
+      transform: translate3d(0, 48px, 0) scale(0.975);
+      filter: blur(5px);
+    }
+
+    html.reveal-ready [data-reveal="left"] {
+      transform: translate3d(-44px, 18px, 0) scale(0.985);
+      filter: blur(4px);
+    }
+
+    html.reveal-ready [data-reveal="right"] {
+      transform: translate3d(44px, 18px, 0) scale(0.985);
+      filter: blur(4px);
+    }
+
+    html.reveal-ready [data-reveal="zoom"] {
+      transform: translate3d(0, 36px, 0) scale(0.935);
+      filter: blur(6px);
+    }
+
+    html.reveal-ready [data-reveal="fade"] {
+      transform: translate3d(0, 22px, 0);
+      filter: blur(3px);
+    }
+
+    html.reveal-ready [data-reveal].is-revealed {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      filter: blur(0);
+      will-change: auto;
+    }
+
+    /* Animated section accent divider line */
+    .reveal-line {
+      height: 2px;
+      width: 64px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transform-origin: left center;
+      transition: transform 820ms cubic-bezier(0.16, 1, 0.3, 1) 180ms, opacity 500ms ease 140ms;
+    }
+
+    html.reveal-ready [data-reveal] .reveal-line {
+      transform: scaleX(0);
+      opacity: 0;
+    }
+
+    html.reveal-ready [data-reveal].is-revealed .reveal-line {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+
+    /* Cascading micro-stagger for skill badges & tech pills inside revealed cards */
+    html.reveal-ready [data-stagger-group] .stagger-chip {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0) scale(0.92);
+      transition:
+        opacity 480ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 540ms cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: calc(var(--stagger-i, 0) * 42ms + 180ms);
+    }
+
+    html.reveal-ready [data-stagger-group].is-revealed .stagger-chip {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    /* Animated Scroll Cue at bottom of Hero */
+    @keyframes scroll-bob {
+      0%, 100% { transform: translateY(0); opacity: 0.65; }
+      50% { transform: translateY(6px); opacity: 1; }
+    }
+
+    .scroll-cue-dot {
+      animation: scroll-bob 1.8s ease-in-out infinite;
+    }
+
+    #hero-scroll-cue {
+      transition: opacity 360ms ease, transform 360ms ease;
+    }
+
+    #hero-scroll-cue.hidden-cue {
+      opacity: 0;
+      transform: translate(-50%, 10px);
+      pointer-events: none;
+    }
+
+    /* =========================================================================
        SEMANTIC SURFACE UTILITIES
        ========================================================================= */
     .surface-card {
@@ -169,7 +284,7 @@
     }
 
     /* =========================================================================
-       TOP MENU BAR HOVER GLOW & ACCENT REACTIONS
+       TOP MENU BAR HOVER GLOW, ACTIVE SCROLLSPY & ACCENT REACTIONS
        ========================================================================= */
     .nav-link {
       position: relative;
@@ -199,27 +314,35 @@
     }
 
     .nav-link:hover,
-    .nav-link:focus-visible {
+    .nav-link:focus-visible,
+    .nav-link.active {
       color: var(--accent);
       background-color: var(--accent-soft);
-      transform: translateY(-1px);
       outline: none;
     }
 
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      transform: translateY(-1px);
+    }
+
     html[data-theme="dark"] .nav-link:hover,
-    html[data-theme="dark"] .nav-link:focus-visible {
-      text-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
-      box-shadow: 0 0 18px -4px rgba(56, 189, 248, 0.38), inset 0 0 0 1px rgba(56, 189, 248, 0.28);
+    html[data-theme="dark"] .nav-link:focus-visible,
+    html[data-theme="dark"] .nav-link.active {
+      text-shadow: 0 0 12px rgba(56, 189, 248, 0.55);
+      box-shadow: 0 0 18px -4px rgba(56, 189, 248, 0.34), inset 0 0 0 1px rgba(56, 189, 248, 0.25);
     }
 
     html[data-theme="light"] .nav-link:hover,
-    html[data-theme="light"] .nav-link:focus-visible {
-      text-shadow: 0 0 10px rgba(2, 132, 199, 0.24);
-      box-shadow: 0 4px 14px -4px rgba(2, 132, 199, 0.25), inset 0 0 0 1px rgba(2, 132, 199, 0.24);
+    html[data-theme="light"] .nav-link:focus-visible,
+    html[data-theme="light"] .nav-link.active {
+      text-shadow: 0 0 10px rgba(2, 132, 199, 0.20);
+      box-shadow: 0 4px 14px -4px rgba(2, 132, 199, 0.22), inset 0 0 0 1px rgba(2, 132, 199, 0.22);
     }
 
     .nav-link:hover::after,
-    .nav-link:focus-visible::after {
+    .nav-link:focus-visible::after,
+    .nav-link.active::after {
       transform: scaleX(1);
       opacity: 1;
     }
@@ -494,6 +617,17 @@
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
+      html.reveal-ready [data-reveal],
+      html.reveal-ready [data-reveal] .reveal-line,
+      html.reveal-ready [data-stagger-group] .stagger-chip {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+        transition: none !important;
+      }
+      .scroll-cue-dot {
+        animation: none !important;
+      }
       .theme-btn .icon-sun,
       .theme-btn .icon-moon,
       .ham-bar,
@@ -518,9 +652,10 @@
   <canvas id="honeycomb-bg-canvas" aria-hidden="true"></canvas>
 
   <!-- =========================================================================
-       STICKY NAVIGATION BAR
+       STICKY NAVIGATION BAR + SCROLL PROGRESS BEAM
        ========================================================================= -->
   <header class="sticky top-0 z-50 nav-glass">
+    <div id="scroll-progress-bar" aria-hidden="true"></div>
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <!-- Brand Monogram -->
       <a href="#top" class="brand-link flex items-center gap-2.5 group focus:outline-none">
@@ -535,10 +670,10 @@
 
       <!-- Desktop Links -->
       <nav class="hidden md:flex items-center gap-1.5" aria-label="Primary navigation">
-        <a href="#projects" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium">Projects</a>
-        <a href="#studio-3d" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium">3D &amp; bpy Lab</a>
-        <a href="#education" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium">Education</a>
-        <a href="#contact" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium">Contact</a>
+        <a href="#projects" data-nav-section="projects" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium">Projects</a>
+        <a href="#studio-3d" data-nav-section="studio-3d" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium">3D &amp; bpy Lab</a>
+        <a href="#education" data-nav-section="education" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium">Education</a>
+        <a href="#contact" data-nav-section="contact" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium">Contact</a>
       </nav>
 
       <!-- Right Controls: GitHub, Theme Switcher, Mobile Hamburger -->
@@ -641,26 +776,26 @@
       style="background: radial-gradient(circle at 22% 45%, color-mix(in srgb, var(--bg-page) 86%, transparent) 0%, color-mix(in srgb, var(--bg-page) 45%, transparent) 55%, transparent 100%);"
     ></div>
 
-    <div class="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 lg:py-28 pointer-events-none">
+    <div id="hero-parallax-wrap" class="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 lg:py-28 pointer-events-none">
       <div class="max-w-2xl space-y-6 pointer-events-auto">
-        <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full accent-badge text-xs font-mono font-medium">
+        <div data-reveal="fade" style="--reveal-delay: 40ms" class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full accent-badge text-xs font-mono font-medium">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
           <span>B.Tech CSE · UPES (2025–2029)</span>
           <span class="opacity-40">|</span>
           <span>Interactive Visual Systems</span>
         </div>
 
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-main leading-[1.08]">
+        <h1 data-reveal="up" style="--reveal-delay: 120ms" class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-main leading-[1.08]">
           Rishiraj S. Singh
         </h1>
 
-        <p class="text-base sm:text-lg text-sub leading-relaxed max-w-xl">
+        <p data-reveal="up" style="--reveal-delay: 200ms" class="text-base sm:text-lg text-sub leading-relaxed max-w-xl">
           Building software that turns <span class="text-main font-semibold">computer vision</span>,
           <span class="text-main font-semibold">computational physics</span>, and
           <span class="text-main font-semibold">3D graphics</span> into interactive systems you can inspect and manipulate in real time.
         </p>
 
-        <div class="flex flex-wrap items-center gap-3 pt-1">
+        <div data-reveal="up" style="--reveal-delay: 280ms" class="flex flex-wrap items-center gap-3 pt-1">
           <a href="#projects" class="px-5 py-3 rounded-xl font-semibold text-sm bg-sky-500 hover:bg-sky-400 text-slate-950 transition-colors shadow-lg shadow-sky-500/20">
             Explore Interactive Projects
           </a>
@@ -674,7 +809,7 @@
       </div>
 
       <!-- Live Electric Field Probe Telemetry HUD -->
-      <div class="mt-10 lg:mt-0 lg:absolute lg:right-6 lg:bottom-8 pointer-events-auto inline-flex flex-col gap-2 p-3.5 rounded-2xl surface-card surface-opaque backdrop-blur-md text-xs font-mono max-w-full">
+      <div data-reveal="right" style="--reveal-delay: 320ms" class="mt-10 lg:mt-0 lg:absolute lg:right-6 lg:bottom-8 pointer-events-auto inline-flex flex-col gap-2 p-3.5 rounded-2xl surface-card surface-opaque backdrop-blur-md text-xs font-mono max-w-full">
         <div class="flex items-center justify-between gap-4">
           <span class="text-mute uppercase tracking-wider text-[10px]">Live E-Field Probe</span>
           <button id="hero-clear-charges" type="button" class="text-[11px] accent-text hover:underline cursor-pointer">
@@ -689,23 +824,37 @@
         <div class="text-[11px] text-mute">Move cursor to probe · Click canvas to drop +q / −q</div>
       </div>
     </div>
+
+    <!-- Scroll-to-Explore Indicator -->
+    <a
+      id="hero-scroll-cue"
+      href="#projects"
+      aria-label="Scroll to interactive projects"
+      class="hidden sm:inline-flex items-center gap-2 absolute bottom-4 left-1/2 -translate-x-1/2 z-20 px-3 py-1 rounded-full nav-glass text-[11px] font-mono text-sub hover:text-main"
+    >
+      <span class="w-3.5 h-5 rounded-full border border-current flex justify-center pt-1">
+        <span class="scroll-cue-dot w-1 h-1.5 rounded-full bg-current"></span>
+      </span>
+      <span>Scroll to reveal</span>
+    </a>
   </section>
 
   <!-- =========================================================================
        MAIN CONTENT CONTAINER
        ========================================================================= -->
-  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 space-y-20">
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 space-y-24">
 
     <!-- =======================================================================
          SECTION 1: INTERACTIVE PROJECTS
          ======================================================================= -->
-    <section id="projects" class="space-y-10">
+    <section id="projects" class="space-y-10 scroll-mt-20">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
+        <div data-reveal="left" class="space-y-2">
           <p class="font-mono text-xs uppercase tracking-widest accent-text font-semibold">01 // Interactive Case Studies</p>
-          <h2 class="text-2xl sm:text-3xl font-bold text-main mt-1">Flagship Projects &amp; Live Sandboxes</h2>
+          <h2 class="text-2xl sm:text-3xl font-bold text-main">Flagship Projects &amp; Live Sandboxes</h2>
+          <div class="reveal-line"></div>
         </div>
-        <p class="text-sm text-sub max-w-md">
+        <p data-reveal="right" style="--reveal-delay: 100ms" class="text-sm text-sub max-w-md">
           Each showcase embeds a lightweight interactive micro-demo built directly into the browser so you can test the core mechanics immediately.
         </p>
       </div>
@@ -713,7 +862,7 @@
       <!-- =====================================================================
            PROJECT 1: VISUALIZING PHYSICS (3 LIVE SWITCHABLE SANDBOXES)
            ===================================================================== -->
-      <article class="surface-card rounded-3xl p-5 sm:p-8 space-y-6">
+      <article data-reveal="up" data-stagger-group class="surface-card rounded-3xl p-5 sm:p-8 space-y-6">
         <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
           <div class="space-y-2 max-w-2xl">
             <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
@@ -727,11 +876,11 @@
             </p>
           </div>
           <div class="flex flex-wrap gap-1.5 lg:max-w-xs lg:justify-end">
-            <span class="px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">Python</span>
-            <span class="px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">Tkinter (ttk)</span>
-            <span class="px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">NumPy</span>
-            <span class="px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">Matplotlib</span>
-            <span class="px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">PyInstaller</span>
+            <span class="stagger-chip px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">Python</span>
+            <span class="stagger-chip px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">Tkinter (ttk)</span>
+            <span class="stagger-chip px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">NumPy</span>
+            <span class="stagger-chip px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">Matplotlib</span>
+            <span class="stagger-chip px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">PyInstaller</span>
           </div>
         </div>
 
@@ -773,12 +922,12 @@
       </article>
 
       <!-- =====================================================================
-           PROJECT 2 & PROJECT 3 GRID
+           PROJECT 2 & PROJECT 3 GRID (DIRECTIONAL SPLIT REVEAL)
            ===================================================================== -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
 
         <!-- PROJECT 2: PLANT DISEASE DETECTION & CROP INSIGHTS -->
-        <article class="surface-card rounded-3xl p-5 sm:p-7 flex flex-col justify-between gap-6">
+        <article data-reveal="left" data-stagger-group class="surface-card rounded-3xl p-5 sm:p-7 flex flex-col justify-between gap-6">
           <div class="space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
               <span class="px-2.5 py-1 rounded-full accent-badge font-medium">Computer Vision &amp; AgriTech</span>
@@ -835,17 +984,17 @@
           </div>
 
           <div class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-500/15">
-            <span class="px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">TensorFlow / Keras</span>
-            <span class="px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">MobileNetV2</span>
-            <span class="px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">OpenCV</span>
-            <span class="px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">Pandas</span>
-            <span class="px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">OpenWeatherMap API</span>
-            <span class="px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">Streamlit</span>
+            <span class="stagger-chip px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">TensorFlow / Keras</span>
+            <span class="stagger-chip px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">MobileNetV2</span>
+            <span class="stagger-chip px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">OpenCV</span>
+            <span class="stagger-chip px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">Pandas</span>
+            <span class="stagger-chip px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">OpenWeatherMap API</span>
+            <span class="stagger-chip px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">Streamlit</span>
           </div>
         </article>
 
         <!-- PROJECT 3: UNITY COLOR-THEORY GAME (SPECTRUM PROTOCOL) -->
-        <article class="surface-card rounded-3xl p-5 sm:p-7 flex flex-col justify-between gap-6">
+        <article data-reveal="right" data-stagger-group style="--reveal-delay: 110ms" class="surface-card rounded-3xl p-5 sm:p-7 flex flex-col justify-between gap-6">
           <div class="space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
               <span class="px-2.5 py-1 rounded-full accent-badge font-medium">Game Dev · Color Theory</span>
@@ -906,11 +1055,11 @@
           </div>
 
           <div class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-500/15">
-            <span class="px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">Unity Engine</span>
-            <span class="px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">C#</span>
-            <span class="px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">Color Theory</span>
-            <span class="px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">Lighting &amp; Shaders</span>
-            <span class="px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">Figma UI</span>
+            <span class="stagger-chip px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">Unity Engine</span>
+            <span class="stagger-chip px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">C#</span>
+            <span class="stagger-chip px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">Color Theory</span>
+            <span class="stagger-chip px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">Lighting &amp; Shaders</span>
+            <span class="stagger-chip px-2.5 py-1 rounded-lg surface-inset font-mono text-[11px] text-sub">Figma UI</span>
           </div>
         </article>
       </div>
@@ -919,18 +1068,19 @@
     <!-- =======================================================================
          SECTION 2: 3D & BPY PROCEDURAL STUDIO (COMPLEX GEOMETRY + COLLAPSIBLE SCRIPT)
          ======================================================================= -->
-    <section id="studio-3d" class="space-y-6">
+    <section id="studio-3d" class="space-y-6 scroll-mt-20">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
+        <div data-reveal="left" class="space-y-2">
           <p class="font-mono text-xs uppercase tracking-widest accent-text font-semibold">02 // Blender &amp; Python Scripting</p>
-          <h2 class="text-2xl sm:text-3xl font-bold text-main mt-1">3D &amp; <code class="font-mono text-xl sm:text-2xl">bpy</code> Procedural Studio</h2>
+          <h2 class="text-2xl sm:text-3xl font-bold text-main">3D &amp; <code class="font-mono text-xl sm:text-2xl">bpy</code> Procedural Studio</h2>
+          <div class="reveal-line"></div>
         </div>
-        <p class="text-sm text-sub max-w-md">
+        <p data-reveal="right" style="--reveal-delay: 100ms" class="text-sm text-sub max-w-md">
           Drag to orbit, adjust procedural parameters in real time, inspect shading modes, and expand the synchronized Blender <code class="font-mono text-xs">bpy / bmesh</code> generator script.
         </p>
       </div>
 
-      <div class="surface-card rounded-3xl overflow-hidden">
+      <div data-reveal="zoom" class="surface-card rounded-3xl overflow-hidden">
         <!-- Studio Toolbar -->
         <div class="p-4 sm:p-5 border-b border-slate-500/15 flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Procedural 3D models">
@@ -1028,15 +1178,16 @@
     <!-- =======================================================================
          SECTION 3: EDUCATION & TOOLKIT
          ======================================================================= -->
-    <section id="education" class="space-y-6">
-      <div>
+    <section id="education" class="space-y-6 scroll-mt-20">
+      <div data-reveal="left" class="space-y-2">
         <p class="font-mono text-xs uppercase tracking-widest accent-text font-semibold">03 // Background &amp; Stack</p>
-        <h2 class="text-2xl sm:text-3xl font-bold text-main mt-1">Education &amp; Technical Toolkit</h2>
+        <h2 class="text-2xl sm:text-3xl font-bold text-main">Education &amp; Technical Toolkit</h2>
+        <div class="reveal-line"></div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <!-- Academic Card -->
-        <div class="lg:col-span-5 surface-card rounded-3xl p-6 flex flex-col justify-between gap-5">
+        <div data-reveal="left" class="lg:col-span-5 surface-card rounded-3xl p-6 flex flex-col justify-between gap-5">
           <div class="space-y-3">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full accent-badge font-mono text-xs">
               2025 – 2029
@@ -1063,40 +1214,40 @@
           </div>
         </div>
 
-        <!-- Categorized Toolkit Card -->
-        <div class="lg:col-span-7 surface-card rounded-3xl p-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <!-- Categorized Toolkit Card (With Staggered Skill Cascade) -->
+        <div data-reveal="right" data-stagger-group style="--reveal-delay: 120ms" class="lg:col-span-7 surface-card rounded-3xl p-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
           <div class="space-y-2.5">
             <h4 class="font-mono text-xs uppercase tracking-wider text-mute">Machine Learning &amp; Vision</h4>
             <div class="flex flex-wrap gap-2">
-              <span class="px-3 py-1.5 rounded-xl surface-inset text-xs font-medium text-main">Python</span>
-              <span class="px-3 py-1.5 rounded-xl surface-inset text-xs font-medium text-main">TensorFlow</span>
-              <span class="px-3 py-1.5 rounded-xl surface-inset text-xs font-medium text-main">Keras (MobileNetV2)</span>
-              <span class="px-3 py-1.5 rounded-xl surface-inset text-xs font-medium text-main">OpenCV</span>
-              <span class="px-3 py-1.5 rounded-xl surface-inset text-xs font-medium text-main">NumPy &amp; Pandas</span>
-              <span class="px-3 py-1.5 rounded-xl surface-inset text-xs font-medium text-main">Streamlit</span>
+              <span class="stagger-chip px-3 py-1.5 rounded-xl surface-inset text-xs font-medium text-main">Python</span>
+              <span class="stagger-chip px-3 py-1.5 rounded-xl surface-inset text-xs font-medium text-main">TensorFlow</span>
+              <span class="stagger-chip px-3 py-1.5 rounded-xl surface-inset text-xs font-medium text-main">Keras (MobileNetV2)</span>
+              <span class="stagger-chip px-3 py-1.5 rounded-xl surface-inset text-xs font-medium text-main">OpenCV</span>
+              <span class="stagger-chip px-3 py-1.5 rounded-xl surface-inset text-xs font-medium text-main">NumPy &amp; Pandas</span>
+              <span class="stagger-chip px-3 py-1.5 rounded-xl surface-inset text-xs font-medium text-main">Streamlit</span>
             </div>
           </div>
 
           <div class="space-y-2.5">
             <h4 class="font-mono text-xs uppercase tracking-wider text-mute">Simulation &amp; Desktop Systems</h4>
             <div class="flex flex-wrap gap-2">
-              <span class="px-3 py-1.5 rounded-xl surface-inset text-xs font-medium text-main">Numerical ODEs (RK4)</span>
-              <span class="px-3 py-1.5 rounded-xl surface-inset text-xs font-medium text-main">Matplotlib Animation</span>
-              <span class="px-3 py-1.5 rounded-xl surface-inset text-xs font-medium text-main">Tkinter (ttk)</span>
-              <span class="px-3 py-1.5 rounded-xl surface-inset text-xs font-medium text-main">PyInstaller (.exe)</span>
-              <span class="px-3 py-1.5 rounded-xl surface-inset text-xs font-medium text-main">REST APIs</span>
+              <span class="stagger-chip px-3 py-1.5 rounded-xl surface-inset text-xs font-medium text-main">Numerical ODEs (RK4)</span>
+              <span class="stagger-chip px-3 py-1.5 rounded-xl surface-inset text-xs font-medium text-main">Matplotlib Animation</span>
+              <span class="stagger-chip px-3 py-1.5 rounded-xl surface-inset text-xs font-medium text-main">Tkinter (ttk)</span>
+              <span class="stagger-chip px-3 py-1.5 rounded-xl surface-inset text-xs font-medium text-main">PyInstaller (.exe)</span>
+              <span class="stagger-chip px-3 py-1.5 rounded-xl surface-inset text-xs font-medium text-main">REST APIs</span>
             </div>
           </div>
 
           <div class="space-y-2.5 sm:col-span-2 pt-3 border-t border-slate-500/15">
             <h4 class="font-mono text-xs uppercase tracking-wider text-mute">3D, Game Engines &amp; Design Craft</h4>
             <div class="flex flex-wrap gap-2">
-              <span class="px-3 py-1.5 rounded-xl accent-badge text-xs font-medium">Blender 3D</span>
-              <span class="px-3 py-1.5 rounded-xl accent-badge text-xs font-medium">Blender Python (bpy / bmesh)</span>
-              <span class="px-3 py-1.5 rounded-xl accent-badge text-xs font-medium">Unity Engine</span>
-              <span class="px-3 py-1.5 rounded-xl accent-badge text-xs font-medium">C# Gameplay Scripting</span>
-              <span class="px-3 py-1.5 rounded-xl accent-badge text-xs font-medium">Figma Prototyping</span>
-              <span class="px-3 py-1.5 rounded-xl accent-badge text-xs font-medium">Color Theory &amp; Shaders</span>
+              <span class="stagger-chip px-3 py-1.5 rounded-xl accent-badge text-xs font-medium">Blender 3D</span>
+              <span class="stagger-chip px-3 py-1.5 rounded-xl accent-badge text-xs font-medium">Blender Python (bpy / bmesh)</span>
+              <span class="stagger-chip px-3 py-1.5 rounded-xl accent-badge text-xs font-medium">Unity Engine</span>
+              <span class="stagger-chip px-3 py-1.5 rounded-xl accent-badge text-xs font-medium">C# Gameplay Scripting</span>
+              <span class="stagger-chip px-3 py-1.5 rounded-xl accent-badge text-xs font-medium">Figma Prototyping</span>
+              <span class="stagger-chip px-3 py-1.5 rounded-xl accent-badge text-xs font-medium">Color Theory &amp; Shaders</span>
             </div>
           </div>
         </div>
@@ -1106,11 +1257,12 @@
     <!-- =======================================================================
          SECTION 4: CONTACT BAR
          ======================================================================= -->
-    <section id="contact" class="surface-card rounded-3xl p-6 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+    <section id="contact" data-reveal="up" class="scroll-mt-20 surface-card rounded-3xl p-6 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
       <div class="space-y-2 max-w-xl">
         <p class="font-mono text-xs uppercase tracking-widest accent-text font-semibold">04 // Get In Touch</p>
         <h2 class="text-2xl sm:text-3xl font-bold text-main">Let's build something interactive.</h2>
-        <p class="text-sm text-sub">
+        <div class="reveal-line"></div>
+        <p class="text-sm text-sub pt-1">
           Open to internships, research collaborations, computer vision builds, interactive simulations, and 3D/Unity experiments.
         </p>
       </div>
@@ -1143,7 +1295,7 @@
   <!-- =========================================================================
        FOOTER
        ========================================================================= -->
-  <footer class="relative z-10 border-t border-slate-500/15 py-8">
+  <footer data-reveal="fade" class="relative z-10 border-t border-slate-500/15 py-8">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-mute">
       <div>© 2026 Rishiraj S. Singh · B.Tech CSE, UPES (2025–2029)</div>
       <div class="flex items-center gap-4">
@@ -1163,7 +1315,7 @@
   <canvas id="cursor-trail-canvas" aria-hidden="true"></canvas>
 
   <!-- =========================================================================
-       INTERACTIVE ENGINE — THEME RADIAL REVEAL, MENU, CANVASES & SANDBOXES
+       INTERACTIVE ENGINE — SCROLL REVEAL, RADIAL THEME, MENU, CANVASES & SANDBOXES
        ========================================================================= -->
   <script>
     (function () {
@@ -1228,9 +1380,9 @@
       }
 
       /**
-       * Configures a crisp DPR-aware canvas tied to its parent container.
-       * IMPORTANT: Initial sizing passes shouldNotify = false to prevent
-       * callbacks from firing before caller state variables finish initializing.
+       * Configures a crisp DPR-aware canvas tied to its parent container's
+       * true layout dimensions (clientWidth/clientHeight), keeping canvases
+       * sharp even while parent cards animate via CSS scale/translate reveals.
        */
       function setupResponsiveCanvas(canvas, onResize) {
         if (!canvas) return null;
@@ -1240,9 +1392,8 @@
         function resize(shouldNotify) {
           const parent = canvas.parentElement;
           if (!parent) return;
-          const rect = parent.getBoundingClientRect();
-          const w = Math.max(1, Math.floor(rect.width));
-          const h = Math.max(1, Math.floor(rect.height));
+          const w = Math.max(1, Math.floor(parent.clientWidth || parent.getBoundingClientRect().width));
+          const h = Math.max(1, Math.floor(parent.clientHeight || parent.getBoundingClientRect().height));
           const dpr = Math.min(window.devicePixelRatio || 1, 2);
           const targetW = Math.floor(w * dpr);
           const targetH = Math.floor(h * dpr);
@@ -1334,7 +1485,6 @@
         const nextProgress = nextTheme === 'light' ? 1 : 0;
         pulseThemeButton(triggerBtn);
 
-        // Respect reduced motion preference
         if (prefersReducedMotion.matches) {
           applyThemeDom(nextTheme);
           themeProgress = nextProgress;
@@ -1343,7 +1493,6 @@
           return;
         }
 
-        // Compute exact radial origin from the switching button center
         const rect = triggerBtn.getBoundingClientRect();
         const originX = rect.left + rect.width / 2;
         const originY = rect.top + rect.height / 2;
@@ -1352,7 +1501,6 @@
           Math.max(originY, window.innerHeight - originY)
         );
 
-        // Use View Transitions API for crisp radial circular reveal across DOM + canvases
         if (typeof document.startViewTransition === 'function') {
           isThemeTransitioning = true;
           const failsafeUnlock = setTimeout(() => {
@@ -1398,7 +1546,6 @@
           }
         }
 
-        // Fallback: smooth CSS transition + canvas color lerp
         rootEl.classList.add('theme-transitioning');
         applyThemeDom(nextTheme);
         targetThemeProgress = nextProgress;
@@ -1442,7 +1589,145 @@
       });
 
       /* -----------------------------------------------------------------------
-         4. HERO SECTION — LIVE ELECTRIC FIELD VECTOR CANVAS
+         4. DYNAMIC SCROLL-REVEAL ENGINE, PROGRESS BEAM, SCROLLSPY & PARALLAX
+         ----------------------------------------------------------------------- */
+      const revealEls = Array.from(document.querySelectorAll('[data-reveal]'));
+      const scrollProgressBar = document.getElementById('scroll-progress-bar');
+      const heroSection = document.getElementById('top');
+      const heroParallaxWrap = document.getElementById('hero-parallax-wrap');
+      const heroScrollCue = document.getElementById('hero-scroll-cue');
+      const navLinks = Array.from(document.querySelectorAll('[data-nav-section]'));
+      const trackedSections = ['projects', 'studio-3d', 'education', 'contact']
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+
+      // Assign stagger index to every .stagger-chip inside each stagger group
+      document.querySelectorAll('[data-stagger-group]').forEach((group) => {
+        group.querySelectorAll('.stagger-chip').forEach((chip, idx) => {
+          chip.style.setProperty('--stagger-i', String(idx));
+        });
+      });
+
+      function revealElement(el) {
+        if (!el || el.classList.contains('is-revealed')) return;
+        el.classList.add('is-revealed');
+      }
+
+      // Sweep any elements currently inside or already scrolled past the viewport
+      function sweepVisibleReveals() {
+        const vh = window.innerHeight || 800;
+        for (let i = 0; i < revealEls.length; i++) {
+          const el = revealEls[i];
+          if (el.classList.contains('is-revealed')) continue;
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= vh * 0.94) {
+            revealElement(el);
+          }
+        }
+      }
+
+      function initScrollRevealSystem() {
+        if (prefersReducedMotion.matches || typeof IntersectionObserver === 'undefined') {
+          revealEls.forEach(revealElement);
+          return;
+        }
+
+        // Enable reveal transitions progressively only when JS + observer are active
+        rootEl.classList.add('reveal-ready');
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+                revealElement(entry.target);
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          {
+            root: null,
+            threshold: 0.05,
+            rootMargin: '0px 0px -36px 0px'
+          }
+        );
+
+        revealEls.forEach((el) => observer.observe(el));
+
+        // Immediately trigger hero & any elements already in view on next paint
+        requestAnimationFrame(() => {
+          sweepVisibleReveals();
+        });
+      }
+
+      let scrollTicking = false;
+      function updateScrollEffects() {
+        scrollTicking = false;
+        const scrollY = window.scrollY || window.pageYOffset || 0;
+        const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const progress = Math.max(0, Math.min(1, scrollY / docHeight));
+
+        // 1. Update top scroll progress beam
+        if (scrollProgressBar) {
+          scrollProgressBar.style.transform = `scaleX(${progress.toFixed(4)})`;
+        }
+
+        // 2. Fade scroll-to-explore cue once user begins scrolling
+        if (heroScrollCue) {
+          heroScrollCue.classList.toggle('hidden-cue', scrollY > 60);
+        }
+
+        // 3. Subtle Hero scroll parallax drift (only while hero is in view)
+        if (heroSection && heroParallaxWrap && !prefersReducedMotion.matches) {
+          const heroH = heroSection.offsetHeight || 600;
+          if (scrollY <= heroH + 100) {
+            const p = Math.max(0, Math.min(1, scrollY / heroH));
+            heroParallaxWrap.style.transform = `translate3d(0, ${(p * -26).toFixed(1)}px, 0)`;
+            heroParallaxWrap.style.opacity = String(Math.max(0.25, 1 - p * 0.72));
+          }
+        }
+
+        // 4. Active section scrollspy highlight on top navbar
+        if (navLinks.length > 0 && trackedSections.length > 0) {
+          let activeId = '';
+          const probeY = scrollY + window.innerHeight * 0.34;
+          for (let i = 0; i < trackedSections.length; i++) {
+            const sec = trackedSections[i];
+            if (sec.offsetTop <= probeY) {
+              activeId = sec.id;
+            }
+          }
+          // Activate Contact when near page bottom
+          if (scrollY + window.innerHeight >= document.documentElement.scrollHeight - 40) {
+            activeId = 'contact';
+          }
+          navLinks.forEach((link) => {
+            link.classList.toggle('active', link.dataset.navSection === activeId);
+          });
+        }
+
+        // 5. Failsafe reveal sweep so rapid scrolls & anchor jumps never leave items hidden
+        sweepVisibleReveals();
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(updateScrollEffects);
+        }
+      }, { passive: true });
+
+      window.addEventListener('resize', () => {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(updateScrollEffects);
+        }
+      }, { passive: true });
+
+      initScrollRevealSystem();
+      updateScrollEffects();
+
+      /* -----------------------------------------------------------------------
+         5. HERO SECTION — LIVE ELECTRIC FIELD VECTOR CANVAS
          ----------------------------------------------------------------------- */
       const heroCanvas = document.getElementById('hero-canvas');
       const heroExEl = document.getElementById('hero-ex');
@@ -1500,10 +1785,8 @@
         if (w < 2 || h < 2) return;
         const pal = getCanvasPalette();
 
-        // Keep hero canvas transparent so the background honeycomb sits gently beneath arrows & text
         ctx.clearRect(0, 0, w, h);
 
-        // Vector arrow lattice
         const spacing = w < 640 ? 34 : 38;
         const cols = Math.ceil(w / spacing);
         const rows = Math.ceil(h / spacing);
@@ -1535,7 +1818,6 @@
             ctx.lineTo(x2, y2);
             ctx.stroke();
 
-            // Tiny arrowhead
             const head = 3.5 + norm * 1.5;
             ctx.beginPath();
             ctx.moveTo(x2, y2);
@@ -1546,7 +1828,6 @@
           }
         }
 
-        // Draw point charges (+q / -q) with soft pulse halo
         const pulse = 1 + Math.sin(timeSec * 2.8) * 0.1;
         heroState.charges.forEach((c) => {
           const cx = c.rx * w;
@@ -1574,7 +1855,6 @@
           ctx.fillText(isPos ? '+' : '−', cx, cy + 0.5);
         });
 
-        // Update corner probe telemetry
         const px = heroState.pointer.x * w;
         const py = heroState.pointer.y * h;
         const probe = computeElectricField(px, py, w, h);
@@ -1620,7 +1900,7 @@
       }
 
       /* -----------------------------------------------------------------------
-         5. PROJECT 1 — VISUALIZING PHYSICS (3 LIVE SANDBOXES)
+         6. PROJECT 1 — VISUALIZING PHYSICS (3 LIVE SANDBOXES)
          ----------------------------------------------------------------------- */
       const physCanvas = document.getElementById('physics-canvas');
       const physControlsEl = document.getElementById('phys-controls');
@@ -1631,7 +1911,6 @@
       let activePhysicsSim = 'collisions';
       let simFps = 60;
 
-      // Module A: 2D Multi-Particle Collisions
       const collState = {
         count: 4,
         restitution: 0.94,
@@ -1639,7 +1918,6 @@
         shockwaves: []
       };
 
-      // Module B: Chaotic Double Pendulum (RK4)
       const pendState = {
         g: 9.81,
         damping: 0.002,
@@ -1654,7 +1932,6 @@
         trail: []
       };
 
-      // Module C: 3D Spacetime Curvature
       const spaceState = {
         mass: 1.35,
         yaw: 0.58,
@@ -1792,7 +2069,6 @@
         }
       }
 
-      // RK4 derivatives for Double Pendulum
       function pendulumDeriv(a1, a2, w1, w2) {
         const { g, m1, m2, l1, l2 } = pendState;
         const delta = a1 - a2;
@@ -1908,7 +2184,6 @@
         ctx.fillStyle = pal.bgCard;
         ctx.fillRect(0, 0, w, h);
 
-        // Subtle engineering grid
         ctx.strokeStyle = pal.grid;
         ctx.lineWidth = 1;
         const gStep = 32;
@@ -1940,7 +2215,6 @@
             pxSum += p.m * p.vx * 0.01;
             pySum += p.m * p.vy * 0.01;
 
-            // Velocity vector
             ctx.strokeStyle = pal.muted;
             ctx.lineWidth = 1.6;
             ctx.beginPath();
@@ -1948,7 +2222,6 @@
             ctx.lineTo(p.x + p.vx * 0.22, p.y + p.vy * 0.22);
             ctx.stroke();
 
-            // Particle disc
             ctx.fillStyle = p.color;
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
@@ -1979,7 +2252,6 @@
             if (pendState.trail.length > 150) pendState.trail.shift();
           }
 
-          // Fading chaotic trail
           for (let i = 1; i < pendState.trail.length; i++) {
             const frac = i / pendState.trail.length;
             ctx.strokeStyle = lerpColor('#38bdf8', '#818cf8', frac, frac * 0.85);
@@ -1990,7 +2262,6 @@
             ctx.stroke();
           }
 
-          // Arms
           ctx.strokeStyle = pal.text;
           ctx.lineWidth = 2.6;
           ctx.beginPath();
@@ -1999,7 +2270,6 @@
           ctx.lineTo(x2, y2);
           ctx.stroke();
 
-          // Pivot & bobs
           ctx.fillStyle = pal.muted;
           ctx.beginPath();
           ctx.arc(cx, cy, 5, 0, Math.PI * 2);
@@ -2021,7 +2291,6 @@
             physTelemetryEl.textContent = `θ1: ${deg1}°  |  θ2: ${deg2}°  |  RK4 8× Sub-step  |  ${Math.round(simFps)} FPS`;
           }
         } else {
-          // 3D Spacetime Curvature Gravity Well
           const cx = w * 0.5;
           const cy = h * 0.48;
           const scale = Math.min(w, h) * 0.25;
@@ -2071,7 +2340,6 @@
             ctx.stroke();
           }
 
-          // Central massive star/singularity
           const centerPt = projectWell(0, wellDepth(0, 0) - 0.72, 0);
           const starR = 11 + spaceState.mass * 5;
           const starGrad = ctx.createRadialGradient(centerPt.sx, centerPt.sy, 2, centerPt.sx, centerPt.sy, starR * 2);
@@ -2088,7 +2356,6 @@
           ctx.arc(centerPt.sx, centerPt.sy, starR * 0.68, 0, Math.PI * 2);
           ctx.fill();
 
-          // Orbiting test body on the curved surface
           const orbR = 1.05;
           const ox = Math.cos(spaceState.orbitAngle) * orbR;
           const oz = Math.sin(spaceState.orbitAngle) * orbR;
@@ -2121,7 +2388,6 @@
         }
       }
 
-      // Physics interactions
       if (physCanvas) {
         physCanvas.addEventListener('pointerdown', (e) => {
           const rect = physCanvas.getBoundingClientRect();
@@ -2192,7 +2458,7 @@
       renderPhysicsControls();
 
       /* -----------------------------------------------------------------------
-         6. PROJECT 2 — PLANT DISEASE LEAF INFERENCE INSPECTOR
+         7. PROJECT 2 — PLANT DISEASE LEAF INFERENCE INSPECTOR
          ----------------------------------------------------------------------- */
       const leafCanvas = document.getElementById('leaf-canvas');
       const softmaxEl = document.getElementById('softmax-bars');
@@ -2339,7 +2605,6 @@
           ctx.fillStyle = sample.leafColor;
           ctx.fill();
 
-          // Midrib & veins
           ctx.strokeStyle = sample.veinColor;
           ctx.lineWidth = 1.6;
           ctx.beginPath();
@@ -2354,7 +2619,6 @@
           }
           ctx.stroke();
 
-          // Lesions
           sample.lesions.forEach((ls) => {
             ctx.fillStyle = sample.lesionColor;
             ctx.beginPath();
@@ -2363,7 +2627,6 @@
           });
         } else if (activeLeafView === 'tensor') {
           if (leafViewBadgeEl) leafViewBadgeEl.textContent = 'MobileNetV2 Tensor [-1, 1]';
-          // Quantized normalized tensor cells
           const cols = 16;
           const rows = 12;
           const cw = w / cols;
@@ -2404,7 +2667,6 @@
           }
         } else {
           if (leafViewBadgeEl) leafViewBadgeEl.textContent = `OpenCV Mask · Lesion ${sample.lesionPct}`;
-          // Binary / HSV contour segmentation view
           ctx.fillStyle = '#050810';
           ctx.fillRect(0, 0, w, h);
 
@@ -2429,7 +2691,6 @@
               ctx.arc(lx, ly, lr, 0, Math.PI * 2);
               ctx.fill();
 
-              // OpenCV bounding box
               ctx.strokeStyle = '#fbbf24';
               ctx.lineWidth = 1.4;
               ctx.strokeRect(lx - lr - 3, ly - lr - 3, (lr + 3) * 2, (lr + 3) * 2);
@@ -2464,7 +2725,7 @@
       renderLeafTelemetry();
 
       /* -----------------------------------------------------------------------
-         7. PROJECT 3 — UNITY COLOR-LOCK CHAMBER PUZZLE
+         8. PROJECT 3 — UNITY COLOR-LOCK CHAMBER PUZZLE
          ----------------------------------------------------------------------- */
       const unityLevels = [
         {
@@ -2623,7 +2884,7 @@
       renderUnityChamber();
 
       /* -----------------------------------------------------------------------
-         8. SECTION 2 — COMPLEX 3D & BPY PROCEDURAL STUDIO
+         9. SECTION 2 — COMPLEX 3D & BPY PROCEDURAL STUDIO
          ----------------------------------------------------------------------- */
       const studioCanvas = document.getElementById('studio-canvas');
       const studioStatsEl = document.getElementById('studio-stats');
@@ -2677,7 +2938,6 @@
           const pt = knotPoint(t);
           const ptNext = knotPoint(t + 0.01);
 
-          // Tangent, normal, binormal Frenet frame
           let tx = ptNext[0] - pt[0], ty = ptNext[1] - pt[1], tz = ptNext[2] - pt[2];
           const tLen = Math.hypot(tx, ty, tz) || 1;
           tx /= tLen; ty /= tLen; tz /= tLen;
@@ -2692,7 +2952,6 @@
           const by = tz * nx - tx * nz;
           const bz = tx * ny - ty * nx;
 
-          // Subtle sculpted fluting along the tube
           for (let j = 0; j < segV; j++) {
             const v = (j / segV) * Math.PI * 2;
             const flute = tubeR * (1 + 0.14 * Math.cos(v * 3 + t * p * 2));
@@ -2744,7 +3003,6 @@
         const verts = baseVerts.slice();
         const faces = [];
 
-        // Extrude beveled crystal pyramids out of every icosahedron face
         icoFaces.forEach((f) => {
           const a = baseVerts[f[0]];
           const b = baseVerts[f[1]];
@@ -2762,7 +3020,6 @@
           faces.push({ idx: [f[2], f[0], tipIdx], tint: 0 });
         });
 
-        // Add dual tilted orbital rings
         function addRing(rad, thickness, rxAngle, rzAngle, tintId) {
           const segs = 36;
           const startIdx = verts.length;
@@ -2776,7 +3033,6 @@
               const x0 = Math.cos(a) * r;
               const y0 = (side === 0 ? -0.04 : 0.04);
               const z0 = Math.sin(a) * r;
-              // Rotate X then Z
               const y1 = y0 * crx - z0 * srx;
               const z1 = y0 * srx + z0 * crx;
               const x2 = x0 * crz - y1 * srz;
@@ -3017,7 +3273,6 @@ bpy.ops.object.shade_smooth()`
           studioState.yaw += dt * 0.34;
         }
 
-        // Studio backdrop with subtle radial spotlight
         ctx.fillStyle = pal.bgCard;
         ctx.fillRect(0, 0, w, h);
         const spot = ctx.createRadialGradient(w * 0.5, h * 0.45, 20, w * 0.5, h * 0.5, Math.max(w, h) * 0.6);
@@ -3050,7 +3305,6 @@ bpy.ops.object.shade_smooth()`
           projected[i] = [cx + x1 * scale * persp, cy + y2 * scale * persp, z2];
         }
 
-        // Painter's algorithm depth sort + directional Phong + specular lighting
         const lightDir = [0.48, -0.64, -0.60];
         const lLen = Math.hypot(lightDir[0], lightDir[1], lightDir[2]);
         lightDir[0] /= lLen; lightDir[1] /= lLen; lightDir[2] /= lLen;
@@ -3071,7 +3325,6 @@ bpy.ops.object.shade_smooth()`
           const nLen = Math.hypot(nx, ny, nz) || 1;
           nx /= nLen; ny /= nLen; nz /= nLen;
 
-          // Double-sided lighting flip so open terrain & rings render cleanly
           if (nz > 0) {
             nx = -nx; ny = -ny; nz = -nz;
           }
@@ -3100,7 +3353,6 @@ bpy.ops.object.shade_smooth()`
             ctx.stroke();
           } else {
             const diff = Math.max(0, item.nx * lightDir[0] + item.ny * lightDir[1] + item.nz * lightDir[2]);
-            // Blinn-Phong half-vector specular
             const hx = lightDir[0], hy = lightDir[1], hz = lightDir[2] - 1;
             const hLen = Math.hypot(hx, hy, hz) || 1;
             const spec = Math.pow(Math.max(0, (item.nx * hx + item.ny * hy + item.nz * hz) / hLen), 24);
@@ -3133,7 +3385,6 @@ bpy.ops.object.shade_smooth()`
           }
         }
 
-        // Draw vertex dots in Wireframe + Verts mode
         if (studioState.renderMode === 'wire') {
           ctx.fillStyle = pal.accent2;
           for (let i = 0; i < projected.length; i += 2) {
@@ -3142,7 +3393,6 @@ bpy.ops.object.shade_smooth()`
         }
       }
 
-      // Studio orbit & wheel zoom events
       if (studioCanvas) {
         studioCanvas.addEventListener('pointerdown', (e) => {
           studioState.dragging = true;
@@ -3218,7 +3468,6 @@ bpy.ops.object.shade_smooth()`
         });
       }
 
-      // Collapsible bpy drawer toggle (collapsed by default)
       function toggleBpyDrawer() {
         if (!bpyToggle || !bpyDrawer) return;
         const expanded = bpyToggle.getAttribute('aria-expanded') === 'true';
@@ -3247,7 +3496,7 @@ bpy.ops.object.shade_smooth()`
       configureStudioSlidersForModel();
 
       /* -----------------------------------------------------------------------
-         9. SITE-WIDE SUBTLE MOUSE CURSOR TRAILING EFFECT & UNDERLAY HONEYCOMB
+         10. SITE-WIDE SUBTLE MOUSE CURSOR TRAILING EFFECT & UNDERLAY HONEYCOMB
          ----------------------------------------------------------------------- */
       const honeycombCanvas = document.getElementById('honeycomb-bg-canvas');
       const honeycombCtx = honeycombCanvas ? honeycombCanvas.getContext('2d') : null;
@@ -3305,21 +3554,16 @@ bpy.ops.object.shade_smooth()`
         }
       }
 
-      /**
-       * Renders a gentle page-anchored honeycomb hexagonal lattice softly
-       * revealed inside a radial spotlight on the underlay layer (z-index: 0).
-       */
       function drawCursorHoneycomb(ctx, fx, fy, revealRadius, alpha, primaryHex, secondaryHex, isDark) {
         if (!ctx || alpha < 0.01) return;
 
         const hexR = 17;
-        const drawR = hexR - 1.1; // Slight inset avoids double-bright shared edges
+        const drawR = hexR - 1.1;
         const hexW = Math.sqrt(3) * hexR;
         const rowStep = 1.5 * hexR;
         const scrollX = window.scrollX || 0;
         const scrollY = window.scrollY || 0;
 
-        // Anchor lattice to page coordinates so texture feels etched onto the surface
         const pageX = fx + scrollX;
         const pageY = fy + scrollY;
 
@@ -3340,7 +3584,6 @@ bpy.ops.object.shade_smooth()`
             const dist = Math.hypot(sx - fx, sy - fy);
             if (dist >= revealRadius) continue;
 
-            // Smooth radial falloff toward the outer edge of the cursor spotlight
             const falloff = Math.pow(1 - dist / revealRadius, 1.85);
             const strokeAlpha = falloff * (isDark ? 0.25 : 0.21) * alpha;
             if (strokeAlpha < 0.004) continue;
@@ -3355,7 +3598,6 @@ bpy.ops.object.shade_smooth()`
             }
             ctx.closePath();
 
-            // Delicate inner tint on cells closest to the cursor
             if (falloff > 0.25) {
               const fillAlpha = (falloff - 0.25) * (isDark ? 0.08 : 0.055) * alpha;
               ctx.fillStyle = lerpColor(primaryHex, secondaryHex, 0.35, fillAlpha);
@@ -3415,12 +3657,10 @@ bpy.ops.object.shade_smooth()`
         cursorCtx.clearRect(0, 0, w, h);
         if (honeycombCtx) honeycombCtx.clearRect(0, 0, w, h);
 
-        // Smooth visibility fade-in / fade-out
         const targetAlpha = cursorTrail.active ? 1 : 0;
         cursorTrail.alpha += (targetAlpha - cursorTrail.alpha) * Math.min(1, dt * 10);
         if (cursorTrail.alpha < 0.01 && cursorTrail.ripples.length === 0) return;
 
-        // Smooth exponential spring follower for subtle lag
         const followEase = 1 - Math.exp(-dt * 15);
         cursorTrail.followX += (cursorTrail.x - cursorTrail.followX) * followEase;
         cursorTrail.followY += (cursorTrail.y - cursorTrail.followY) * followEase;
@@ -3431,7 +3671,6 @@ bpy.ops.object.shade_smooth()`
         const targetHoneycombR = cursorTrail.hoveringInteractive ? 146 : 122;
         cursorTrail.honeycombRadius += (targetHoneycombR - cursorTrail.honeycombRadius) * Math.min(1, dt * 8);
 
-        // Record trail nodes & gently age them so the ribbon retracts cleanly when idle
         if (dt > 0 && cursorTrail.active) {
           cursorTrail.points.unshift({ x: cursorTrail.followX, y: cursorTrail.followY, age: 0 });
           if (cursorTrail.points.length > cursorTrail.maxPoints) {
@@ -3450,7 +3689,6 @@ bpy.ops.object.shade_smooth()`
         const primaryHex = isDark ? '#38bdf8' : '#0284c7';
         const secondaryHex = isDark ? '#818cf8' : '#4f46e5';
 
-        // 0. Draw honeycomb spotlight on dedicated underlay canvas (beneath text & sandboxes)
         if (honeycombCtx) {
           drawCursorHoneycomb(
             honeycombCtx,
@@ -3464,7 +3702,6 @@ bpy.ops.object.shade_smooth()`
           );
         }
 
-        // 1. Subtle tapered ribbon trail
         if (cursorTrail.points.length > 1) {
           cursorCtx.lineCap = 'round';
           cursorCtx.lineJoin = 'round';
@@ -3485,7 +3722,6 @@ bpy.ops.object.shade_smooth()`
           }
         }
 
-        // 2. Ultra-subtle ambient glow + fine spring-followed ring
         if (cursorTrail.alpha > 0.01) {
           const glowR = cursorTrail.ringRadius * 2.4;
           const glow = cursorCtx.createRadialGradient(
@@ -3515,7 +3751,6 @@ bpy.ops.object.shade_smooth()`
           cursorCtx.stroke();
         }
 
-        // 3. Minimal click ripple feedback
         for (let i = cursorTrail.ripples.length - 1; i >= 0; i--) {
           const rp = cursorTrail.ripples[i];
           if (dt > 0) {
@@ -3535,7 +3770,7 @@ bpy.ops.object.shade_smooth()`
       }
 
       /* -----------------------------------------------------------------------
-         10. UNIFIED ANIMATION LOOP & SYNCHRONOUS CANVAS REDRAW FOR RADIAL THEME
+         11. UNIFIED ANIMATION LOOP & SYNCHRONOUS CANVAS REDRAW FOR RADIAL THEME
          ----------------------------------------------------------------------- */
       function redrawAllCanvasesNow() {
         drawHeroField(performance.now() * 0.001);
@@ -3553,7 +3788,6 @@ bpy.ops.object.shade_smooth()`
         lastFrameTime = now;
         simFps = simFps * 0.9 + (1 / dt) * 0.1;
 
-        // Smooth canvas interpolation when fallback theme transition is active
         if (Math.abs(themeProgress - targetThemeProgress) > 0.002) {
           themeProgress += (targetThemeProgress - themeProgress) * Math.min(1, dt * 10);
           drawLeafInspector();
@@ -3582,6 +3816,7 @@ bpy.ops.object.shade_smooth()`
         if (studioSurf) studioSurf.resize(false);
         initCollisions();
         redrawAllCanvasesNow();
+        sweepVisibleReveals();
         lastFrameTime = performance.now();
         requestAnimationFrame(tick);
       }
